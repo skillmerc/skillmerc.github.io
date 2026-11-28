@@ -1400,3 +1400,17 @@ body{background:linear-gradient(180deg,#101114 0,var(--bg) 420px) var(--bg)}
 @media (max-width:680px){.lineup b{letter-spacing:.03em;min-height:calc(2.2em + 8px)}}
 .dept-list dt{min-width:0;overflow-wrap:anywhere}
 .dept-list dt i{flex:none}
+
+/* site pass 28 Nov 2026: on screens up to 900px the search and menu buttons sit at the right edge (the 4px margin above undid margin-left:auto) */
+@media (max-width:900px){.kbtn{margin-left:auto}}
+/* homepage v12 (HOME12 in theme.mjs): the struck list as the hero's menu panel, and four promises */
+.menu12{align-self:end}
+.menu12 .struck{max-width:none;margin:4px 0 0;border-top:0}
+.menu12 .struck li:last-child{border-bottom:0}
+.menu12 .struck a{font-size:clamp(17px,1.34vw,20px);grid-template-columns:6.6em minmax(0,1fr) 14px;padding:.46em 0 .5em}
+@media (min-width:901px){.menu12 .struck .sm{display:none}}
+.rules-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1180px){.rules-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.rules-4{grid-template-columns:1fr}}
+/* v12: on phones the hero menu stays (it is the list of jobs), below the buttons, full width */
+@media (max-width:900px){.home .ops-hero.menu12{display:block;margin-top:8px;width:auto;justify-self:stretch}.menu12 .struck a{font-size:clamp(18px,5vw,21px)}}
