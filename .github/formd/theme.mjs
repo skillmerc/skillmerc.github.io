@@ -11,6 +11,12 @@ import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const BASE = 'https://skillmerc.com';
 const REG = '2025/673155/07';
+// What we make, in one line (site pass 28 Nov 2026): AI chats and web data first, they are the international audience.
+const CATLINE = 'Focused tools for AI chats, web data, online stores and bookkeeping';
+// Homepage v12 "buyer first" (site pass 28 Nov 2026, plans/site-pass-2026-11-28/). ON: owner's "go" 29 Nov 2026 00:45 SAST, Reviewer task 2127.
+// Set false to go back to the v11 homepage. When on: the struck list is the hero's right panel, the
+// departments and controls blocks give way to four promises to the buyer (/operations/ keeps the company story), nav drops Operations.
+const HOME12 = process.env.SITE_SWITCH_HOME12 !== '0';
 const nod = s => String(s ?? '').replace(/\u2014/g, '-').replace(/\u2013/g, '-');
 const esc = s => nod(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // BFCM 2026 banner, prepared in site/prepared/black-friday-2026/ (plan: plans/black-friday-2026/PLAN.md).
@@ -95,12 +101,12 @@ const HUBS = {
     facts: ['Guide', 'Ledgerline coming soon'], cta: [] },
   'list-table-scraper': { cat: 'tables', name: 'List & Table Scraper', doc: 'print', stamp: 'Exported', hero: true,
     tag: 'Web tables and lists. <em>Into Excel.</em>',
-    tale: 'You need that table, or that page of product cards, in Excel. You select it, copy it, paste it, and get one long column of soup. This add-on finds the rows and puts each field in its own column.',
-    say: 'It finds the rows in tables, search results and product cards, follows the Next button and exports CSV, Excel or JSON. Scraped data stays in your browser.',
-    facts: ['Free up to 3 pages', '*Pro up to 500 pages', 'From USD 4 a month'],
+    tale: 'The add-on finds the rows in tables, search results and product cards, and puts each field in its own column.',
+    say: 'It follows the Next button and exports CSV, Excel or JSON. Scraped data stays in your browser.',
+    facts: ['Free up to 3 pages', '*Pro up to 500 pages', 'No account needed'],
     cta: [['Add to Chrome, free', 'https://chromewebstore.google.com/detail/list-table-web-scraper-ex/jikilncomjfjaphhffkghehnackohggf?utm_source=skillmerc.com&utm_medium=site&utm_campaign=lt-hub-hero', 'up'], ['Add to Firefox, free', AMO('list-table-scraper'), 'up'], ['Watch the demo', '#demo', 'dn']],
-    promo: ['Tables and lists on a web page, into Excel, CSV or JSON.', 'Add to Firefox, free', AMO('list-table-scraper')],
-    alt: ['Add to Chrome, free', 'https://chromewebstore.google.com/detail/list-table-web-scraper-ex/jikilncomjfjaphhffkghehnackohggf'],
+    promo: ['Tables and lists on a web page, into Excel, CSV or JSON.', 'Add to Chrome, free', 'https://chromewebstore.google.com/detail/list-table-web-scraper-ex/jikilncomjfjaphhffkghehnackohggf'],
+    alt: ['Add to Firefox, free', AMO('list-table-scraper')],
     hubAlt: ['Add to Firefox, free', AMO('list-table-scraper')] },
   // Sealboard: its pages are built only when switches.json sealboard is true (gen.mjs). This entry changes no other page.
   sealboard: { cat: 'more', name: 'Sealboard', doc: 'tag', stamp: 'Not yet', hero: true,
@@ -123,15 +129,16 @@ const HUBS = {
     tag: 'AI chats, <em>saved properly.</em>',
     tale: 'An AI chat that finally got somewhere. Close the tab and it becomes a scroll you will never find again. Threadkeep keeps it in a library you can search, or saves it to a file on your own computer.',
     say: 'Save, search and export your AI chats as Markdown, text, JSON, PDF or Word. Version 2.0 is on Firefox and Chrome for ChatGPT, Claude, Gemini and DeepSeek. Everything stays in your browser.',
-    facts: ['Free on Firefox', 'Free on Chrome', 'Stays in your browser'], cta: [['Add to Firefox, free', AMO('threadkeep-deepseek'), 'up'], ['Add to Chrome, free', 'https://chromewebstore.google.com/detail/threadkeep-ai-chat-export/ljgbggaigllccpkekifimabljmneaiec', 'up'], ['Ask a question', 'mailto:kyle@skillmerc.com', '']],
-    alt: ['Add to Chrome, free', 'https://chromewebstore.google.com/detail/threadkeep-ai-chat-export/ljgbggaigllccpkekifimabljmneaiec'] },
+    facts: ['Free on Firefox', 'Free on Chrome', 'Stays in your browser'], cta: [['Add to Chrome, free', 'https://chromewebstore.google.com/detail/threadkeep-ai-chat-export/ljgbggaigllccpkekifimabljmneaiec', 'up'], ['Add to Firefox, free', AMO('threadkeep-deepseek'), 'up'], ['Ask a question', 'mailto:kyle@skillmerc.com', '']],
+    alt: ['Add to Chrome, free', 'https://chromewebstore.google.com/detail/threadkeep-ai-chat-export/ljgbggaigllccpkekifimabljmneaiec'],
+    hubAlt: ['Add to Firefox, free', AMO('threadkeep-deepseek')] },
   riskwell: { cat: 'more', name: 'Riskwell for Jira', doc: 'risk', stamp: 'Reviewed', hero: true,
     tag: 'Every project risk, <em>in one register.</em>',
     tale: 'The risk register is a spreadsheet. It was last opened at kickoff. Riskwell keeps it inside the Jira project, next to the work, and emails the risk owner when a review is due.',
     say: 'Riskwell keeps a risk register in each Jira project: inherent and residual scores, a heat map, review reminders, CSV export and a Rovo agent.',
     facts: ['Jira', 'Heat map', 'CSV export'], cta: [] },
   apify: { cat: 'data', name: 'Data tools', link: '/#data',
-    promo: ['11 scrapers and monitors on Apify. Pay only for the rows you get.', 'Browse on Apify', 'https://apify.com/skillmerc'] },
+    promo: ['Scrapers and monitors on Apify. Pay only for the rows you get.', 'Browse on Apify', 'https://apify.com/skillmerc'] },
   'form-d': { cat: 'data', name: 'Form D filings' },
   'wayback-machine': { cat: 'data', name: 'Wayback Machine Scraper', link: '/apify/internet-archive-search-scraper/' },
   'youtube-transcripts': { cat: 'data', name: 'YouTube Transcript Scraper', link: '/apify/youtube-transcript-scraper-pro/', promo: ['Transcripts of public YouTube videos, channels and playlists as text with timestamps. USD 1 per 1,000 on Apify\'s free plan; failed videos are free.', 'Open on Apify', 'https://apify.com/skillmerc/youtube-transcript-scraper-pro'] },
@@ -178,11 +185,12 @@ const PLIST = ({ nData, minPrice }) => [
     ['301', 'Keep a risk register and heat map in each Jira project', 'Riskwell', 'Not on sale yet', 'review', 'In review at Atlassian', '/riskwell/'],
     ['302', 'Write decisions down where the team already works', 'Decision Keeper for Confluence', '<b>Free</b> for up to 10 live decisions', 'live', 'Live', '/decision-log-confluence/'],
     ['303', 'Ask for proof before a Jira work item ships', 'Ship Rules', 'Not on sale yet', 'review', 'In review at Atlassian', '/ship-rules/']]],
-  ['Browser', '2 add-ons', [
+  ['Browser', '3 add-ons', [
     ['401', 'Turn any web table or list into Excel', 'List & Table Scraper for Firefox and Chrome', '<b>Free.</b> Pro from USD 4 a month', 'live', 'Live', '/list-table-scraper/'],
-    ['402', 'Save, search and export your AI chats', 'Threadkeep for Firefox and Chrome', '<b>Free.</b> Pro from USD 4.99 a month', 'live', 'Live', '/threadkeep/']]],
-  ['Public data', `${nData} tools, 1 free list`, [
-    ['501', 'Pull company filings, funding rounds and listings into a sheet', `${nData} data tools on Apify`, minPrice != null ? `From USD ${minPrice} per 1,000 rows` : 'Pay per result', 'live', 'Live', '#data'],
+    ['402', 'Save, search and export your AI chats', 'Threadkeep for Firefox and Chrome', '<b>Free.</b> Pro from USD 4.99 a month', 'live', 'Live', '/threadkeep/'],
+    ['403', 'Get an alert when part of a web page changes', 'Changekeep for Firefox', '<b>Free.</b> Pro is coming', 'live', 'Live', '/changekeep/']]],
+  ['Public data', 'Apify, plus 1 free list', [
+    ['501', 'Pull company filings, funding rounds and listings into a sheet', 'Data tools on Apify', minPrice != null ? `From USD ${minPrice} per 1,000 rows` : 'Pay per result', 'live', 'Live', '#data'],
     ['502', 'See which companies raised money this week', 'SEC Form D filings, updated daily', '<b>Free</b>', 'live', 'Live', '/form-d/']]],
 ];
 
@@ -195,7 +203,7 @@ const SCREEN = {
   books: ({ no = 'Invoice 1042' } = {}) => `<span class="cap">${esc(no)}</span>${row('Net', '\u00a379.17')}${row('VAT 20%', '\u00a315.83')}${row('Total', '\u00a395.00', 'tot')}<span class="chip">In the books</span>`,
   tables: () => `<span class="cap">6 rows &middot; export.xlsx</span>${row('Desk lamp', '$39')}${row('Office chair', '$189')}${row('Monitor arm', '$59')}${row('USB-C hub', '$29')}`,
   data: ({ rows = [], date = '' } = {}) => `<span class="cap">Form D${date ? ' &middot; ' + esc(date) : ''}</span>${(rows.length ? rows : [['Updated every weekday', '']]).map(([a, b]) => row(a, b)).join('')}`,
-  chat: () => `<span class="cap">DeepSeek chat</span><span class="big">24 of 24</span><span class="sub">messages saved, in order</span><span class="fm"><span>MD</span><span>TXT</span><span>JSON</span><span>PDF</span><span>DOC</span></span>`,
+  chat: () => `<span class="cap">AI chat</span><span class="big">24 of 24</span><span class="sub">messages saved, in order</span><span class="fm"><span>MD</span><span>TXT</span><span>JSON</span><span>PDF</span><span>DOC</span></span>`,
   risk: () => `<span class="cap">Risk register</span><span class="grid5">${['', '', 'm', 'h', 'h', '', '', 'm', 'x', 'h', '', '', 'm', 'm', 'h', '', '', '', 'm', 'm', '', '', '', '', ''].map(c => `<i${c ? ` class="${c}"` : ''}></i>`).join('')}</span><span class="chip wait">Review due</span>`,
   min: () => `<span class="cap">Decision record</span><span class="bar" style="width:100%"></span><span class="bar" style="width:82%"></span><span class="bar" style="width:64%"></span><span class="chip">Decided</span>`,
   tag: () => `<span class="cap">Ship rules</span><span class="tick y"><i></i>Tests linked</span><span class="tick y"><i></i>Rollback noted</span><span class="tick"><i></i>Reviewed by a person</span><span class="chip wait">Not ready yet</span>`,
@@ -211,15 +219,15 @@ const shotSrc = (s) => s.p || `/assets/shots/${s.f}`;
 
 // ---------- shared chrome ----------
 const head = ({ title, desc, url, extra = '' }) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><meta property="og:type" content="website"><meta property="og:site_name" content="SKILLMERC"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0c0e"><meta name="color-scheme" content="dark"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/touch.png"><link rel="preload" href="/assets/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css?v=${ver()}"><script>document.documentElement.classList.add('js')</script>${extra}</head>`;
-const NAV = [['Tools', '/#kit', 'kit'], ['Operations', '/operations/', 'operations'], ['Guides', '/guides/', 'guides'], ['About', '/about/', 'about']];
+const NAV = HOME12 ? [['Tools', '/#kit', 'kit'], ['Guides', '/guides/', 'guides'], ['About', '/about/', 'about']] : [['Tools', '/#kit', 'kit'], ['Operations', '/operations/', 'operations'], ['Guides', '/guides/', 'guides'], ['About', '/about/', 'about']];
 const navHtml = (here = '') => `<a class="skip" href="#main">Skip to content</a><header class="nav"><div class="wrap nav-in">${brand}<nav class="nav-links" aria-label="Main">${NAV.map(([t, h, k]) => `<a href="${h}"${k === here ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<a class="boxed" href="mailto:kyle@skillmerc.com">Contact</a></nav><button class="kbtn" type="button" data-k aria-label="Search tools and guides"><svg class="ki" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 3.5 3.5"/></svg><span>Search</span><kbd>&#8984;K</kbd></button><button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div></header>`;
 const footHtml = () => `<footer class="foot"><div class="wrap"><div class="foot-grid">
-<div class="foot-about">${brand}<p>Tools for online stores, bookkeeping and data.</p><p>SKILLMERC (Pty) Ltd, South Africa.<br>Reg. ${REG}<br><a href="mailto:kyle@skillmerc.com">kyle@skillmerc.com</a></p></div>
-<div><h2 class="fh">Tools</h2><ul><li><a href="/sa-shipping-woocommerce/">Shipping for WooCommerce</a></li><li><a href="/payfast-woocommerce/">PayFast for WooCommerce</a></li><li><a href="/sage-accounting-woocommerce/">WooCommerce to Sage</a></li><li><a href="/freeagent-woocommerce/">WooCommerce to FreeAgent</a></li><li><a href="/shopify-freeagent/">Ledgerline for Shopify</a></li><li><a href="/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/threadkeep/">Threadkeep</a></li><li><a href="/#data">Data tools on Apify</a></li></ul></div>
+<div class="foot-about">${brand}<p>${CATLINE}.</p><p>SKILLMERC (Pty) Ltd, South Africa.<br>Reg. ${REG}<br><a href="mailto:kyle@skillmerc.com">kyle@skillmerc.com</a></p></div>
+<div><h2 class="fh">Tools</h2><ul><li><a href="/sa-shipping-woocommerce/">Shipping for WooCommerce</a></li><li><a href="/payfast-woocommerce/">PayFast for WooCommerce</a></li><li><a href="/sage-accounting-woocommerce/">WooCommerce to Sage</a></li><li><a href="/freeagent-woocommerce/">WooCommerce to FreeAgent</a></li><li><a href="/shopify-freeagent/">Ledgerline for Shopify</a></li><li><a href="/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/threadkeep/">Threadkeep</a></li><li><a href="/changekeep/">Changekeep</a></li><li><a href="/decision-log-confluence/">Decision Keeper for Confluence</a></li><li><a href="/#data">Data tools on Apify</a></li></ul></div>
 <div><h2 class="fh">The company</h2><ul><li><a href="/operations/">Operations</a></li><li><a href="/about/">About</a></li><li><a href="/support/">Support</a></li></ul></div>
 <div><h2 class="fh">Help and data</h2><ul><li><a href="/guides/">All guides</a></li><li><a href="/payfast-woocommerce/help/">PayFast fixes</a></li><li><a href="/form-d/">Form D filings this week</a></li><li><a href="/shopify-sage-accounting/">Shopify to Sage</a></li><li><a href="https://profiles.wordpress.org/skillmerc/">WordPress.org</a></li><li><a href="https://apify.com/skillmerc">Apify</a></li><li><a href="https://www.youtube.com/@skillmerc">YouTube</a></li></ul></div>
-<div><h2 class="fh">Privacy</h2><ul><li><a href="/privacy/website/">This website</a></li><li><a href="/privacy/email-updates/">Email updates</a></li><li><a href="/privacy/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/privacy/transcript-pull/">Transcript Pull</a></li><li><a href="/shopify-freeagent/privacy/">Ledgerline</a></li></ul></div>
-</div><div class="wordmark" aria-hidden="true">SKILLMERC</div><div class="foot-base"><span>&copy; <span data-year>2026</span> SKILLMERC (Pty) Ltd. Reg. ${REG}</span><span>Made by SKILLMERC.</span></div><p class="foot-ind">SKILLMERC is independent. It is not affiliated with PayFast, Sage, FreeAgent, The Courier Guy or DeepSeek. Those names belong to their owners.</p></div></footer>`;
+<div><h2 class="fh">Privacy</h2><ul><li><a href="/privacy/website/">This website</a></li><li><a href="/privacy/email-updates/">Email updates</a></li><li><a href="/privacy/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/privacy/threadkeep/">Threadkeep</a></li><li><a href="/privacy/changekeep/">Changekeep</a></li><li><a href="/privacy/transcript-pull/">Transcript Pull</a></li><li><a href="/shopify-freeagent/privacy/">Ledgerline</a></li></ul></div>
+</div><div class="wordmark" aria-hidden="true">SKILLMERC</div><div class="foot-base"><span>&copy; <span data-year>2026</span> SKILLMERC (Pty) Ltd. Reg. ${REG}</span><span>Made by SKILLMERC.</span></div><p class="foot-ind">SKILLMERC is independent. It is not affiliated with PayFast, Sage, FreeAgent, The Courier Guy, WooCommerce, Shopify, Atlassian, Mozilla, Google, Microsoft, OpenAI, Anthropic or DeepSeek. Those names belong to their owners.</p></div></footer>`;
 const scripts = () => `<script src="/assets/site.js?v=${ver()}" defer></script>`;
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 const btn = ([label, href, dir, aria], cls) => `<a class="btn ${cls}${dir ? ' ' + dir : ''}" href="${href}"${aria ? ` aria-label="${esc(aria)}"` : ''}${/^https?:/.test(href) ? ' rel="noopener"' : ''}>${esc(label)} ${dir === 'up' ? ARROW_UP : dir === 'dn' ? ARROW_DN : ARROW}</a>`;
@@ -347,9 +355,9 @@ const PICKS = {
   fa: ['WooCommerce to FreeAgent', 'Every paid order becomes a contact, a VAT invoice and a payment in FreeAgent. Free.', 'Get it free', WP('skillmerc-sync-for-freeagent'), '/freeagent-woocommerce/'],
   ll: ['Ledgerline for Shopify', 'Paid Shopify orders into FreeAgent as VAT invoices, marked paid. In review at Shopify: get one email at launch.', 'Get the launch email', '/shopify-freeagent/#notify', '/shopify-freeagent/'],
   shsage: ['Shopify to Sage Accounting', 'Your options for getting Shopify sales into Sage today, and what Ledgerline for Sage UK will do.', 'Read the options', '/shopify-sage-accounting/', ''],
-  lts: ['List & Table Scraper', 'One click turns any table or list on a web page into Excel, CSV or JSON. Free up to 3 pages per run, in Firefox and Chrome.', 'Add to Firefox, free', AMO('list-table-scraper'), '/list-table-scraper/'],
+  lts: ['List & Table Scraper', 'One click turns any table or list on a web page into Excel, CSV or JSON. Free up to 3 pages per run, in Chrome and Firefox.', 'Add to Chrome, free', 'https://chromewebstore.google.com/detail/list-table-web-scraper-ex/jikilncomjfjaphhffkghehnackohggf', '/list-table-scraper/'],
   data: ['Data tools on Apify', 'Company filings, funding rounds and listings, straight into a spreadsheet. Pay per row.', 'Browse on Apify', 'https://apify.com/skillmerc', '/#data'],
-  tk: ['Threadkeep', 'Save, search and export your AI chats as Markdown, text, JSON, PDF or Word. Free on Firefox and Chrome.', 'Add to Firefox, free', AMO('threadkeep-deepseek'), '/threadkeep/'],
+  tk: ['Threadkeep', 'Save, search and export your AI chats as Markdown, text, JSON, PDF or Word. Free on Chrome and Firefox.', 'Add to Chrome, free', 'https://chromewebstore.google.com/detail/threadkeep-ai-chat-export/ljgbggaigllccpkekifimabljmneaiec', '/threadkeep/'],
 };
 // In the in-tray: built and tested, waiting on a store's review. Update as reviews land.
 const LAB = [
@@ -404,7 +412,7 @@ export const ARROW_R = ARROW;
 // NO COMPANY FIGURES ON THE PUBLIC SITE (Kyle, 21 Nov 2026: "we shouldnt show these numbers on the live site ... not sharing
 // confidential info"). Never publish revenue, costs, user counts, customer counts, agent run or session counts, targets or budgets.
 // The strip and the console below show only what the price list already says and how the company is organised.
-export const scoreStrip = ({ nLive = 0, nFree = 0, nReview = 0 } = {}) => { const cells = [['Tools live', String(nLive), 'In their stores today'], ['Free to start', String(nFree), 'No card needed'], ['In store review', String(nReview), 'Coming next'], ['Departments', String(DEPTS.length), 'One task queue']];
+export const scoreStrip = ({ nLive = 0, nFree = 0, nReview = 0, nGuides = 0 } = {}) => { const cells = [['Tools live', String(nLive), 'In their stores today'], ['Free to start', String(nFree), 'No card needed'], ['In store review', String(nReview), 'Coming next'], HOME12 ? ['Guides', String(nGuides), 'Fixes for real problems'] : ['Departments', String(DEPTS.length), 'One task queue']];
   return `<div class="score score-4"><div class="wrap"><dl class="score-grid">${cells.map(([l, v, s]) => `<div><dt>${l}</dt><dd>${v}</dd><dd class="s">${esc(s)}</dd></div>`).join('')}</dl></div></div>`; };
 // The operations panel: the eight departments and what each one covers, drawn as a console. No counts.
 const OPS_TAG = { direction: 'Priorities', research: 'Demand', engineering: 'Build and maintain', quality: 'Review', support: 'Every day', growth: 'Listings', finance: 'Ledger', oversight: 'Audit' };
@@ -424,9 +432,9 @@ export function homeBody({ actors = [], priceLine = () => '', fdDays = [] } = {}
     ['books', 'clamp(170px,18vw,276px)', 55, 64, 4, 1.1, '#books', 'Bookkeeping', '42vw', 6, 46],
     ['tables', 'clamp(150px,15.5vw,236px)', 80, 52, 2, 1.8, '#tables', 'Web tables into Excel', '36vw', 56, 54],
     ['data', 'clamp(130px,12.5vw,190px)', 73, 73, 5, .9, '#data', 'Public data', '0px', 0, 0, dataOpts],
-    ['chat', 'clamp(118px,11vw,168px)', 87.5, 77, 3, 1.2, '#chats', 'DeepSeek chats', '0px', 0, 0],
+    ['chat', 'clamp(118px,11vw,168px)', 87.5, 77, 3, 1.2, '#chats', 'AI chats', '0px', 0, 0],
   ];
-  const dlist = `<div class="ledger" data-rv><div class="ledger-head"><h3>All ${actors.length} data tools</h3><p>Run on Apify. Pay per result.</p></div><div class="dlist">${actors.map(a => `<a href="/apify/${a.name}/" title="${esc(a.title.split(' - ')[0])}"><b>${esc(a.title.split(' - ')[0])}</b><span>${esc((String(priceLine(a)).match(/USD [\d.]+ per 1,000/) || ['Apify'])[0])}</span></a>`).join('')}</div></div>`;
+  const dlist = `<div class="ledger" data-rv><div class="ledger-head"><h3>Data tools</h3><p>Run on Apify. Pay per result. <a href="https://apify.com/skillmerc">See them all on Apify</a>.</p></div><div class="dlist">${actors.map(a => `<a href="/apify/${a.name}/" title="${esc(a.title.split(' - ')[0])}"><b>${esc(a.title.split(' - ')[0])}</b><span>${esc((String(priceLine(a)).match(/USD [\d.]+ per 1,000/) || ['Apify'])[0])}</span></a>`).join('')}</div></div>`;
   const pickG = ['payfast-order-still-pending', 'courier-guy-no-shipping-method', 'wikipedia-table-to-excel', 'freeagent-shopify-integration-discontinued', 'pudo-woocommerce', 'importhtml-not-working'];
   const glinks = pickG.map(s => guides.find(g => g.segs[2] === s)).filter(Boolean).concat(guides).filter((g, i, a) => a.indexOf(g) === i).slice(0, 6);
   const groupName = (seg) => (GUIDE_GROUPS.find(g => g[0] === seg) || [, 'Guide'])[1];
@@ -438,8 +446,8 @@ export function homeBody({ actors = [], priceLine = () => '', fdDays = [] } = {}
     ['#shipping', 'Courier rates', 'guessed', 'quoted', 'WooCommerce'],
     ['#payments', 'Payments', 'chased', 'confirmed', 'WooCommerce'],
     ['#books', 'Invoices', 'retyped', 'filed', 'Sage, FreeAgent'],
-    ['#tables', 'Web tables', 'copied', 'exported', 'Firefox, Chrome'],
-    ['#chats', 'DeepSeek chats', 'lost', 'saved', 'Firefox, Chrome'],
+    ['#tables', 'Web tables', 'copied', 'exported', 'Chrome, Firefox'],
+    ['#chats', 'AI chats', 'lost', 'saved', 'Chrome, Firefox'],
     ['#data', 'Public data', 'dug up', 'delivered', 'Apify'],
   ];
   const JOBS = [
@@ -456,22 +464,29 @@ export function homeBody({ actors = [], priceLine = () => '', fdDays = [] } = {}
   say: 'Paid orders become invoices with the right VAT, plus the payment, in Sage or FreeAgent. No retyping at month end.',
   fx: ['Free for WooCommerce', 'Sage Accounting', 'FreeAgent'], ctas: [['Sage plugin', '/sage-accounting-woocommerce/', ''], ['FreeAgent plugin', '/freeagent-woocommerce/', '']],
   also: 'On Shopify? FreeAgent switched off its own Shopify link in 2025. <a href="/shopify-freeagent/">Ledgerline</a> is coming to fill it.', doc: orbFig('inv') },
-    { id: 'tables', n: '04', label: 'Web tables', plat: 'Firefox &middot; Chrome', h2: 'Web tables and lists. Into Excel.',
+    { id: 'tables', n: '04', label: 'Web tables', plat: 'Chrome &middot; Firefox', h2: 'Web tables and lists. Into Excel.',
   tale: 'You need that table, or that page of product cards, in Excel. You select it, copy it, paste it, and get one long column of soup. This add-on finds the rows and puts each field in its own column.',
   say: 'List &amp; Table Scraper follows the Next button and exports CSV, Excel or JSON. Scraped data stays in your browser.',
-  fx: ['Free up to 3 pages', '*Pro up to 500', 'From USD 4 a month'], ctas: [['Add to Firefox, free', AMO('list-table-scraper'), 'up'], ['Add to Chrome, free', 'https://chromewebstore.google.com/detail/list-table-web-scraper-ex/jikilncomjfjaphhffkghehnackohggf', ''], ['Watch the demo', '/list-table-scraper/#demo', '']],
+  fx: ['Free up to 3 pages', '*Pro up to 500', 'From USD 4 a month'], ctas: [['Add to Chrome, free', 'https://chromewebstore.google.com/detail/list-table-web-scraper-ex/jikilncomjfjaphhffkghehnackohggf', 'up'], ['Add to Firefox, free', AMO('list-table-scraper'), ''], ['Watch the demo', '/list-table-scraper/#demo', '']],
   also: (asbfOn() ? 'Black Friday on AppSumo: lifetime Pro is USD 17.10 until 1 Dec 2026, 18:00 UTC. Sold by AppSumo under its own 60-day refund policy.' : 'Lifetime deal: Pro is USD 19 or less, once, on AppSumo, under AppSumo\'s own 60-day refund policy.') + ' <a href="https://appsumo.com/pl/list-table-scraper-your-website/" rel="sponsored">See the deal on AppSumo</a>. Partner link: AppSumo pays us a larger share when you buy through it, and your price is the same.', doc: orbFig('print') },
-    { id: 'chats', n: '05', label: 'AI chats', plat: 'Firefox &middot; Chrome', h2: 'AI chats, saved properly.',
+    { id: 'chats', n: '05', label: 'AI chats', plat: 'Chrome &middot; Firefox', h2: 'AI chats, saved properly.',
   tale: HUBS.threadkeep.tale,
   say: HUBS.threadkeep.say,
-  fx: ['Free', '*Pro from USD 4.99 a month', 'Stays in your browser'], ctas: [['Add to Firefox, free', AMO('threadkeep-deepseek'), 'up'], ['Add to Chrome, free', 'https://chromewebstore.google.com/detail/threadkeep-ai-chat-export/ljgbggaigllccpkekifimabljmneaiec', ''], ['How it works', '/threadkeep/', '', 'How Threadkeep works']], doc: orbFig('chat') },
+  fx: ['Free', '*Pro from USD 4.99 a month', 'Stays in your browser'], ctas: [['Add to Chrome, free', 'https://chromewebstore.google.com/detail/threadkeep-ai-chat-export/ljgbggaigllccpkekifimabljmneaiec', 'up'], ['Add to Firefox, free', AMO('threadkeep-deepseek'), ''], ['How it works', '/threadkeep/', '', 'How Threadkeep works']], doc: orbFig('chat') },
     { id: 'data', n: '06', label: 'Public data', plat: 'Apify', h2: 'Public data, by the row.',
   tale: 'Public records are free. Getting them into a spreadsheet is the part that eats the afternoon. These tools run on Apify, and you pay only for the rows you get.',
   say: 'Company filings, funding rounds, transcripts and car listings, pulled straight into a spreadsheet.',
-  fx: [`${actors.length} data tools`, minPrice != null ? `From USD ${minPrice} per 1,000 rows` : 'Pay per result', 'Nothing to install'], ctas: [['Browse on Apify', 'https://apify.com/skillmerc', 'up'], ['Who raised money this week', '/form-d/', '']],
+  fx: ['Data tools on Apify', minPrice != null ? `From USD ${minPrice} per 1,000 rows` : 'Pay per result', 'Nothing to install'], ctas: [['Browse on Apify', 'https://apify.com/skillmerc', 'up'], ['Who raised money this week', '/form-d/', '']],
   doc: orbFig('card', dataOpts) },
   ];
   JOBS[JOBS.length - 1].extra = `<div class="jx">${dlist}</div>`.replace(/ data-rv/g, '');
+  if (HOME12) {
+    const ORDER = ['chats', 'tables', 'shipping', 'payments', 'books', 'data'];
+    const J = ORDER.map(id => JOBS.find(j => j.id === id));
+    const S = ORDER.map(id => STRUCK.find(r => r[0] === '#' + id));
+    const P = ['Browser', 'WooCommerce', 'Jira and Confluence', 'Shopify', 'Public data'].map(g => plist.find(x => x[0] === g)).filter(Boolean);
+    return home12({ nLive, nFree, nReview, guides, glinks, P, J, S });
+  }
   return `<section class="tscreen" aria-labelledby="hero-h"><div class="hero-bg" aria-hidden="true"></div><div class="wrap hero-grid">
 <div class="hero-tx">
 <p class="eyebrow">SKILLMERC (Pty) Ltd &middot; South Africa</p>
@@ -529,7 +544,65 @@ ${JOBS.map((j, i) => job({ ...j, on: i === 0 })).join('\n')}
 <div class="ct-grid"><div><h2 class="hx" aria-label="Got a boring job? Hand it over.">Got a boring job? <del>Keep it.</del> Hand it over.</h2>
 <p><a class="mail" href="mailto:kyle@skillmerc.com">kyle@skillmerc.com</a></p>
 <p class="say">Questions, bugs, or a tool you wish existed. Every email gets read.</p></div>
-<div class="sig"><div><span class="lbl">Company</span><p>SKILLMERC (Pty) Ltd. <a href="/about/">About us</a></p></div><div><span class="lbl">Registration</span><p>${REG}, South Africa</p></div><div><span class="lbl">Sells through</span><p>WordPress.org, Firefox Add-ons, Chrome Web Store, Apify, Freemius</p></div></div></div>
+<div class="sig"><div><span class="lbl">Company</span><p>SKILLMERC (Pty) Ltd. <a href="/about/">About us</a></p></div><div><span class="lbl">Registration</span><p>${REG}, South Africa</p></div><div><span class="lbl">Sells through</span><p>Chrome Web Store, Firefox Add-ons, WordPress.org, Atlassian Marketplace, Apify, AppSumo</p></div></div></div>
+</div></section>`;
+}
+
+// Homepage v12 (HOME12). Buyer first: the struck list is the hero's menu, then the jobs, the price list, four promises,
+// what is next and the fixes. The company story lives on /operations/. Each promise must stay literally true of every live tool.
+const PROMISES = ({ nLive, nFree }) => [
+  ['One job each', 'Every tool is built for a single job. Less to learn, less to go wrong.'],
+  ['Free to start', `${nFree} of ${nLive} tools are free to start, with no card. Every starting price is on our price list, with no sign-up to see it.`],
+  ['Your data stays yours', 'The browser add-ons keep what they read in your browser. None of it is sent to us.'],
+  ['Checked before it ships', 'Every release, store listing and claim we write here is reviewed before it goes out, by a reviewer who did not make it.'],
+];
+function home12({ nLive, nFree, nReview, guides, glinks, P, J, S }) {
+  const struckUl = `<ul class="struck" data-struck>${S.map(([h, noun, was, now, where], i) => `<li><a href="${h}" style="--n:${i}" aria-label="${esc(noun)}: ${esc(now)}, not ${esc(was)}. For ${esc(where)}."><span class="sn">${esc(noun)}</span> <span class="sv"><del>${esc(was)}</del> <ins>${esc(now)}.</ins></span> <span class="sm">${esc(where)}</span>${ARROW}</a></li>`).join('')}</ul>`;
+  return `<section class="tscreen h12" aria-labelledby="hero-h"><div class="hero-bg" aria-hidden="true"></div><div class="wrap hero-grid">
+<div class="hero-tx">
+<p class="eyebrow">${nLive} tools &middot; ${nFree} free to start</p>
+<h1 id="hero-h"><span class="ln">The boring parts,</span> <span class="ln hot">handled.</span></h1>
+<p class="hero-sub">${CATLINE}. Each does one job, properly.</p>
+<div class="row-ctas">${btn([`See the ${nLive} tools`, '#kit', 'dn'], '')}${btn(['Our standard', '#standard', 'dn'], 'btn-line')}</div>
+</div>
+<figure class="ops ops-hero menu12" aria-labelledby="menu-h"><figcaption class="ops-top"><span id="menu-h">What we handle</span><span class="ops-live"><i></i>Live</span></figcaption>${struckUl}</figure>
+</div>${scoreStrip({ nLive, nFree, nReview, nGuides: guides.length })}</section>
+
+<section class="sec" id="jobs"><div class="wrap"><h2 class="vh">What the tools do</h2>
+<div class="jobs" data-jobs><div class="jtabs" role="tablist" aria-label="The jobs">${J.map((j, i) => jtab(j, i === 0)).join('')}</div>
+${J.map((j, i) => job({ ...j, on: i === 0 })).join('\n')}
+</div>
+<p class="eg">The figures inside the glass are examples.</p>
+<noscript><style>.jtabs{display:none}.jpanel{display:grid!important;margin-top:30px;padding-top:30px;border-top:1px solid var(--line)}</style></noscript>
+</div></section>
+
+<section class="sec" id="kit"><div class="wrap">
+<div class="sec-head"><h2 class="hx">The price list.</h2><p>${nLive} tools you can have today.</p></div>
+<div class="plist">${P.map(([g, sub, rows]) => [g, sub, rows.filter(r => r[4] === 'live'), rows.length]).filter(([, , rows]) => rows.length).map(([g, sub, rows, all]) => `<div class="pgroup"><h3>${esc(g)}${rows.length === all ? `<small>${esc(sub)}</small>` : ''}</h3><div>${rows.map(([no, jb, tool, price, st, stl, href]) => `<a class="prow" href="${href}"><span class="job">${esc(jb)}<small>${esc(tool)}</small></span><span class="pr">${price}</span><span class="go">${ARROW}</span></a>`).join('')}</div></div>`).join('')}</div>
+<p class="pnote">Prices in US dollars. Every tool on this list is in its store today.</p>
+</div></section>
+
+<section class="sec rules-sec" id="standard"><div class="wrap">
+<div class="sh"><h2 class="hx">The standard.</h2><a class="tlink" href="/operations/">How the company runs ${ARROW}</a></div>
+<p class="lede">Four rules we hold every tool to.</p>
+<ol class="rules rules-4">${PROMISES({ nLive, nFree }).map(([a, p], i) => `<li><i>${String(i + 1).padStart(2, '0')}</i><b>${esc(a)}</b><p>${esc(p)}</p></li>`).join('')}</ol>
+</div></section>
+
+<section class="sec" id="lab"><div class="wrap"><div class="duo">
+<div>
+<h2 class="hx duo-h">Next up, in store review</h2>
+<ul class="mini">${LAB.map(([h, n, p, , who]) => `<li><a href="${h}"><span class="nu"><b>${esc(n)}</b><small>${esc(p)}</small></span><span class="w">${esc(who)}</span></a></li>`).join('')}</ul></div>
+<div id="guides">
+<h2 class="hx duo-h">Stuck? Read the fix.</h2>
+<ul class="mini">${glinks.map(g => `<li><a href="${g.url}"><span class="t1">${esc(g.h1)}</span>${ARROW}</a></li>`).join('')}</ul>
+<div class="row-ctas"><a class="tlink" href="/guides/">All ${guides.length} guides ${ARROW}</a></div></div>
+</div></div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+<div class="ct-grid"><div><h2 class="hx" aria-label="Got a boring job? Hand it over.">Got a boring job? <del>Keep it.</del> Hand it over.</h2>
+<p><a class="mail" href="mailto:kyle@skillmerc.com">kyle@skillmerc.com</a></p>
+<p class="say">Questions, bugs, or a tool you wish existed. Every email gets read.</p></div>
+<div class="sig"><div><span class="lbl">Company</span><p>SKILLMERC (Pty) Ltd. <a href="/about/">About us</a></p></div><div><span class="lbl">Registration</span><p>${REG}</p></div><div><span class="lbl">Sells through</span><p>Chrome Web Store, Firefox Add-ons, WordPress.org, Atlassian Marketplace, Apify, AppSumo</p></div></div></div>
 </div></section>`;
 }
 
