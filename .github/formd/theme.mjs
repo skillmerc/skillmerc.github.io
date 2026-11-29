@@ -121,7 +121,7 @@ const HUBS = {
     tag: 'Combine monthly files. <em>Repeat it next month.</em>',
     tale: 'Rowrecipe cleans messy tables and combines many files into one sheet, in your browser. Next month, run the recipe on the new files: the same sheet, and a list of what changed.',
     say: 'For people who copy data into spreadsheets every month: branch reports, supplier price lists, bank and order exports.',
-    facts: ['Runs in your browser', 'Excel and CSV', 'Coming soon'], cta: [['Open Rowrecipe', '#open', 'dn'], ['How it works', '#jobs', 'dn']],
+    facts: ['Runs in your browser', 'Excel and CSV', '*Pro from USD 4 a month'], cta: [['Open Rowrecipe', '#open', 'dn'], ['How it works', '#jobs', 'dn']],
     img: { src: '/rowrecipe/img/month-two.png', w: 1232, h: 602, alt: 'Rowrecipe, month two of the sample recipe Monthly branch report: Rows: 13. Columns: 7. Files: 3. A card, What is different from last month: branch-pretoria-2026-11.csv has a new column "Discount". It is left out, so the sheet keeps last month\'s columns. Buttons Add column, Update recipe and Save as a new recipe.', cap: 'Month two of the sample recipe: one new column, named before you save.' },
     promo: ['Combine your monthly files into one clean sheet. Next month, run the recipe again.', 'How it works', '/rowrecipe/'] },
   privacy: { cat: 'more', name: 'Privacy' },
