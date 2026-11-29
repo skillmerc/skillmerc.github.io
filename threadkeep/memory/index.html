@@ -117,6 +117,7 @@
 }
 </code></pre>
 <p>For Cursor and VS Code, add <code>&quot;type&quot;: &quot;stdio&quot;</code> next to &quot;command&quot;. npx downloads threadkeep-mcp from npmjs.com the first time, and may check there for a newer copy when it starts.</p>
+<p>On Windows, if Claude Desktop does not start the server with &quot;command&quot;: &quot;npx&quot;, wrap npx in cmd: <code>&quot;command&quot;: &quot;cmd&quot;</code> with <code>&quot;args&quot;: [&quot;/c&quot;, &quot;npx&quot;, &quot;-y&quot;, &quot;threadkeep-mcp@0.1.0&quot;, &quot;--dir&quot;, &quot;&lt;your folder&gt;&quot;]</code>.</p>
 <h2>Try it</h2>
 <p>Ask your app something like: &quot;Search my saved chats for the pricing plan we discussed.&quot; It should call search_chats and quote the chats it found. Expand the tool call to see what it read.</p>
 <h2>Privacy</h2>
