@@ -104,8 +104,8 @@ const HUBS = {
     tale: 'The add-on finds the rows in tables, search results and product cards, and puts each field in its own column.',
     say: 'It follows the Next button and exports CSV, Excel or JSON. Scraped data stays in your browser.',
     facts: ['Free up to 3 pages', '*Pro up to 500 pages', 'No account needed'],
-    cta: [['Add to Chrome, free', 'https://chromewebstore.google.com/detail/list-table-web-scraper-ex/jikilncomjfjaphhffkghehnackohggf?utm_source=skillmerc.com&utm_medium=site&utm_campaign=lt-hub-hero', 'up'], ['Add to Firefox, free', AMO('list-table-scraper'), 'up'], ['Watch the demo', '#demo', 'dn']],
-    promo: ['Tables and lists on a web page, into Excel, CSV or JSON.', 'Add to Chrome, free', 'https://chromewebstore.google.com/detail/list-table-web-scraper-ex/jikilncomjfjaphhffkghehnackohggf'],
+    cta: [['Add to Chrome, free', 'https://chromewebstore.google.com/detail/list-table-scraper-table/jikilncomjfjaphhffkghehnackohggf?utm_source=skillmerc.com&utm_medium=site&utm_campaign=lt-hub-hero', 'up'], ['Add to Firefox, free', AMO('list-table-scraper'), 'up'], ['Watch the demo', '#demo', 'dn']],
+    promo: ['Tables and lists on a web page, into Excel, CSV or JSON.', 'Add to Chrome, free', 'https://chromewebstore.google.com/detail/list-table-scraper-table/jikilncomjfjaphhffkghehnackohggf'],
     alt: ['Add to Firefox, free', AMO('list-table-scraper')],
     hubAlt: ['Add to Firefox, free', AMO('list-table-scraper')] },
   // Sealboard: its pages are built only when switches.json sealboard is true (gen.mjs). This entry changes no other page.
@@ -128,7 +128,7 @@ const HUBS = {
   threadkeep: { cat: 'more', name: 'Threadkeep', doc: 'chat', stamp: 'Saved', hero: true,
     tag: 'AI chats, <em>saved properly.</em>',
     tale: 'An AI chat that finally got somewhere. Close the tab and it becomes a scroll you will never find again. Threadkeep keeps it in a library you can search, or saves it to a file on your own computer.',
-    say: 'Save, search and export your AI chats as Markdown, text, JSON, PDF or Word. Version 2.0 is on Firefox and Chrome for ChatGPT, Claude, Gemini and DeepSeek. Everything stays in your browser.',
+    say: 'Save, search and export your AI chats as Markdown, text, JSON, PDF or Word. On Firefox and Chrome for ChatGPT, Claude, Gemini and DeepSeek. Everything stays in your browser.',
     facts: ['Free on Firefox', 'Free on Chrome', 'Stays in your browser'], cta: [['Add to Chrome, free', 'https://chromewebstore.google.com/detail/threadkeep-ai-chat-export/ljgbggaigllccpkekifimabljmneaiec', 'up'], ['Add to Firefox, free', AMO('threadkeep-deepseek'), 'up'], ['Ask a question', 'mailto:kyle@skillmerc.com', '']],
     alt: ['Add to Chrome, free', 'https://chromewebstore.google.com/detail/threadkeep-ai-chat-export/ljgbggaigllccpkekifimabljmneaiec'],
     hubAlt: ['Add to Firefox, free', AMO('threadkeep-deepseek')] },
@@ -160,7 +160,7 @@ const SCHEMA = {
   'payfast-woocommerce': { name: 'Skillmerc Payment Gateway for PayFast', os: 'WordPress, WooCommerce', cat: 'BusinessApplication', offers: [['Free', 0], ['Pro, one site, one year', 49]], url: WP('skillmerc-payment-gateway-for-payfast') },
   'sage-accounting-woocommerce': { name: 'Skillmerc Sync for Sage Accounting', os: 'WordPress, WooCommerce', cat: 'BusinessApplication', offers: [['Free', 0]], url: WP('skillmerc-sync-for-sage-accounting') },
   'freeagent-woocommerce': { name: 'Skillmerc Sync for FreeAgent', os: 'WordPress, WooCommerce', cat: 'BusinessApplication', offers: [['Free', 0]], url: WP('skillmerc-sync-for-freeagent') },
-  'list-table-scraper': { name: 'List & Table Scraper', os: 'Firefox, Chrome', cat: 'BrowserApplication', offers: [['Free', 0], ['Pro, monthly', 4], ['Pro, yearly', 29], ['Pro, lifetime', 49]], url: AMO('list-table-scraper'), same: [AMO('list-table-scraper'), 'https://chromewebstore.google.com/detail/list-table-web-scraper-ex/jikilncomjfjaphhffkghehnackohggf'] },
+  'list-table-scraper': { name: 'List & Table Scraper', os: 'Firefox, Chrome', cat: 'BrowserApplication', offers: [['Free', 0], ['Pro, monthly', 4], ['Pro, yearly', 29], ['Pro, lifetime', 49]], url: AMO('list-table-scraper'), same: [AMO('list-table-scraper'), 'https://chromewebstore.google.com/detail/list-table-scraper-table/jikilncomjfjaphhffkghehnackohggf'] },
 };
 const CARDS = [
   { k: 'sa-shipping-woocommerce', m: 'Shipping', b: 'Shipping for WooCommerce', p: 'Live courier rates and locker pickers. Pro adds booking and labels.', ft: 'Free / Pro', href: '/sa-shipping-woocommerce/' },
@@ -282,6 +282,10 @@ const fold = (html) => { const nodes = topNodes(html); if (!nodes) return html; 
     return `<details class="fold"${x.id ? ` id="${x.id}"` : ''}${open ? ' open' : ''}><summary><h2${x.attrs}>${x.title}</h2></summary><div class="fold-b">${body}</div></details>`; }).join(''); };
 
 // ---------- content page shell ----------
+// Threadkeep 2.2 hub line (task 2173): only with the tk22 switch on (switches.json "tk22", or SITE_SWITCH_TK22=1 for a test build). Off: the line above.
+// The switch is read here with Node builtins, not imported from tk22.mjs: gen.mjs copies this one file into the Form D Action (action/.github/formd/), which has no tk22.mjs (REVIEW-TK22-PAGES F2).
+const TK22_ON = (() => { try { return JSON.parse(fs.readFileSync('switches.json', 'utf8')).tk22 === true; } catch { return false; } })() || process.env.SITE_SWITCH_TK22 === '1';
+if (TK22_ON) HUBS.threadkeep.say = 'Save, search and export your AI chats as Markdown, text, JSON, PDF or Word. Version 2.2 is on Firefox and Chrome for ChatGPT, Claude, Grok, Gemini, Gemini Notebook and DeepSeek. Everything stays in your browser.';
 // Help pages of a product with no HUBS entry (task 1724): the breadcrumb and the meta line name the product, not SKILLMERC. Only /<seg>/help/ pages use it.
 const HELP_HUBS = { changekeep: { cat: 'more', name: 'Changekeep' } };
 function docPage(rel, title, desc, body) {
@@ -355,7 +359,7 @@ const PICKS = {
   fa: ['WooCommerce to FreeAgent', 'Every paid order becomes a contact, a VAT invoice and a payment in FreeAgent. Free.', 'Get it free', WP('skillmerc-sync-for-freeagent'), '/freeagent-woocommerce/'],
   ll: ['Ledgerline for Shopify', 'Paid Shopify orders into FreeAgent as VAT invoices, marked paid. In review at Shopify: get one email at launch.', 'Get the launch email', '/shopify-freeagent/#notify', '/shopify-freeagent/'],
   shsage: ['Shopify to Sage Accounting', 'Your options for getting Shopify sales into Sage today, and what Ledgerline for Sage UK will do.', 'Read the options', '/shopify-sage-accounting/', ''],
-  lts: ['List & Table Scraper', 'One click turns any table or list on a web page into Excel, CSV or JSON. Free up to 3 pages per run, in Chrome and Firefox.', 'Add to Chrome, free', 'https://chromewebstore.google.com/detail/list-table-web-scraper-ex/jikilncomjfjaphhffkghehnackohggf', '/list-table-scraper/'],
+  lts: ['List & Table Scraper', 'One click turns any table or list on a web page into Excel, CSV or JSON. Free up to 3 pages per run, in Chrome and Firefox.', 'Add to Chrome, free', 'https://chromewebstore.google.com/detail/list-table-scraper-table/jikilncomjfjaphhffkghehnackohggf', '/list-table-scraper/'],
   data: ['Data tools on Apify', 'Company filings, funding rounds and listings, straight into a spreadsheet. Pay per row.', 'Browse on Apify', 'https://apify.com/skillmerc', '/#data'],
   tk: ['Threadkeep', 'Save, search and export your AI chats as Markdown, text, JSON, PDF or Word. Free on Chrome and Firefox.', 'Add to Chrome, free', 'https://chromewebstore.google.com/detail/threadkeep-ai-chat-export/ljgbggaigllccpkekifimabljmneaiec', '/threadkeep/'],
 };
@@ -467,7 +471,7 @@ export function homeBody({ actors = [], priceLine = () => '', fdDays = [] } = {}
     { id: 'tables', n: '04', label: 'Web tables', plat: 'Chrome &middot; Firefox', h2: 'Web tables and lists. Into Excel.',
   tale: 'You need that table, or that page of product cards, in Excel. You select it, copy it, paste it, and get one long column of soup. This add-on finds the rows and puts each field in its own column.',
   say: 'List &amp; Table Scraper follows the Next button and exports CSV, Excel or JSON. Scraped data stays in your browser.',
-  fx: ['Free up to 3 pages', '*Pro up to 500', 'From USD 4 a month'], ctas: [['Add to Chrome, free', 'https://chromewebstore.google.com/detail/list-table-web-scraper-ex/jikilncomjfjaphhffkghehnackohggf', 'up'], ['Add to Firefox, free', AMO('list-table-scraper'), ''], ['Watch the demo', '/list-table-scraper/#demo', '']],
+  fx: ['Free up to 3 pages', '*Pro up to 500', 'From USD 4 a month'], ctas: [['Add to Chrome, free', 'https://chromewebstore.google.com/detail/list-table-scraper-table/jikilncomjfjaphhffkghehnackohggf', 'up'], ['Add to Firefox, free', AMO('list-table-scraper'), ''], ['Watch the demo', '/list-table-scraper/#demo', '']],
   also: (asbfOn() ? 'Black Friday on AppSumo: lifetime Pro is USD 17.10 until 1 Dec 2026, 18:00 UTC. Sold by AppSumo under its own 60-day refund policy.' : 'Lifetime deal: Pro is USD 19 or less, once, on AppSumo, under AppSumo\'s own 60-day refund policy.') + ' <a href="https://appsumo.com/pl/list-table-scraper-your-website/" rel="sponsored">See the deal on AppSumo</a>. Partner link: AppSumo pays us a larger share when you buy through it, and your price is the same.', doc: orbFig('print') },
     { id: 'chats', n: '05', label: 'AI chats', plat: 'Chrome &middot; Firefox', h2: 'AI chats, saved properly.',
   tale: HUBS.threadkeep.tale,
