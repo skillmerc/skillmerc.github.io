@@ -1,0 +1,66 @@
+/* Shell layout on top of the SKILLMERC kit. Kit tokens only: no new colours, fonts or radii. */
+[hidden] { display: none !important; }
+.ws-main { max-width: 960px; width: 100%; margin: 0 auto; padding: var(--sk-space-8) var(--sk-space-4); box-sizing: border-box; }
+.ws-state { display: grid; gap: var(--sk-space-4); }
+.ws-hero { font-size: 56px; line-height: 1.02; font-weight: 800; letter-spacing: -0.02em; margin: 0; color: var(--sk-text); overflow-wrap: anywhere; }
+.ws-lede { font-size: var(--sk-text-lg); color: var(--sk-text-muted); margin: 0; }
+.ws-form { display: grid; gap: var(--sk-space-3); max-width: 480px; }
+.ws-error { margin: 0; min-height: 1.4em; }
+.ws-error:empty { min-height: 0; }
+
+.ws-kicker { font-family: var(--sk-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--sk-accent); font-size: var(--sk-text-md); margin: 0; }
+.ws-title { font-size: 48px; line-height: 1.05; font-weight: 800; margin: 0; color: var(--sk-text); overflow-wrap: anywhere; }
+.ws-big { font-size: 120px; line-height: 0.95; font-weight: 800; letter-spacing: -0.03em; margin: var(--sk-space-4) 0 0; color: var(--sk-accent); overflow-wrap: anywhere; }
+.ws-biglabel { font-size: var(--sk-text-lg); color: var(--sk-text-muted); margin: 0; }
+.ws-stats { display: grid; gap: var(--sk-space-2); margin: var(--sk-space-4) 0 0; max-width: 520px; }
+.ws-stat { display: flex; justify-content: space-between; gap: var(--sk-space-4); padding: var(--sk-space-3) var(--sk-space-4); background: var(--sk-surface); border: 1px solid var(--sk-line); border-radius: var(--sk-radius); }
+.ws-stat dt { color: var(--sk-text-muted); }
+.ws-stat dd { margin: 0; font-weight: 700; color: var(--sk-text); text-align: right; overflow-wrap: anywhere; }
+.ws-note { margin: 0; font-size: var(--sk-text-md); max-width: 52ch; }
+.ws-actions { display: flex; flex-wrap: wrap; gap: var(--sk-space-3); margin-top: var(--sk-space-4); }
+
+.ws-share { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: var(--sk-space-8); align-items: start; }
+.ws-card { width: 100%; height: auto; aspect-ratio: 9 / 16; border: 1px solid var(--sk-line); border-radius: var(--sk-radius); }
+.ws-side { display: grid; gap: var(--sk-space-3); min-width: 0; }
+.ws-side__title { font-size: var(--sk-text-xl); font-weight: 700; margin: 0; color: var(--sk-text); }
+.ws-share__text { width: 100%; box-sizing: border-box; min-height: 0; resize: none; font: inherit; line-height: 1.4; }
+.ws-status { margin: 0; font-size: var(--sk-text-xs); min-height: 1.4em; }
+.ws-list { display: grid; gap: var(--sk-space-2); margin-top: var(--sk-space-4); }
+.ws-cross { display: contents; }
+
+@media (max-width: 640px) {
+  .ws-main { padding: var(--sk-space-6) var(--sk-space-4); }
+  .ws-hero { font-size: 40px; }
+  .ws-title { font-size: 36px; }
+  .ws-big { font-size: 88px; }
+  .ws-share { grid-template-columns: 1fr; }
+  .ws-card { max-width: 280px; margin: 0 auto; }
+}
+
+/* Allowed Sources Finder */
+.as-form { max-width: 640px; }
+.as-drop { display: grid; gap: var(--sk-space-2); padding: var(--sk-space-4); border: 1px dashed var(--sk-line); border-radius: var(--sk-radius); }
+.as-drop--on { border-color: var(--sk-accent); }
+.as-drop__title { margin: 0; font-weight: 700; color: var(--sk-text); }
+.as-row { display: flex; flex-wrap: wrap; gap: var(--sk-space-2); align-items: center; }
+.as-row > .sk-input { flex: 1 1 200px; min-width: 0; }
+.as-picked { margin: 0; font-size: var(--sk-text-md); overflow-wrap: anywhere; }
+.as-console, .as-toml { width: 100%; box-sizing: border-box; font-family: var(--sk-mono); font-size: var(--sk-text-md); line-height: 1.4; resize: vertical; }
+.as-block { display: grid; gap: var(--sk-space-2); margin-top: var(--sk-space-4); min-width: 0; }
+.as-h2 { font-size: var(--sk-text-xl); font-weight: 700; margin: var(--sk-space-4) 0 0; color: var(--sk-text); overflow-wrap: anywhere; }
+.as-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sk-space-2); }
+.as-item { display: grid; gap: var(--sk-space-1); padding: var(--sk-space-3) var(--sk-space-4); background: var(--sk-surface); border: 1px solid var(--sk-line); border-radius: var(--sk-radius); min-width: 0; }
+.as-item__top { display: flex; flex-wrap: wrap; gap: var(--sk-space-2); align-items: center; justify-content: space-between; min-width: 0; }
+.as-host { font-family: var(--sk-mono); color: var(--sk-text); overflow-wrap: anywhere; min-width: 0; }
+.as-meta { margin: 0; font-size: var(--sk-text-md); overflow-wrap: anywhere; }
+.as-empty { padding: var(--sk-space-2) 0; }
+.as-counts .ws-stat dt { font-family: var(--sk-mono); overflow-wrap: anywhere; min-width: 0; }
+.as-over { border-color: var(--sk-accent); }
+.as-steps { margin: 0; padding-left: var(--sk-space-6); display: grid; gap: var(--sk-space-2); color: var(--sk-text); max-width: 70ch; }
+.as-steps code { font-family: var(--sk-mono); overflow-wrap: anywhere; }
+.as-link { color: var(--sk-accent); }
+.as-limits { color: var(--sk-text); }
+.as-team { display: grid; gap: var(--sk-space-2); margin-top: var(--sk-space-4); max-width: 640px; }
+.as-not { font-size: var(--sk-text-xs); }
+#copy .ws-title { font-size: 40px; }
+@media (max-width: 640px) { #copy .ws-title { font-size: 30px; } .ws-hero { font-size: 36px; } }

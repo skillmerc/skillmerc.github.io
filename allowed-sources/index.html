@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" class="sk-root sk-accent-teal" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src https://api.skillmerc.com; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Allowed Sources Finder: Read your Shopify app's extension files and get the network_access block for shopify.app.toml.</title>
+<meta name="description" content="Read your Shopify app's extension files and get the network_access block for shopify.app.toml.">
+<link rel="canonical" href="https://skillmerc.com/allowed-sources/">
+<meta property="og:title" content="Allowed Sources Finder">
+<meta property="og:description" content="Read your Shopify app's extension files and get the network_access block for shopify.app.toml.">
+<meta property="og:url" content="https://skillmerc.com/allowed-sources/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="vendor/kit/tokens.css">
+<link rel="stylesheet" href="vendor/kit/kit.css">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="sk-app">
+  <header class="sk-app-header"><span class="sk-app-brand"><span class="sk-app-brand__name">Allowed Sources Finder</span></span></header>
+  <main class="sk-app__main ws-main">
+
+    <section id="start" class="ws-state" aria-labelledby="headline">
+      <h1 class="ws-hero" id="headline">Find the hosts your app must declare.</h1>
+      <p class="ws-lede">Read your Shopify app's extension files and get the network_access block for shopify.app.toml.</p>
+      <form id="tool-form" class="sk-card ws-form as-form" novalidate>
+        <div class="as-drop" id="drop" aria-describedby="privacy-line">
+          <p class="as-drop__title">Drop your app's extensions folder here</p>
+          <p class="sk-hint">Or a .zip of it, or single files: Liquid, HTML, JS, TS, JSX, TSX, CSS and JSON.</p>
+          <div class="as-row">
+            <button class="sk-btn" id="pick-folder" type="button">Choose folder</button>
+            <button class="sk-btn" id="pick-files" type="button">Choose files or a .zip</button>
+            <button class="sk-btn sk-btn--quiet" id="sample" type="button">Try the sample</button>
+          </div>
+          <input id="folder-input" type="file" webkitdirectory multiple hidden>
+          <input id="files-input" type="file" multiple accept=".liquid,.html,.htm,.js,.mjs,.cjs,.ts,.tsx,.jsx,.css,.scss,.json,.zip" hidden>
+          <p class="sk-muted as-picked" id="picked" aria-live="polite"></p>
+        </div>
+        <label class="sk-label" for="console-input">Console warnings (optional)</label>
+        <textarea class="sk-input as-console" id="console-input" rows="4" spellcheck="false" placeholder="Paste the Content Security Policy warnings from your dev store's browser console"></textarea>
+        <p class="sk-hint">From a dev store with the Network access testing preview. Chrome, Firefox and Safari wording all work.</p>
+        <p class="sk-error-text ws-error" id="tool-error" role="alert" aria-live="polite"></p>
+        <button class="sk-btn sk-btn--primary sk-btn--block" id="go" type="submit">Find hosts</button>
+        <p class="sk-hint" id="privacy-line">Files are read on this device and never uploaded. Nothing you drop or paste leaves this browser.</p>
+      </form>
+    </section>
+
+    <section id="result" class="ws-state" aria-labelledby="r-title" hidden>
+      <p class="ws-kicker">Allowed Sources Finder</p>
+      <h1 class="ws-title" id="r-title">Your lists</h1>
+      <p class="sk-muted ws-note" id="r-read"></p>
+      <dl class="ws-stats as-counts" id="r-counts"></dl>
+      <p class="sk-muted ws-note" id="r-limit"></p>
+      <div class="as-block" id="r-wild-block" hidden><h2 class="as-h2">Wildcards that bring allowed_sources under the limit</h2><p class="sk-muted ws-note" id="r-wild-rule"></p><ul class="as-list" id="r-wild"></ul></div>
+      <div class="as-block"><h2 class="as-h2">allowed_sources</h2><p class="sk-muted ws-note">Outside servers your files load from or send requests to.</p><ul class="as-list" id="r-sources"></ul></div>
+      <div class="as-block"><h2 class="as-h2">allowed_navigation_hosts</h2><p class="sk-muted ws-note">Outside hosts in links people follow.</p><ul class="as-list" id="r-nav"></ul></div>
+      <div class="as-block"><h2 class="as-h2">Check by hand</h2><p class="sk-muted ws-note" id="r-scripts"></p><ul class="as-list" id="r-hand"></ul></div>
+      <div class="as-block"><h2 class="as-h2">Left out</h2><ul class="as-list" id="r-left"></ul></div>
+      <div class="ws-actions">
+        <button class="sk-btn sk-btn--primary" id="to-copy" type="button">Get the TOML block</button>
+        <button class="sk-btn sk-btn--quiet" id="again-1" type="button">Start again</button>
+      </div>
+    </section>
+
+    <section id="copy" class="ws-state" aria-labelledby="c-title" hidden>
+      <h2 class="ws-title" id="c-title">Your network_access block</h2>
+      <p class="sk-muted ws-note">Paste it into shopify.app.toml.</p>
+      <p class="ws-note as-meta" id="c-hand" role="status" hidden></p>
+      <label class="sk-check" id="wild-toggle" hidden><input type="checkbox" id="use-wild"> Use the suggested wildcards</label>
+      <label class="sk-label" for="toml">shopify.app.toml</label>
+      <textarea class="sk-input as-toml" id="toml" rows="12" readonly spellcheck="false"></textarea>
+      <div class="as-row">
+        <button class="sk-btn sk-btn--primary" id="copy-btn" type="button">Copy</button>
+        <button class="sk-btn" id="download" type="button">Download .toml</button>
+      </div>
+      <p class="sk-muted ws-status" id="share-status" aria-live="polite"></p>
+      <h2 class="as-h2">Test it on a dev store</h2>
+      <ol class="as-steps">
+        <li>Create a dev store and select the Network access testing feature preview.</li>
+        <li>Run <code>shopify app dev --store &lt;your-dev-store&gt;.myshopify.com</code> and keep it running. Install no other apps on that store.</li>
+        <li>Add your app's blocks to the theme and turn on its app embeds.</li>
+        <li>Open the browser console and use every feature of your app on the store's myshopify.com address, not in a theme preview.</li>
+        <li>Add any server from a console warning to allowed_sources, and any link host that shows the exit prompt to allowed_navigation_hosts.</li>
+        <li>Wait for shopify app dev to update, then test again.</li>
+      </ol>
+      <p class="sk-muted ws-note">Steps from <a class="as-link" id="docs-link" href="https://shopify.dev/docs/apps/build/security/storefront/declare-network-access" rel="noopener">Shopify's guide</a>, read 29 Nov 2026.</p>
+      <p class="ws-note as-limits">What this cannot see: it reads files. It cannot see hosts that third-party scripts load at run time, or code that is not in the folder, for example app proxy pages rendered by your server. Confirm on a dev store with the Network access testing preview before you deploy.</p>
+      <div class="as-team">
+        <label class="sk-label" for="team-link">Copy link for a teammate</label>
+        <div class="as-row"><input class="sk-input as-teamlink" id="team-link" type="text" readonly><button class="sk-btn" id="team-copy" type="button">Copy link</button></div>
+      </div>
+      <form id="list" class="sk-card ws-list" hidden>
+        <label class="sk-label" for="list-email">Get the next tool by email</label>
+        <input class="sk-input" id="list-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+        <label class="sk-check"><input type="checkbox" id="list-ok" name="consent" required> Yes, email me when SKILLMERC makes a new tool. One email per tool; every email has an unsubscribe link.</label>
+        <button class="sk-btn sk-btn--block" id="list-go" type="submit">Send me the next one</button>
+        <p class="sk-muted ws-status" data-status aria-live="polite"></p>
+      </form>
+      <div class="ws-actions"><button class="sk-btn sk-btn--quiet" id="again-2" type="button">Start again</button></div>
+    </section>
+
+  </main>
+  <footer class="sk-app-footer"><span class="sk-made"><svg class="sk-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#050506"/><circle cx="14" cy="18" r="10.2" fill="#fff"/><circle cx="23.4" cy="9.2" r="6.2" fill="#050506"/><circle cx="23.4" cy="9.2" r="4.5" fill="#ff5a36"/></svg>Made by SKILLMERC</span><a class="sk-app-footer__link" href="https://skillmerc.com/privacy/website/">Privacy</a><span class="ws-cross" id="cross"></span><span class="sk-muted as-not">For Shopify apps. Not made or endorsed by Shopify.</span></footer>
+</div>
+</body>
+</html>
