@@ -84,6 +84,7 @@
 <p>threadkeep-mcp is a separate, open-source program made by SKILLMERC. You can run it on your computer so that AI apps that support MCP (Model Context Protocol), such as Claude Desktop, can search the chats in your memory folder. The extension does not install it or start it.</p>
 <ul>
 <li>It only reads. It starts only on a folder that holds a Threadkeep index (.threadkeep/index.json), and it reads only the files listed in that index, inside that folder: the chat files, each project&#39;s Brief.md and the notes files Threadkeep listed. It never writes, changes or deletes a file.</li>
+<li>From version 0.2.0 it can also list your projects and give the AI app a project&#39;s brief, its list of chats and its listed notes (the tools list_projects, get_project and get_note).</li>
 <li>It opens no network connection and sends nothing to us or to anyone else. It talks only to the app that started it, over standard input and output.</li>
 <li>It writes short status lines, such as the folder path and how many chats it serves, to the log of the app that started it.</li>
 <li>If you start it with the npx command, npx downloads it from the npm registry (npmjs.com) the first time and may check there for a newer copy when it starts. The Claude Desktop bundle from skillmerc.com needs no download after you install it.</li>
