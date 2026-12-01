@@ -151,8 +151,8 @@ const HUBS = {
   'ship-rules': { cat: 'more', name: 'Ship Rules for Jira', doc: 'tag', stamp: 'Not yet', hero: true,
     tag: 'Proof first. <em>Then it ships.</em>',
     tale: '"Done" means one thing to whoever wrote the code and another to whoever gets the call when it breaks. Ship rules say what must be true before a Jira work item ships, and ask for the proof.',
-    say: 'Ship rules say what must be true before a Jira work item ships. People and coding agents attach the evidence, and rules marked for a person stay open until a person confirms.',
-    facts: ['Jira', 'Atlassian MCP server', 'Built on Forge'], cta: [] }, closewell: { cat: 'more', name: 'Closewell', link: '/closewell/install/' },
+    say: 'People and coding agents attach the evidence. Rules marked for a person stay open until a person confirms.',
+    facts: ['Jira', 'Atlassian MCP server', '*Free for up to 10 users'], cta: [['Get it on the Atlassian Marketplace', 'https://marketplace.atlassian.com/apps/452356665/ship-rules-for-jira', 'up']] }, closewell: { cat: 'more', name: 'Closewell', link: '/closewell/install/' },
 };
 // schema.org SoftwareApplication facts for released products (prices as listed on each page)
 const SCHEMA = {
@@ -184,7 +184,7 @@ const PLIST = ({ nData, minPrice }) => [
   ['Jira and Confluence', '3 apps', [
     ['301', 'Keep a risk register and heat map in each Jira project', 'Riskwell', 'Not on sale yet', 'review', 'In review at Atlassian', '/riskwell/'],
     ['302', 'Write decisions down where the team already works', 'Decision Keeper for Confluence', '<b>Free</b> for up to 10 live decisions', 'live', 'Live', '/decision-log-confluence/'],
-    ['303', 'Ask for proof before a Jira work item ships', 'Ship Rules', 'Not on sale yet', 'review', 'In review at Atlassian', '/ship-rules/']]],
+    ['303', 'Ask for proof before a Jira work item ships', 'Ship Rules for Jira', '<b>Free</b> for up to 10 users, then up to USD 0.97 a user a month', 'live', 'Live', '/ship-rules/']]],
   ['Browser', '3 add-ons', [
     ['401', 'Turn any web table or list into Excel', 'List & Table Scraper for Firefox and Chrome', '<b>Free.</b> Pro from USD 4 a month', 'live', 'Live', '/list-table-scraper/'],
     ['402', 'Save, search and export your AI chats', 'Threadkeep for Firefox and Chrome', '<b>Free.</b> Pro from USD 4.99 a month', 'live', 'Live', '/threadkeep/'],
@@ -228,7 +228,7 @@ const NAV = STORE_ON ? [NAV0[0], ['Store', '/store/', 'store'], ...NAV0.slice(1)
 const navHtml = (here = '') => `<a class="skip" href="#main">Skip to content</a><header class="nav"><div class="wrap nav-in">${brand}<nav class="nav-links" aria-label="Main">${NAV.map(([t, h, k]) => `<a href="${h}"${k === here ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<a class="boxed" href="mailto:kyle@skillmerc.com">Contact</a></nav><button class="kbtn" type="button" data-k aria-label="Search tools and guides"><svg class="ki" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 3.5 3.5"/></svg><span>Search</span><kbd>&#8984;K</kbd></button><button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div></header>`;
 const footHtml = () => `<footer class="foot"><div class="wrap"><div class="foot-grid">
 <div class="foot-about">${brand}<p>${CATLINE}.</p><p>SKILLMERC (Pty) Ltd, South Africa.<br>Reg. ${REG}<br><a href="mailto:kyle@skillmerc.com">kyle@skillmerc.com</a></p></div>
-<div><h2 class="fh">Tools</h2><ul>${STORE_ON ? '<li><a href="/store/">The store: every tool</a></li>' : ''}<li><a href="/sa-shipping-woocommerce/">Shipping for WooCommerce</a></li><li><a href="/payfast-woocommerce/">PayFast for WooCommerce</a></li><li><a href="/sage-accounting-woocommerce/">WooCommerce to Sage</a></li><li><a href="/freeagent-woocommerce/">WooCommerce to FreeAgent</a></li><li><a href="/shopify-freeagent/">Ledgerline for Shopify</a></li><li><a href="/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/threadkeep/">Threadkeep</a></li><li><a href="/changekeep/">Changekeep</a></li><li><a href="/rowrecipe/">Rowrecipe</a></li><li><a href="/decision-log-confluence/">Decision Keeper for Confluence</a></li><li><a href="/#data">Data tools on Apify</a></li></ul></div>
+<div><h2 class="fh">Tools</h2><ul>${STORE_ON ? '<li><a href="/store/">The store: every tool</a></li>' : ''}<li><a href="/sa-shipping-woocommerce/">Shipping for WooCommerce</a></li><li><a href="/payfast-woocommerce/">PayFast for WooCommerce</a></li><li><a href="/sage-accounting-woocommerce/">WooCommerce to Sage</a></li><li><a href="/freeagent-woocommerce/">WooCommerce to FreeAgent</a></li><li><a href="/shopify-freeagent/">Ledgerline for Shopify</a></li><li><a href="/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/threadkeep/">Threadkeep</a></li><li><a href="/changekeep/">Changekeep</a></li><li><a href="/rowrecipe/">Rowrecipe</a></li><li><a href="/decision-log-confluence/">Decision Keeper for Confluence</a></li><li><a href="/ship-rules/">Ship Rules for Jira</a></li><li><a href="/#data">Data tools on Apify</a></li></ul></div>
 <div><h2 class="fh">The company</h2><ul><li><a href="/operations/">Operations</a></li><li><a href="/about/">About</a></li><li><a href="/support/">Support</a></li></ul></div>
 <div><h2 class="fh">Help and data</h2><ul><li><a href="/guides/">All guides</a></li><li><a href="/payfast-woocommerce/help/">PayFast fixes</a></li><li><a href="/form-d/">Form D filings this week</a></li><li><a href="/shopify-sage-accounting/">Shopify to Sage</a></li><li><a href="https://profiles.wordpress.org/skillmerc/">WordPress.org</a></li><li><a href="https://apify.com/skillmerc">Apify</a></li><li><a href="https://www.youtube.com/@skillmerc">YouTube</a></li></ul></div>
 <div><h2 class="fh">Privacy</h2><ul><li><a href="/privacy/website/">This website</a></li><li><a href="/privacy/email-updates/">Email updates</a></li><li><a href="/privacy/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/privacy/threadkeep/">Threadkeep</a></li><li><a href="/privacy/changekeep/">Changekeep</a></li><li><a href="/privacy/transcript-pull/">Transcript Pull</a></li><li><a href="/shopify-freeagent/privacy/">Ledgerline</a></li></ul></div>
@@ -398,7 +398,6 @@ const PICKS = {
 const LAB = [
   ['/shopify-freeagent/', 'Ledgerline', 'Paid Shopify orders into FreeAgent, with VAT. From USD 9 a month, planned.', 'In review', 'Shopify'],
   ['/riskwell/', 'Riskwell', 'A risk register and risk matrix inside Jira.', 'In review', 'Atlassian'],
-  ['/ship-rules/', 'Ship Rules', 'Proof before a Jira work item ships.', 'In review', 'Atlassian'],
 ];
 // How the company is organised (theme v11 "operations", 21 Nov 2026). Keep the focus on the operational setup, not on the
 // owner. Credit rule (22 Nov 2026): no "AI agents" in public copy; eight departments, one task queue, shared controls.
