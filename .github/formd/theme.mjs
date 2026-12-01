@@ -286,12 +286,32 @@ const fold = (html) => { const nodes = topNodes(html); if (!nodes) return html; 
 // The switch is read here with Node builtins, not imported from tk22.mjs: gen.mjs copies this one file into the Form D Action (action/.github/formd/), which has no tk22.mjs (REVIEW-TK22-PAGES F2).
 const TK22_ON = (() => { try { return JSON.parse(fs.readFileSync('switches.json', 'utf8')).tk22 === true; } catch { return false; } })() || process.env.SITE_SWITCH_TK22 === '1';
 if (TK22_ON) HUBS.threadkeep.say = 'Save, search and export your AI chats as Markdown, text, JSON, PDF or Word. Version 2.2 is on Firefox and Chrome for ChatGPT, Claude, Grok, Gemini, Gemini Notebook and DeepSeek. Everything stays in your browser.';
+// Threadkeep 3 launch (task 2356): only with the tk30launch switch on (switches.json "tk30launch", or SITE_SWITCH_TK30LAUNCH=1 for a
+// scratch test build). Flip it the day the first store serves 3.0.1: steps in site/HANDOFF.md. Off: every page is byte for byte as before.
+// On: only the /threadkeep/ hub header, its side card and its phone dock change. The homepage keeps HUBS.threadkeep as it is.
+// Claims: store/LISTING-3.0.1.md and CHANGES-3.0.1.md (branch threadkeep-3.0), plans/threadkeep-3/PROJECTS-CONCEPT.md and NESTING-3.0.md.
+// The hero picture is a real 3.0.1 screenshot (static/threadkeep/, copied by gen.mjs only with the switch on).
+const TK30_ON = (() => { try { return JSON.parse(fs.readFileSync('switches.json', 'utf8')).tk30launch === true; } catch { return false; } })() || process.env.SITE_SWITCH_TK30LAUNCH === '1';
+// Which stores serve 3.x: the same rule as gen.mjs tk30Stores (threadkeep-versions.json, or SITE_TEST_TK30_STORES in a scratch build only).
+// On a one-store day the hero and the side card say where projects are, since the first button is Chrome. Both stores: no extra words.
+const TK30_ONE = (() => { try { const v = JSON.parse(fs.readFileSync('threadkeep-versions.json', 'utf8')); const t = process.env.SITE_TEST_TK30_STORES;
+  const on = ['firefox', 'chrome'].filter(k => t ? t.split(',').includes(k) : /^3\./.test(v[k].version)); return on.length === 1 ? on[0] : ''; } catch { return ''; } })();
+const TK30_WHERE = TK30_ONE === 'firefox' ? 'Projects are on Firefox now, and come to Chrome after its review. ' : TK30_ONE === 'chrome' ? 'Projects are on Chrome now, and come to Firefox after its review. ' : '';
+const TK30_HUB = {
+  tag: 'Every AI, <em>one project.</em>',
+  tale: 'Chats from ChatGPT, Claude, Gemini and DeepSeek go into one project with a short brief: the goal, what you decided, what is still open. Start a new chat, and one click brings the project in.',
+  say: TK30_WHERE + 'Threadkeep still saves, searches and exports your chats as Markdown, text, JSON, PDF or Word. On Firefox and Chrome. Everything stays in your browser.',
+  hubPromo: 'Your AI chats in projects, each with a short brief you bring into a new chat in one click. Saves and exports too.' + (TK30_WHERE ? ' ' + TK30_WHERE.trim() : ''),
+  dockSub: 'Projects for AI chats',
+  img: { src: '/threadkeep/tk3-bring-landed.png', w: 1280, h: 800, alt: 'Threadkeep 3 after Bring, in a new chat: the chat box holds the brief of the project "Pricing page redesign" (Goal, Decided, Open), and a note under it reads "Caught up: 80 words in the box. Add your question and send."', cap: 'A new chat, already caught up: one click put the project brief in the box. You add your question and press send.' },
+};
 // Help pages of a product with no HUBS entry (task 1724): the breadcrumb and the meta line name the product, not SKILLMERC. Only /<seg>/help/ pages use it.
 const HELP_HUBS = { changekeep: { cat: 'more', name: 'Changekeep' } };
 function docPage(rel, title, desc, body) {
   const url = BASE + '/' + rel.replace(/index\.html$/, '');
   const segs = rel.replace(/\/?index\.html$/, '').split('/').filter(Boolean);
-  const hub = HUBS[segs[0]] || (segs[1] === 'help' && HELP_HUBS[segs[0]]) || { cat: 'more', name: 'SKILLMERC' }; const cat = CATS[hub.cat];
+  const hub0 = HUBS[segs[0]] || (segs[1] === 'help' && HELP_HUBS[segs[0]]) || { cat: 'more', name: 'SKILLMERC' };
+  const hub = TK30_ON && segs[0] === 'threadkeep' && segs.length === 1 ? { ...hub0, ...TK30_HUB } : hub0; const cat = CATS[hub.cat];
   const isHub = segs.length === 1 && hub.hero; const isGuide = segs[1] === 'help' && segs.length > 2;
   let rest = nod(body); let h1;
   const m = rest.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
@@ -321,11 +341,11 @@ function docPage(rel, title, desc, body) {
   // The tool for this page: a card beside the text on wide screens, a dock along the bottom on small ones.
   const offer = isHub ? (hub.cta[0] ? [hub.say, hub.cta[0][0], hub.cta[0][1]] : null) : (hub.promo || null);
   const ext = offer && /^https?:/.test(offer[2]);
-  const promo = offer ? `<a class="promo" href="${offer[2]}"${ext ? ' rel="noopener"' : ''}><span class="ph">${isHub ? 'This tool' : 'The tool for this job'}</span><span class="pb"><b>${esc(hub.name)}</b><p>${esc(isHub ? (hub.promo ? hub.promo[0] : hub.say) : offer[0])}</p></span><span class="go">${esc(offer[1])} ${ext ? ARROW_UP : ARROW}</span></a>` : '';
+  const promo = offer ? `<a class="promo" href="${offer[2]}"${ext ? ' rel="noopener"' : ''}><span class="ph">${isHub ? 'This tool' : 'The tool for this job'}</span><span class="pb"><b>${esc(hub.name)}</b><p>${esc(isHub ? (hub.hubPromo || (hub.promo ? hub.promo[0] : hub.say)) : offer[0])}</p></span><span class="go">${esc(offer[1])} ${ext ? ARROW_UP : ARROW}</span></a>` : '';
   const alt = !offer ? null : (isHub && hub.hubAlt) || hub.alt || null;
   const short = s => s.replace(/^Add to /, '').replace(/, free$/, '');
   const promoAlt = alt ? `<a class="promo-alt" href="${alt[1]}" rel="noopener">${esc(alt[0])} ${ARROW_UP}</a>` : '';
-  const dock = !offer ? '' : alt ? `<div class="dock dock2" data-dock><b>${esc(hub.name)}</b><a href="${offer[2]}" rel="noopener" aria-label="${esc(offer[1])}"><span>${esc(short(offer[1]))} ${ARROW_UP}</span></a><a href="${alt[1]}" rel="noopener" aria-label="${esc(alt[0])}"><span>${esc(short(alt[0]))} ${ARROW_UP}</span></a></div>` : `<a class="dock" href="${offer[2]}"${ext ? ' rel="noopener"' : ''} data-dock><b>${esc(hub.name)}</b><span>${esc(offer[1])} ${ext ? ARROW_UP : ARROW}</span></a>`;
+  const dock = !offer ? '' : alt ? `<div class="dock dock2" data-dock><b>${esc(hub.name)}${hub.dockSub ? `<small style="display:block;font-size:12px;font-weight:450;opacity:.7;margin-top:3px">${esc(hub.dockSub)}</small>` : ''}</b><a href="${offer[2]}" rel="noopener" aria-label="${esc(offer[1])}"><span>${esc(short(offer[1]))} ${ARROW_UP}</span></a><a href="${alt[1]}" rel="noopener" aria-label="${esc(alt[0])}"><span>${esc(short(alt[0]))} ${ARROW_UP}</span></a></div>` : `<a class="dock" href="${offer[2]}"${ext ? ' rel="noopener"' : ''} data-dock><b>${esc(hub.name)}</b><span>${esc(offer[1])} ${ext ? ARROW_UP : ARROW}</span></a>`;
   const shots = isHub ? (SHOTS[segs[0]] || []) : [];
   const gallery = shots.length ? `<section class="shots"><div class="wrap"><div class="shots-head"><h2 class="hx">See it working.</h2><span class="typed">${shots.length} real screenshots. Click one to enlarge.</span></div><div class="strip">${shots.map((s, i) => `<figure class="shot"><a href="${shotSrc(s)}" data-zoom aria-label="Enlarge screenshot ${i + 1}${s.cap ? ': ' + esc(s.cap) : ''}"><img src="${shotSrc(s)}" alt="${esc(s.cap || hub.name)}" loading="lazy" decoding="async"></a>${s.cap ? `<figcaption><b>${String(i + 1).padStart(2, '0')}</b>${esc(s.cap)}</figcaption>` : ''}</figure>`).join('')}</div></div></section>` : '';
   const pick = CARDS.filter(c => c.k !== segs[0]).slice(0, 3);
@@ -472,7 +492,7 @@ export function homeBody({ actors = [], priceLine = () => '', fdDays = [] } = {}
   tale: 'You need that table, or that page of product cards, in Excel. You select it, copy it, paste it, and get one long column of soup. This add-on finds the rows and puts each field in its own column.',
   say: 'List &amp; Table Scraper follows the Next button and exports CSV, Excel or JSON. Scraped data stays in your browser.',
   fx: ['Free up to 3 pages', '*Pro up to 500', 'From USD 4 a month'], ctas: [['Add to Chrome, free', 'https://chromewebstore.google.com/detail/list-table-scraper-table/jikilncomjfjaphhffkghehnackohggf', 'up'], ['Add to Firefox, free', AMO('list-table-scraper'), ''], ['Watch the demo', '/list-table-scraper/#demo', '']],
-  also: (asbfOn() ? 'Black Friday on AppSumo: lifetime Pro is USD 17.10 until 1 Dec 2026, 18:00 UTC. Sold by AppSumo under its own 60-day refund policy.' : 'Lifetime deal: Pro is USD 19 or less, once, on AppSumo, under AppSumo\'s own 60-day refund policy.') + ' <a href="https://appsumo.com/pl/list-table-scraper-your-website/" rel="sponsored">See the deal on AppSumo</a>. Partner link: AppSumo pays us a larger share when you buy through it, and your price is the same.', doc: orbFig('print') },
+  also: 'Long lists in one go: Pro reads up to 500 pages per run and remembers each site you set up. USD 4 a month, USD 29 a year or USD 49 once, with a refund within 14 days, no questions asked. <a href="https://checkout.freemius.com/app/43817/plan/77163/licenses/1/?billing_cycle=monthly">Get Pro</a>', doc: orbFig('print') },
     { id: 'chats', n: '05', label: 'AI chats', plat: 'Chrome &middot; Firefox', h2: 'AI chats, saved properly.',
   tale: HUBS.threadkeep.tale,
   say: HUBS.threadkeep.say,
