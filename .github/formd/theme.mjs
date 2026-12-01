@@ -319,8 +319,11 @@ function docPage(rel, title, desc, body) {
   const hub = TK30_ON && segs[0] === 'threadkeep' && segs.length === 1 ? { ...hub0, ...TK30_HUB } : hub0; const cat = CATS[hub.cat];
   const isHub = segs.length === 1 && hub.hero; const isGuide = segs[1] === 'help' && segs.length > 2;
   let rest = nod(body); let h1;
-  const m = rest.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
-  if (m) { h1 = m[1]; rest = rest.replace(m[0], ''); } else h1 = esc(title);
+  // Store look v3 (task 2436): /store/ brings its own hero, so its body fills <main> whole (no band, no prose column). The
+  // search palette and the breadcrumb keep the name "The SKILLMERC store.".
+  const storeV2 = segs[0] === 'store' && segs.length === 1;
+  const m = storeV2 ? null : rest.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+  if (storeV2) h1 = 'The SKILLMERC store.'; else if (m) { h1 = m[1]; rest = rest.replace(m[0], ''); } else h1 = esc(title);
   if (segs[0] === 'list-table-scraper' && segs.length === 1) rest = rest.replace('<div style="position:relative;padding-bottom:56.25%', '<div id="demo" style="position:relative;padding-bottom:56.25%');
   rest = tidy(rest, isHub);
   if (isHub) rest = fold(rest);
@@ -334,6 +337,7 @@ function docPage(rel, title, desc, body) {
   const sc = isHub && SCHEMA[segs[0]] ? SCHEMA[segs[0]] : null;
   const app = sc ? ld({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: sc.name, applicationCategory: sc.cat, operatingSystem: sc.os, url, sameAs: sc.same || sc.url, description: nod(desc), publisher: { '@type': 'Organization', name: 'SKILLMERC', url: BASE + '/' }, offers: sc.offers.map(([n, p]) => ({ '@type': 'Offer', name: n, price: String(p), priceCurrency: 'USD' })) }) : '';
   const bl = ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([t, h], i) => ({ '@type': 'ListItem', position: i + 1, name: nod(t), item: h ? BASE + h : url })) });
+  if (storeV2) return `${head({ title, desc, url, extra: bl + app })}<body class="doc-page">${bfcmBar(rel)}${navHtml('store')}<main id="main" class="store3">${rest}</main>${footHtml()}${scripts()}</body></html>`;
   const wide = segs[0] === 'form-d' || segs[0] === 'guides' || segs[0] === 'store';
   const words = strip(rest).split(' ').length;
   const meta = isGuide ? [`${Math.max(2, Math.round(words / 220))} min read`, hub.name] : segs[0] === 'apify' ? ['Runs on Apify', 'Pay per result'] : [];
