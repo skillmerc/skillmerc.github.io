@@ -6,10 +6,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src https://api.skillmerc.com; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Can allowed_sources declare a WebSocket (wss://) origin?</title>
-<meta name="description" content="Shopify has not answered yet. The reference asks for HTTPS origins, and developers report wss:// entries are refused. How to test what your app needs.">
+<meta name="description" content="Not yet. On 1 Dec 2026 Shopify staff said wss:// support is coming shortly. Until then the reference asks for HTTPS origins. How to test it.">
 <link rel="canonical" href="https://skillmerc.com/allowed-sources/websocket-wss/">
 <meta property="og:title" content="Can allowed_sources declare a WebSocket (wss://) origin?">
-<meta property="og:description" content="Shopify has not answered yet. The reference asks for HTTPS origins, and developers report wss:// entries are refused. How to test what your app needs.">
+<meta property="og:description" content="Not yet. On 1 Dec 2026 Shopify staff said wss:// support is coming shortly. Until then the reference asks for HTTPS origins. How to test it.">
 <meta property="og:url" content="https://skillmerc.com/allowed-sources/websocket-wss/">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="../vendor/kit/tokens.css">
@@ -23,12 +23,12 @@
   <main class="sk-app__main ws-main">
 <article class="an-page" aria-labelledby="an-h1">
 <h1 class="ws-title an-h1" id="an-h1">Can allowed_sources declare a WebSocket (wss://) origin?</h1>
-<p>Shopify has not answered this yet. Its reference asks for HTTPS origins, and developers report that <code>wss://</code> entries are refused and that an <code>https://</code> entry does not cover the WebSocket.</p>
+<p>Not yet. On 1 Dec 2026 a Shopify staff reply said <code>wss://</code> support is coming shortly, with no date. Until then, the reference asks for HTTPS origins, and developers report that <code>wss://</code> entries are refused and that an <code>https://</code> entry does not cover the WebSocket.</p>
 <h2>Shopify's words</h2>
 <blockquote><p>"Use a lowercase HTTPS origin with no path or trailing slash, such as <code>https://api.app.example.com</code>."</p></blockquote>
 <p class="an-src">Source: <a class="as-link" href="https://shopify.dev/docs/apps/build/cli-for-apps/app-configuration#network_access" rel="noopener">App configuration reference</a>, read 1 Dec 2026. It names no WebSocket scheme.</p>
-<blockquote><p>"Thanks dinis! The team is looking at this."</p></blockquote>
-<p class="an-src">Source: Shopify Staff reply of 24 Nov 2026 in <a class="as-link" href="https://community.shopify.dev/t/40050" rel="noopener">How can allowed_sources permit WebSocket connections?</a>, read 1 Dec 2026. Follow-up questions on 27 and 30 Nov had no staff answer when we read it. The same question sits at <a class="as-link" href="https://community.shopify.com/t/719652" rel="noopener">community.shopify.com</a>.</p>
+<blockquote><p>"<code>wss://</code> support is coming shortly. We'll post a changelog update once it's available."</p></blockquote>
+<p class="an-src">Source: Shopify Staff reply of 1 Dec 2026 in <a class="as-link" href="https://community.shopify.dev/t/40050" rel="noopener">How can allowed_sources permit WebSocket connections?</a>, read 1 Dec 2026. The same question sits at <a class="as-link" href="https://community.shopify.com/t/719652" rel="noopener">community.shopify.com</a>.</p>
 <blockquote><p>"Releasing your allowed_sources configuration doesn't currently cause undeclared resource requests to be blocked on production storefronts. That CSP is currently report-only."</p></blockquote>
 <p class="an-src">Source: Shopify Staff reply of 12 Nov 2026 in <a class="as-link" href="https://community.shopify.dev/t/39655" rel="noopener">the developer forum</a>, read 1 Dec 2026. That is a statement about 12 Nov, not a promise about later.</p>
 <h2>How to test it</h2>
@@ -36,7 +36,7 @@
 <li>Use a dev store with the Network access testing preview and run <code>shopify app dev</code>.</li>
 <li>Open the feature that uses the WebSocket on the store's myshopify.com address, with the browser console open.</li>
 <li>Read the warning. Check whether the page's <code>Content-Security-Policy-Report-Only</code> header lists your host.</li>
-<li>If your code also sends HTTPS requests to that server, its <code>https://</code> origin belongs in the list as usual. Follow the forum thread for Shopify's answer on <code>wss://</code>.</li>
+<li>If your code also sends HTTPS requests to that server, its <code>https://</code> origin belongs in the list as usual. Watch Shopify's changelog for the <code>wss://</code> update that the staff reply promised.</li>
 </ol>
 <p>The Allowed Sources Finder lists <code>ws://</code> and <code>wss://</code> addresses under "Check by hand" for this reason.</p>
 <p class="an-tool"><a class="sk-btn sk-btn--primary" href="../">Build your list: Allowed Sources Finder</a></p>

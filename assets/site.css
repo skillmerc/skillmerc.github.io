@@ -1512,3 +1512,6 @@ body{background:linear-gradient(180deg,#101114 0,var(--bg) 420px) var(--bg)}
 @media (max-width:640px){.store3 .store,.s3-feats,.s3-trust{grid-template-columns:minmax(0,1fr)}.s3-feats{grid-auto-flow:column;grid-auto-columns:84%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}.s3-feats .s3-feat{scroll-snap-align:start}.s3-feats .s3-feat:nth-child(3){display:flex}.s3-tile:nth-child(-n+2),.s3-tile:nth-last-child(-n+2){display:none}.s3-sh p{display:none}.s3-barin{padding-block:10px}}
 @media (max-width:640px),(hover:none){.s3-search kbd{display:none}}@media (max-width:640px){.s3-search{gap:10px;padding:0 12px 0 14px}}
 @media (prefers-reduced-motion:reduce){.s3-tile,.s3-card,.s3-feat,.s3-shot img{animation:none;transition:none}}
+/* Rowrecipe Get Pro: the three billing-cycle buttons read as one group (task 2494) */
+.rr-ctas{display:flex;flex-wrap:wrap;gap:10px}
+.rr-ctas .cta{margin:0}
