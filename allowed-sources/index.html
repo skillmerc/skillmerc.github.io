@@ -41,6 +41,11 @@
         <label class="sk-label" for="console-input">Console warnings (optional)</label>
         <textarea class="sk-input as-console" id="console-input" rows="4" spellcheck="false" placeholder="Paste the Content Security Policy warnings from your dev store's browser console"></textarea>
         <p class="sk-hint">From a dev store with the Network access testing preview. Chrome, Firefox and Safari wording all work.</p>
+        <label class="sk-label" for="toml-text">Your current [network_access] block or whole shopify.app.toml (optional)</label>
+        <textarea class="sk-input as-console" id="toml-text" rows="4" spellcheck="false" placeholder="Paste it to see what is missing from your list"></textarea>
+        <div class="as-row"><button class="sk-btn sk-btn--quiet" id="pick-toml" type="button">Choose shopify.app.toml</button></div>
+        <input id="toml-file" type="file" accept=".toml" hidden>
+        <p class="sk-hint" id="toml-picked" aria-live="polite">Read on this device like everything else. A shopify.app.toml in a dropped folder is used on its own.</p>
         <p class="sk-error-text ws-error" id="tool-error" role="alert" aria-live="polite"></p>
         <button class="sk-btn sk-btn--primary sk-btn--block" id="go" type="submit">Find hosts</button>
         <p class="sk-hint" id="privacy-line">Files are read on this device and never uploaded. Nothing you drop or paste leaves this browser.</p>
@@ -60,6 +65,16 @@
       <p class="ws-kicker">Allowed Sources Finder</p>
       <h1 class="ws-title" id="r-title">Your lists</h1>
       <p class="sk-muted ws-note" id="r-read"></p>
+      <div class="as-block" id="r-cmp" hidden>
+        <h2 class="as-h2">Compared with your list</h2>
+        <p class="sk-muted ws-note" id="r-cmp-read"></p>
+        <h3 class="as-h3">Missing from your list</h3><ul class="as-list" id="r-missing"></ul>
+        <h3 class="as-h3">Already declared</h3><ul class="as-list" id="r-declared"></ul>
+        <h3 class="as-h3">Declared but not seen in these files</h3><p class="sk-muted ws-note" id="r-notseen-note"></p><ul class="as-list" id="r-notseen"></ul>
+        <h3 class="as-h3">Covered by a wildcard</h3><ul class="as-list" id="r-covered"></ul>
+        <div class="as-block" id="r-problems-block" hidden><h3 class="as-h3">Format problems in your list</h3><ul class="as-list" id="r-problems"></ul></div>
+        <p class="ws-note as-limits" id="r-cmp-limits"></p>
+      </div>
       <dl class="ws-stats as-counts" id="r-counts"></dl>
       <p class="sk-muted ws-note" id="r-limit"></p>
       <div class="as-block" id="r-wild-block" hidden><h2 class="as-h2">Wildcards that bring allowed_sources under the limit</h2><p class="sk-muted ws-note" id="r-wild-rule"></p><ul class="as-list" id="r-wild"></ul></div>
@@ -77,6 +92,16 @@
       <h2 class="ws-title" id="c-title">Your network_access block</h2>
       <p class="sk-muted ws-note">Paste it into shopify.app.toml.</p>
       <p class="ws-note as-meta" id="c-hand" role="status" hidden></p>
+      <div class="as-block" id="c-merged-block" hidden>
+        <label class="sk-label as-h3" for="toml-merged">Your list plus what is missing</label>
+        <p class="sk-muted ws-note" id="c-merged-note"></p>
+        <textarea class="sk-input as-toml" id="toml-merged" rows="12" readonly spellcheck="false"></textarea>
+        <div class="as-row">
+          <button class="sk-btn" id="copy-merged" type="button">Copy your list</button>
+          <button class="sk-btn" id="download-merged" type="button">Download your list</button>
+        </div>
+        <h3 class="as-h3">A fresh block from these files</h3>
+      </div>
       <label class="sk-check" id="wild-toggle" hidden><input type="checkbox" id="use-wild"> Use the suggested wildcards</label>
       <label class="sk-label" for="toml">shopify.app.toml</label>
       <textarea class="sk-input as-toml" id="toml" rows="12" readonly spellcheck="false"></textarea>

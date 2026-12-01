@@ -6,6 +6,12 @@ export const CAPS = { files: 3000, bytes: 30 * 1024 * 1024, fileBytes: 2 * 1024 
 const SKIP_DIR = /(^|\/)(node_modules|\.git|\.shopify|dist|build|\.next|\.cache|coverage|\.turbo|\.vercel|out)(\/|$)/;
 const SKIP_FILE = /(^|\/)(package(-lock)?\.json|tsconfig[\w.-]*\.json|yarn\.lock|pnpm-lock\.yaml|[\w.-]+\.map|[\w.-]+\.d\.ts)$/i;
 
+/** Is this folder path one the reader never walks into? Shared with the command line. */
+export const skipDir = (path) => SKIP_DIR.test(String(path).replace(/\\/g, "/").replace(/\/?$/, "/"));
+
+/** The app's configuration file: shopify.app.toml or shopify.app.<name>.toml. Read for "Check my list", never scanned. */
+export const isAppToml = (path) => /(^|\/)shopify\.app(\.[\w-]+)?\.toml$/i.test(String(path).replace(/\\/g, "/")) && !SKIP_DIR.test(String(path).replace(/\\/g, "/"));
+
 /** Why a path is skipped, or "" to read it. Pure, tested. */
 export function pick(path, size = 0) {
   const p = String(path).replace(/\\/g, "/");
@@ -16,13 +22,14 @@ export function pick(path, size = 0) {
   return "";
 }
 
-export function newTally() { return { files: [], bytes: 0, skipped: { folder: 0, tooling: 0, type: 0, big: 0, binary: 0, cap: 0, zip: 0 } }; }
+export function newTally() { return { files: [], bytes: 0, tomls: [], skipped: { folder: 0, tooling: 0, type: 0, big: 0, binary: 0, cap: 0, zip: 0 } }; }
 
 const pause = () => new Promise((r) => setTimeout(r, 0));
 const looksBinary = (text) => text.slice(0, 2000).includes("\u0000");
 
 /** Add one file-like object { path, size, text() } to the tally, honouring the caps. */
 export async function addFile(t, path, size, getText) {
+  if (isAppToml(path) && size <= CAPS.fileBytes) { const text = await getText(); if (!looksBinary(text)) { (t.tomls ||= []).push({ path, text }); return; } }
   const why = pick(path, size);
   if (why) { t.skipped[why]++; return; }
   if (t.files.length >= CAPS.files || t.bytes + size > CAPS.bytes) { t.skipped.cap++; return; }

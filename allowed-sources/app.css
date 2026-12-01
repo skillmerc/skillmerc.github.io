@@ -78,3 +78,4 @@
 .an-desc { margin: 0; font-size: var(--sk-text-md); }
 .as-questions { display: grid; gap: var(--sk-space-2); margin-top: var(--sk-space-8); max-width: 52ch; }
 .an-list a { display: inline-block; max-width: 100%; vertical-align: top; }
+.as-h3 { font-size: var(--sk-text-lg); font-weight: 700; margin: var(--sk-space-3) 0 0; color: var(--sk-text); overflow-wrap: anywhere; }

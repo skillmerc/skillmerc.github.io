@@ -41,7 +41,7 @@ const SHARED = ["amazonaws.com", "s3.amazonaws.com", "cloudfront.net", "github.i
   "azurestaticapps.net", "b-cdn.net", "fastly.net", "akamaized.net", "digitaloceanspaces.com", "supabase.co", "firebasestorage.app"];
 const TUNNELS = ["ngrok.io", "ngrok-free.app", "ngrok.app", "trycloudflare.com", "loca.lt"];
 // Two-part public suffixes a wildcard must never sit on.
-const SUFFIX2 = /^(co|com|org|net|gov|edu|ac|or|ne)\.[a-z]{2}$/;
+export const SUFFIX2 = /^(co|com|org|net|gov|edu|ac|or|ne)\.[a-z]{2}$/;
 const DOC_HOSTS = /(^|\.)(example\.(com|org|net)|[a-z0-9-]+\.(example|invalid|test|localhost))$/;
 // Only Liquid values that are always the store's own address. Settings, metafields and any other object go to "check by hand".
 const STORE_LIQUID = /^\s*(shop\.(url|secure_url|domain|permanent_domain)\b(?!\.)|routes\.[a-z_]+\b(?!\.)|request\.(origin|host|path)\b(?!\.)|canonical_url\b|(product|collection|page|article|blog|variant|line_item|search)\.url\b(?!\.))/;
@@ -51,8 +51,8 @@ const PROXY_PATH = /^\/(apps|a|community|tools)\//;
 
 const ends = (host, base) => host === base || host.endsWith("." + base);
 export const isShopify = (host) => SHOPIFY_BASES.some((b) => ends(host, b));
-const isIp = (host) => /^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.startsWith("[");
-const isLocal = (host) => host === "localhost" || host.endsWith(".localhost");
+export const isIp = (host) => /^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.startsWith("[");
+export const isLocal = (host) => host === "localhost" || host.endsWith(".localhost");
 export const isShared = (host) => SHARED.includes(host);
 
 function lineIndex(text) {
