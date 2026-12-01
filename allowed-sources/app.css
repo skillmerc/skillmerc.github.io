@@ -64,3 +64,17 @@
 .as-not { font-size: var(--sk-text-xs); }
 #copy .ws-title { font-size: 40px; }
 @media (max-width: 640px) { #copy .ws-title { font-size: 30px; } .ws-hero { font-size: 36px; } }
+
+/* Answer pages and the start screen's Questions links */
+.an-brand { text-decoration: none; color: inherit; }
+.an-page { display: grid; gap: var(--sk-space-4); max-width: 68ch; }
+.an-page h2 { font-size: var(--sk-text-xl); margin: var(--sk-space-4) 0 0; color: var(--sk-text); }
+.an-page p, .an-page li { color: var(--sk-text); line-height: 1.55; overflow-wrap: anywhere; }
+.an-page blockquote { margin: 0; padding: var(--sk-space-3) var(--sk-space-4); background: var(--sk-surface); border: 1px solid var(--sk-line); border-radius: var(--sk-radius); }
+.an-page blockquote p { margin: 0; }
+.an-page .an-src { margin: 0; font-size: var(--sk-text-md); color: var(--sk-text-muted); }
+.an-tool { margin: var(--sk-space-4) 0 0; }
+.an-list { display: grid; gap: var(--sk-space-2); margin: 0; padding-left: var(--sk-space-4); }
+.an-desc { margin: 0; font-size: var(--sk-text-md); }
+.as-questions { display: grid; gap: var(--sk-space-2); margin-top: var(--sk-space-8); max-width: 52ch; }
+.an-list a { display: inline-block; max-width: 100%; vertical-align: top; }

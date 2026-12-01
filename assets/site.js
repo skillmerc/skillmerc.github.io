@@ -234,8 +234,8 @@ void main(){
     send({ e: 'view', r: ref, us: qs.get('utm_source') || '', um: qs.get('utm_medium') || '', uc: qs.get('utm_campaign') || '', nf: /^Page not found/.test(d.title) ? 1 : 0 });
     addEventListener('scroll', () => { const h = d.documentElement.scrollHeight - innerHeight; if (h > 0) maxD = Math.max(maxD, Math.round(scrollY / h * 100)); }, { passive: true });
     d.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a,button'); if (!a) return; const href = a.getAttribute('href') || a.getAttribute('data-yt') || ''; const ext = /^(https?:|mailto:)/.test(href) && !a.hasAttribute('data-yt') && !href.includes('//' + location.hostname);
-      if (!ext && !a.matches('.btn,.cta,.promo,.dock,.prow,.tcard,.orb,.tlink,.tray a,.toc-list a,.opts2 button,.cc,.nx,.lead,.struck a,.yt button')) return;
-      const zone = a.closest('.store,.xsell,.dock,.promo,.hero,.tscreen,.crew-grid,.next-grid,.struck,.plist,.pform,.exhibit,.band,.tray,.toc-list,.side,.prose,.more,.foot,.nav,.pal');
+      if (!ext && !a.matches('.feat a,.s3-hit,.btn,.cta,.promo,.dock,.prow,.tcard,.orb,.tlink,.tray a,.toc-list a,.opts2 button,.cc,.nx,.lead,.struck a,.yt button')) return;
+      const zone = a.closest('.store,.xsell,.feat,.dock,.promo,.hero,.tscreen,.crew-grid,.next-grid,.struck,.plist,.pform,.exhibit,.band,.tray,.toc-list,.side,.prose,.more,.foot,.nav,.pal');
       send({ e: ext ? 'out' : 'click', h: href.slice(0, 200), t: (a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60), z: zone ? zone.className.split(' ')[0] : '' }); }, true);
     let left = false; const leave = () => { if (left) return; left = true; send({ e: 'leave', d: maxD, ms: Date.now() - t0 }); };
     addEventListener('pagehide', leave); d.addEventListener('visibilitychange', () => { if (d.visibilityState === 'hidden') leave(); });
@@ -260,5 +260,22 @@ void main(){
     const set = (h, on) => { const o = field.querySelector('a.orb[href="' + h + '"]'), r = rows.find(x => x.getAttribute('href') === h); if (o) o.classList.toggle('lit', on); if (r) r.classList.toggle('lit', on); field.classList.toggle('has-lit', on && !!o); list.classList.toggle('has-lit', on && !!r); };
     rows.forEach(r => { const h = r.getAttribute('href'); if (fine) { r.addEventListener('pointerenter', () => set(h, true)); r.addEventListener('pointerleave', () => set(h, false)); } r.addEventListener('focus', () => set(h, true)); r.addEventListener('blur', () => set(h, false)); });
     if (fine) field.querySelectorAll('a.orb').forEach(o => { const h = o.getAttribute('href'); o.addEventListener('pointerenter', () => set(h, true)); o.addEventListener('pointerleave', () => set(h, false)); });
+  })();
+  // store (task 2436): segments, search ("/" focuses it) and the empty state on /store/. Without this file every card shows and the search box stays hidden.
+  (() => {
+    const root = d.querySelector('.store3'); if (!root) return;
+    const cards = [...root.querySelectorAll('.store .s3-card')], btns = [...root.querySelectorAll('.s3-seg button[data-f]')];
+    const lab = root.querySelector('.s3-search'), inp = lab && lab.querySelector('input'), empty = root.querySelector('.s3-empty');
+    let f = 'all', q = '';
+    const run = () => { let n = 0; cards.forEach(c => { const ok = (f === 'all' || c.dataset.g === f) && (!q || (c.dataset.q || '').includes(q)); c.hidden = !ok; if (ok) n++; }); btns.forEach(b => { const on = b.dataset.f === f; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); if (empty) empty.hidden = n > 0; };
+    btns.forEach(b => b.addEventListener('click', () => { f = b.dataset.f; run(); }));
+    if (lab && inp) { lab.hidden = false;
+      inp.addEventListener('input', () => { q = inp.value.trim().toLowerCase(); f = 'all'; run(); if (q) { const s = d.getElementById('shelf'); if (s && s.getBoundingClientRect().top > innerHeight * 0.6) s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } });
+      d.addEventListener('keydown', (e) => { if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && d.activeElement === d.body) { e.preventDefault(); inp.focus(); } }); }
+    const clr = root.querySelector('.s3-clear'); if (clr) clr.addEventListener('click', () => { q = ''; f = 'all'; if (inp) inp.value = ''; run(); });
+    const bar = root.querySelector('.s3-bar'), hd = d.querySelector('header.nav');
+    const pin = () => { if (bar && hd) bar.style.top = Math.round(hd.getBoundingClientRect().height) + 'px'; };
+    pin(); addEventListener('resize', pin);
+    run();
   })();
 })();

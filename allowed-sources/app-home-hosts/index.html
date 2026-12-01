@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" class="sk-root sk-accent-teal" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src https://api.skillmerc.com; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Do app home hosts go in allowed_sources?</title>
+<meta name="description" content="No, not when only the app home or other Shopify admin pages use them. A host that the online store also uses stays in the list.">
+<link rel="canonical" href="https://skillmerc.com/allowed-sources/app-home-hosts/">
+<meta property="og:title" content="Do app home hosts go in allowed_sources?">
+<meta property="og:description" content="No, not when only the app home or other Shopify admin pages use them. A host that the online store also uses stays in the list.">
+<meta property="og:url" content="https://skillmerc.com/allowed-sources/app-home-hosts/">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../vendor/kit/tokens.css">
+<link rel="stylesheet" href="../vendor/kit/kit.css">
+<link rel="stylesheet" href="../app.css">
+<script type="module" src="../answer.js"></script>
+</head>
+<body>
+<div class="sk-app">
+  <header class="sk-app-header"><a class="sk-app-brand an-brand" href="../"><span class="sk-app-brand__name">Allowed Sources Finder</span></a></header>
+  <main class="sk-app__main ws-main">
+<article class="an-page" aria-labelledby="an-h1">
+<h1 class="ws-title an-h1" id="an-h1">Do app home hosts go in allowed_sources?</h1>
+<p>No, not when only your app home or other Shopify admin pages use them. A host that your app home and the online store both use still belongs in the list.</p>
+<h2>Shopify's words</h2>
+<blockquote><p>"Don't list servers that only your app home or other pages in the Shopify admin use."</p></blockquote>
+<p class="an-src">Source: <a class="as-link" href="https://shopify.dev/docs/apps/build/cli-for-apps/app-configuration#network_access" rel="noopener">App configuration reference</a>, read 1 Dec 2026.</p>
+<blockquote><p>"<code>[network_access]</code> is about the online store, so leave out anything that only your app home or other Shopify admin pages use, as the allowed_sources reference now says. A host that both your app home and the online store use still belongs in the list."</p></blockquote>
+<p class="an-src">Source: Shopify Staff reply of 25 Nov 2026 in <a class="as-link" href="https://community.shopify.dev/t/39933" rel="noopener">Network Access Understanding</a>, read 1 Dec 2026.</p>
+<p>The same reply says there are no separate admin and storefront lists, so leaving admin-only hosts out is how you keep them off the storefront policy.</p>
+<h2>Why older pages say otherwise</h2>
+<p>Shopify's <a class="as-link" href="https://shopify.dev/changelog/posts/secure-your-app-with-network-access-hosts-in-shopify-app-toml" rel="noopener">27 Oct 2026 changelog</a> described the list as covering "storefront, checkout, and Shopify admin pages" and named the app home. The reference was changed later. Guides copied from October may still tell you to list support chat or analytics hosts that only run in the admin.</p>
+<h2>What to do</h2>
+<ul class="as-steps">
+<li>Sort each host by where it runs: online store, admin only, or both.</li>
+<li>Keep the online store and both groups. Drop the admin-only group.</li>
+<li>Check the result on a dev store with the Network access testing preview, on the store's myshopify.com address.</li>
+</ul>
+<p class="an-tool"><a class="sk-btn sk-btn--primary" href="../">Build your list: Allowed Sources Finder</a></p>
+<nav class="an-more" aria-label="More questions"><h2>More questions</h2><ul class="an-list">
+<li><a class="as-link" href="../deploy-rejected/">Why was my deploy rejected over network_access?</a></li>
+<li><a class="as-link" href="../limit-20-or-30/">Is the allowed_sources limit 20 or 30 entries?</a></li>
+<li><a class="as-link" href="../google-fonts/">Do Google Fonts need to be in allowed_sources?</a></li>
+<li><a class="as-link" href="../wildcards/">Can allowed_sources use wildcards like *.example.com?</a></li>
+<li><a class="as-link" href="../websocket-wss/">Can allowed_sources declare a WebSocket (wss://) origin?</a></li>
+<li><a class="as-link" href="../answers/">All questions</a></li>
+</ul></nav>
+</article>
+  </main>
+  <footer class="sk-app-footer"><span class="sk-made"><svg class="sk-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#050506"/><circle cx="14" cy="18" r="10.2" fill="#fff"/><circle cx="23.4" cy="9.2" r="6.2" fill="#050506"/><circle cx="23.4" cy="9.2" r="4.5" fill="#ff5a36"/></svg>Made by SKILLMERC</span><a class="sk-app-footer__link" href="https://skillmerc.com/privacy/website/">Privacy</a><span class="sk-muted as-not">For Shopify apps. Not made or endorsed by Shopify.</span></footer>
+</div>
+</body>
+</html>

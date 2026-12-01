@@ -1,0 +1,12 @@
+{
+  "pages": [
+    "/allowed-sources/",
+    "/allowed-sources/answers/",
+    "/allowed-sources/deploy-rejected/",
+    "/allowed-sources/limit-20-or-30/",
+    "/allowed-sources/app-home-hosts/",
+    "/allowed-sources/google-fonts/",
+    "/allowed-sources/wildcards/",
+    "/allowed-sources/websocket-wss/"
+  ]
+}

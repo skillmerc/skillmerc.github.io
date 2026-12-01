@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" class="sk-root sk-accent-teal" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src https://api.skillmerc.com; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Questions about network_access, answered</title>
+<meta name="description" content="Answers to common questions about allowed_sources and allowed_navigation_hosts in shopify.app.toml, quoted from Shopify's docs and forum.">
+<link rel="canonical" href="https://skillmerc.com/allowed-sources/answers/">
+<meta property="og:title" content="Questions about network_access, answered">
+<meta property="og:description" content="Answers to common questions about allowed_sources and allowed_navigation_hosts in shopify.app.toml, quoted from Shopify's docs and forum.">
+<meta property="og:url" content="https://skillmerc.com/allowed-sources/answers/">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../vendor/kit/tokens.css">
+<link rel="stylesheet" href="../vendor/kit/kit.css">
+<link rel="stylesheet" href="../app.css">
+<script type="module" src="../answer.js"></script>
+</head>
+<body>
+<div class="sk-app">
+  <header class="sk-app-header"><a class="sk-app-brand an-brand" href="../"><span class="sk-app-brand__name">Allowed Sources Finder</span></a></header>
+  <main class="sk-app__main ws-main">
+<article class="an-page" aria-labelledby="an-h1">
+<h1 class="ws-title an-h1" id="an-h1">Questions about network_access</h1>
+<p>Short answers to what app developers ask about the <code>[network_access]</code> section of shopify.app.toml. Each one quotes Shopify's own pages and forum replies, with the date we read them.</p>
+<ul class="an-list">
+<li><a class="as-link" href="../deploy-rejected/">Why was my deploy rejected over network_access?</a><p class="sk-muted an-desc">Shopify rejects deploys of in-scope apps that lack allowed_sources, or whose entries break its rules. Check scope, add the list, fix each entry.</p></li>
+<li><a class="as-link" href="../limit-20-or-30/">Is the allowed_sources limit 20 or 30 entries?</a><p class="sk-muted an-desc">Shopify's reference says up to 30 per list; a staff reply on 12 Nov 2026 said 20. A list of 20 or fewer meets both. How to cut a long list.</p></li>
+<li><a class="as-link" href="../app-home-hosts/">Do app home hosts go in allowed_sources?</a><p class="sk-muted an-desc">No, not when only the app home or other Shopify admin pages use them. A host that the online store also uses stays in the list.</p></li>
+<li><a class="as-link" href="../google-fonts/">Do Google Fonts need to be in allowed_sources?</a><p class="sk-muted an-desc">Yes. If your app uses Google Fonts on the online store, list fonts.googleapis.com and fonts.gstatic.com. The testing console does not warn about them.</p></li>
+<li><a class="as-link" href="../wildcards/">Can allowed_sources use wildcards like *.example.com?</a><p class="sk-muted an-desc">Yes. Start a host with *. to cover its subdomains; it does not cover the host itself. Navigation hosts take no wildcards, and shared domains are refused.</p></li>
+<li><a class="as-link" href="../websocket-wss/">Can allowed_sources declare a WebSocket (wss://) origin?</a><p class="sk-muted an-desc">Shopify has not answered yet. The reference asks for HTTPS origins, and developers report wss:// entries are refused. How to test what your app needs.</p></li>
+</ul>
+<p class="an-tool"><a class="sk-btn sk-btn--primary" href="../">Build your list: Allowed Sources Finder</a></p>
+</article>
+  </main>
+  <footer class="sk-app-footer"><span class="sk-made"><svg class="sk-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#050506"/><circle cx="14" cy="18" r="10.2" fill="#fff"/><circle cx="23.4" cy="9.2" r="6.2" fill="#050506"/><circle cx="23.4" cy="9.2" r="4.5" fill="#ff5a36"/></svg>Made by SKILLMERC</span><a class="sk-app-footer__link" href="https://skillmerc.com/privacy/website/">Privacy</a><span class="sk-muted as-not">For Shopify apps. Not made or endorsed by Shopify.</span></footer>
+</div>
+</body>
+</html>

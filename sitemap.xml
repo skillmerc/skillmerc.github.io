@@ -58,8 +58,8 @@
 <url><loc>https://skillmerc.com/form-d/2026-11-18/</loc><lastmod>2026-11-21</lastmod></url>
 <url><loc>https://skillmerc.com/form-d/2026-11-17/</loc><lastmod>2026-11-19</lastmod></url>
 <url><loc>https://skillmerc.com/form-d/2026-11-16/</loc><lastmod>2026-11-18</lastmod></url>
-<url><loc>https://skillmerc.com/form-d/2026-11-13/</loc><lastmod>2026-11-17</lastmod></url>
-<url><loc>https://skillmerc.com/form-d/2026-11-12/</loc><lastmod>2026-11-16</lastmod></url>
+<url><loc>https://skillmerc.com/form-d/2026-11-13/</loc><lastmod>2026-11-14</lastmod></url>
+<url><loc>https://skillmerc.com/form-d/2026-11-12/</loc><lastmod>2026-11-14</lastmod></url>
 <url><loc>https://skillmerc.com/form-d/2026-11-10/</loc><lastmod>2026-11-12</lastmod></url>
 <url><loc>https://skillmerc.com/form-d/2026-11-09/</loc><lastmod>2026-11-11</lastmod></url>
 <url><loc>https://skillmerc.com/form-d/2026-11-06/</loc><lastmod>2026-11-10</lastmod></url>
@@ -137,6 +137,13 @@
 <url><loc>https://skillmerc.com/decision-log-confluence/help/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://skillmerc.com/year/</loc><lastmod>2026-10-12</lastmod></url>
 <url><loc>https://skillmerc.com/allowed-sources/</loc><lastmod>2026-10-12</lastmod></url>
+<url><loc>https://skillmerc.com/allowed-sources/answers/</loc><lastmod>2026-10-12</lastmod></url>
+<url><loc>https://skillmerc.com/allowed-sources/deploy-rejected/</loc><lastmod>2026-10-12</lastmod></url>
+<url><loc>https://skillmerc.com/allowed-sources/limit-20-or-30/</loc><lastmod>2026-10-12</lastmod></url>
+<url><loc>https://skillmerc.com/allowed-sources/app-home-hosts/</loc><lastmod>2026-10-12</lastmod></url>
+<url><loc>https://skillmerc.com/allowed-sources/google-fonts/</loc><lastmod>2026-10-12</lastmod></url>
+<url><loc>https://skillmerc.com/allowed-sources/wildcards/</loc><lastmod>2026-10-12</lastmod></url>
+<url><loc>https://skillmerc.com/allowed-sources/websocket-wss/</loc><lastmod>2026-10-12</lastmod></url>
 <url><loc>https://skillmerc.com/operations/</loc><lastmod>2026-11-22</lastmod></url>
 <url><loc>https://skillmerc.com/about/</loc><lastmod>2026-11-22</lastmod></url>
 <url><loc>https://skillmerc.com/list-table-scraper/help/copy-web-table-to-excel-keep-columns/</loc><lastmod>2026-11-26</lastmod></url>

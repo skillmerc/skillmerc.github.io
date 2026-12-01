@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" class="sk-root sk-accent-teal" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src https://api.skillmerc.com; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Do Google Fonts need to be in allowed_sources?</title>
+<meta name="description" content="Yes. If your app uses Google Fonts on the online store, list fonts.googleapis.com and fonts.gstatic.com. The testing console does not warn about them.">
+<link rel="canonical" href="https://skillmerc.com/allowed-sources/google-fonts/">
+<meta property="og:title" content="Do Google Fonts need to be in allowed_sources?">
+<meta property="og:description" content="Yes. If your app uses Google Fonts on the online store, list fonts.googleapis.com and fonts.gstatic.com. The testing console does not warn about them.">
+<meta property="og:url" content="https://skillmerc.com/allowed-sources/google-fonts/">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../vendor/kit/tokens.css">
+<link rel="stylesheet" href="../vendor/kit/kit.css">
+<link rel="stylesheet" href="../app.css">
+<script type="module" src="../answer.js"></script>
+</head>
+<body>
+<div class="sk-app">
+  <header class="sk-app-header"><a class="sk-app-brand an-brand" href="../"><span class="sk-app-brand__name">Allowed Sources Finder</span></a></header>
+  <main class="sk-app__main ws-main">
+<article class="an-page" aria-labelledby="an-h1">
+<h1 class="ws-title an-h1" id="an-h1">Do Google Fonts need to be in allowed_sources?</h1>
+<p>Yes. If your app uses Google Fonts on the online store, add both <code>https://fonts.googleapis.com</code> and <code>https://fonts.gstatic.com</code>. Do not wait for a console warning: Shopify says the testing console does not warn about Google Fonts.</p>
+<h2>Shopify's words</h2>
+<blockquote><p>"The console doesn't warn about Google Fonts. If your app uses them, then add both <code>https://fonts.googleapis.com</code> and <code>https://fonts.gstatic.com</code> to <code>allowed_sources</code>."</p></blockquote>
+<p class="an-src">Source: <a class="as-link" href="https://shopify.dev/docs/apps/build/security/storefront/declare-network-access" rel="noopener">Declare your app's network access</a>, step 5 of the test, read 1 Dec 2026.</p>
+<blockquote><p>"For now we ask you to declare all hosts, but the team is considering globally allowing a set of well known ones."</p></blockquote>
+<p class="an-src">Source: Shopify Staff reply of 27 Nov 2026 in <a class="as-link" href="https://community.shopify.dev/t/40024" rel="noopener">the developer forum</a>, read 1 Dec 2026.</p>
+<h2>Why two entries</h2>
+<p>The stylesheet loads from <code>fonts.googleapis.com</code>, and the font files it names load from <code>fonts.gstatic.com</code>. Your code may only mention the first, so the second is easy to miss.</p>
+<h2>What to do</h2>
+<ul class="as-steps">
+<li>Search your extension files for <code>fonts.googleapis.com</code> in <code>link</code> tags, <code>@import</code> lines and scripts.</li>
+<li>If you find it, add both entries. The Allowed Sources Finder adds <code>fonts.gstatic.com</code> for you when it sees <code>fonts.googleapis.com</code>.</li>
+<li>If the fonts only load on your app home in the Shopify admin, leave both out: the reference says not to list servers that only admin pages use.</li>
+</ul>
+<p class="an-tool"><a class="sk-btn sk-btn--primary" href="../">Build your list: Allowed Sources Finder</a></p>
+<nav class="an-more" aria-label="More questions"><h2>More questions</h2><ul class="an-list">
+<li><a class="as-link" href="../deploy-rejected/">Why was my deploy rejected over network_access?</a></li>
+<li><a class="as-link" href="../limit-20-or-30/">Is the allowed_sources limit 20 or 30 entries?</a></li>
+<li><a class="as-link" href="../app-home-hosts/">Do app home hosts go in allowed_sources?</a></li>
+<li><a class="as-link" href="../wildcards/">Can allowed_sources use wildcards like *.example.com?</a></li>
+<li><a class="as-link" href="../websocket-wss/">Can allowed_sources declare a WebSocket (wss://) origin?</a></li>
+<li><a class="as-link" href="../answers/">All questions</a></li>
+</ul></nav>
+</article>
+  </main>
+  <footer class="sk-app-footer"><span class="sk-made"><svg class="sk-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#050506"/><circle cx="14" cy="18" r="10.2" fill="#fff"/><circle cx="23.4" cy="9.2" r="6.2" fill="#050506"/><circle cx="23.4" cy="9.2" r="4.5" fill="#ff5a36"/></svg>Made by SKILLMERC</span><a class="sk-app-footer__link" href="https://skillmerc.com/privacy/website/">Privacy</a><span class="sk-muted as-not">For Shopify apps. Not made or endorsed by Shopify.</span></footer>
+</div>
+</body>
+</html>

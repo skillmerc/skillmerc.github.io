@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" class="sk-root sk-accent-teal" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src https://api.skillmerc.com; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Can allowed_sources use wildcards like *.example.com?</title>
+<meta name="description" content="Yes. Start a host with *. to cover its subdomains; it does not cover the host itself. Navigation hosts take no wildcards, and shared domains are refused.">
+<link rel="canonical" href="https://skillmerc.com/allowed-sources/wildcards/">
+<meta property="og:title" content="Can allowed_sources use wildcards like *.example.com?">
+<meta property="og:description" content="Yes. Start a host with *. to cover its subdomains; it does not cover the host itself. Navigation hosts take no wildcards, and shared domains are refused.">
+<meta property="og:url" content="https://skillmerc.com/allowed-sources/wildcards/">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../vendor/kit/tokens.css">
+<link rel="stylesheet" href="../vendor/kit/kit.css">
+<link rel="stylesheet" href="../app.css">
+<script type="module" src="../answer.js"></script>
+</head>
+<body>
+<div class="sk-app">
+  <header class="sk-app-header"><a class="sk-app-brand an-brand" href="../"><span class="sk-app-brand__name">Allowed Sources Finder</span></a></header>
+  <main class="sk-app__main ws-main">
+<article class="an-page" aria-labelledby="an-h1">
+<h1 class="ws-title an-h1" id="an-h1">Can allowed_sources use wildcards like *.example.com?</h1>
+<p>Yes, in <code>allowed_sources</code>. Start the host with <code>*.</code> to cover its subdomains; the wildcard does not cover the host itself, and <code>allowed_navigation_hosts</code> takes no wildcards at all.</p>
+<h2>Shopify's words</h2>
+<blockquote><p>"To cover the subdomains of a host, start it with <code>*.</code>, such as <code>https://*.cdn.app.example.com</code>. The wildcard doesn't cover <code>https://cdn.app.example.com</code> itself."</p></blockquote>
+<blockquote><p>"Don't use IP addresses, <code>localhost</code>, Shopify domains, or a domain that many owners share, such as <code>https://s3.amazonaws.com</code> or <code>https://*.amazonaws.com</code>."</p></blockquote>
+<p class="an-src">Source: <a class="as-link" href="https://shopify.dev/docs/apps/build/cli-for-apps/app-configuration#network_access" rel="noopener">App configuration reference</a>, read 1 Dec 2026. For navigation hosts the same page says: "Use a lowercase host name with no scheme, port, path, or wildcard".</p>
+<blockquote><p>"Wildcards are allowed." ... "Wildcards are not supported on public suffixes (the config should get rejected for any invalid values)."</p></blockquote>
+<p class="an-src">Source: Shopify Staff reply of 20 Nov 2026 in <a class="as-link" href="https://community.shopify.dev/t/39928" rel="noopener">the developer forum</a>, read 1 Dec 2026.</p>
+<h2>What to do</h2>
+<ul class="as-steps">
+<li>Use a wildcard only for a host you own, such as your own CDN or API domain.</li>
+<li>If your code also calls the bare host, list it as its own entry next to the wildcard.</li>
+<li>Do not wildcard a domain many owners share. Use the host that belongs to you, such as <code>https://my-bucket.s3.amazonaws.com</code>, the reference's own example.</li>
+<li>List every navigation host by name, subdomains included.</li>
+<li>Developers report that an <code>https://</code> wildcard does not cover <code>wss://</code> addresses. See <a class="as-link" href="../websocket-wss/">the WebSocket answer</a>.</li>
+</ul>
+<p class="an-tool"><a class="sk-btn sk-btn--primary" href="../">Build your list: Allowed Sources Finder</a></p>
+<nav class="an-more" aria-label="More questions"><h2>More questions</h2><ul class="an-list">
+<li><a class="as-link" href="../deploy-rejected/">Why was my deploy rejected over network_access?</a></li>
+<li><a class="as-link" href="../limit-20-or-30/">Is the allowed_sources limit 20 or 30 entries?</a></li>
+<li><a class="as-link" href="../app-home-hosts/">Do app home hosts go in allowed_sources?</a></li>
+<li><a class="as-link" href="../google-fonts/">Do Google Fonts need to be in allowed_sources?</a></li>
+<li><a class="as-link" href="../websocket-wss/">Can allowed_sources declare a WebSocket (wss://) origin?</a></li>
+<li><a class="as-link" href="../answers/">All questions</a></li>
+</ul></nav>
+</article>
+  </main>
+  <footer class="sk-app-footer"><span class="sk-made"><svg class="sk-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#050506"/><circle cx="14" cy="18" r="10.2" fill="#fff"/><circle cx="23.4" cy="9.2" r="6.2" fill="#050506"/><circle cx="23.4" cy="9.2" r="4.5" fill="#ff5a36"/></svg>Made by SKILLMERC</span><a class="sk-app-footer__link" href="https://skillmerc.com/privacy/website/">Privacy</a><span class="sk-muted as-not">For Shopify apps. Not made or endorsed by Shopify.</span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="128" height="128">
+  <!-- Changekeep mark (task 954). Same shapes as shade() in scripts/make-icons.mjs, which draws the PNGs. No text. -->
+  <rect width="16" height="16" rx="3.5" fill="#050506"/>
+  <path d="M4.6 2 H9 L12 5 V13.4 A0.6 0.6 0 0 1 11.4 14 H4.6 A0.6 0.6 0 0 1 4 13.4 V2.6 A0.6 0.6 0 0 1 4.6 2 Z" fill="#ffffff"/>
+  <path d="M9 2 L12 5 H9 Z" fill="#c4c7cd"/>
+  <rect x="5" y="7" width="6" height="1" rx="0.4" fill="#969ba4"/>
+  <rect x="5" y="9" width="6" height="2" rx="0.7" fill="#ff5a36"/>
+</svg>
