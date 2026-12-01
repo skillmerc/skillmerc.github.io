@@ -270,9 +270,10 @@ void main(){
     const run = () => { let n = 0; cards.forEach(c => { const ok = (f === 'all' || c.dataset.g === f) && (!q || (c.dataset.q || '').includes(q)); c.hidden = !ok; if (ok) n++; }); btns.forEach(b => { const on = b.dataset.f === f; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); if (empty) empty.hidden = n > 0; };
     btns.forEach(b => b.addEventListener('click', () => { f = b.dataset.f; run(); }));
     if (lab && inp) { lab.hidden = false;
-      inp.addEventListener('input', () => { q = inp.value.trim().toLowerCase(); f = 'all'; run(); if (q) { const s = d.getElementById('shelf'); if (s && s.getBoundingClientRect().top > innerHeight * 0.6) s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } });
+      inp.addEventListener('input', () => { q = inp.value.trim().toLowerCase(); f = 'all'; root.classList.toggle('s3-q', !!q); run(); });
+      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && q) { e.preventDefault(); const s = d.getElementById('shelf'); if (s) s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } else if (e.key === 'Escape' && inp.value) { inp.value = ''; q = ''; root.classList.remove('s3-q'); run(); } });
       d.addEventListener('keydown', (e) => { if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && d.activeElement === d.body) { e.preventDefault(); inp.focus(); } }); }
-    const clr = root.querySelector('.s3-clear'); if (clr) clr.addEventListener('click', () => { q = ''; f = 'all'; if (inp) inp.value = ''; run(); });
+    const clr = root.querySelector('.s3-clear'); if (clr) clr.addEventListener('click', () => { q = ''; f = 'all'; if (inp) inp.value = ''; root.classList.remove('s3-q'); run(); });
     const bar = root.querySelector('.s3-bar'), hd = d.querySelector('header.nav');
     const pin = () => { if (bar && hd) bar.style.top = Math.round(hd.getBoundingClientRect().height) + 'px'; };
     pin(); addEventListener('resize', pin);
