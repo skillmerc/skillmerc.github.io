@@ -1414,3 +1414,19 @@ body{background:linear-gradient(180deg,#101114 0,var(--bg) 420px) var(--bg)}
 @media (max-width:560px){.rules-4{grid-template-columns:1fr}}
 /* v12: on phones the hero menu stays (it is the list of jobs), below the buttons, full width */
 @media (max-width:900px){.home .ops-hero.menu12{display:block;margin-top:8px;width:auto;justify-self:stretch}.menu12 .struck a{font-size:clamp(18px,5vw,21px)}}
+/* SKILLMERC Store (task 2410): /store/ lists every live tool from site/catalog.mjs, in the rhythm of the homepage price list. */
+.prose .s-intro{max-width:60ch;color:var(--fg2);margin:0 0 clamp(22px,3vw,34px)}
+.store{border-bottom:1px solid var(--line)}
+.store .sgroup{display:grid;grid-template-columns:210px minmax(0,1fr);border-top:1px solid var(--line)}
+.prose .store .sgroup>h2{margin:0;padding:24px 20px 20px 0;border:0;font:600 1.3rem/1.15 var(--sans);letter-spacing:-.03em;color:#fff}
+.store .srow{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,auto);gap:14px 32px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.store .srow:first-child{border-top:0}
+.prose .store .s-name{margin:0;font:600 clamp(18px,1.6vw,21px)/1.2 var(--sans);letter-spacing:-.025em;color:#fff}
+.prose .store .s-job{margin:5px 0 0;font:400 15px/1.45 var(--sans);color:var(--fg2)}
+.prose .store .s-pr{margin:10px 0 0;font:450 13px/1.4 var(--mono);color:var(--mute)}
+.store .s-act{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}
+.prose .store .s-act .cta{margin:0;min-height:46px;font-size:15px}
+.store .s-or,.store .s-page{font:400 13.5px/1.4 var(--sans);color:var(--mute)}
+.prose .store .s-or a,.prose .store .s-page{color:var(--fg2);text-decoration-color:var(--line2)}
+.prose .store .s-or a:hover,.prose .store .s-page:hover{color:#fff;text-decoration-color:#fff}
+@media (max-width:900px){.store .sgroup{grid-template-columns:minmax(0,1fr)}.prose .store .sgroup>h2{padding:22px 0 2px}.store .srow{grid-template-columns:minmax(0,1fr);padding:18px 0}.store .srow:first-child{border-top:0}.store .s-act{align-items:flex-start;text-align:left}}
