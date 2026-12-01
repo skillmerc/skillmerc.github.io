@@ -191,7 +191,7 @@ void main(){
     btn.addEventListener('click', open);
     addEventListener('keydown', (e) => {
       const typing = /input|textarea|select/i.test(e.target.tagName) || e.target.isContentEditable;
-      if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) { e.preventDefault(); pal && pal.classList.contains('open') ? close() : open(); }
+      if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing && !d.querySelector('.s3-search:not([hidden])'))) { e.preventDefault(); pal && pal.classList.contains('open') ? close() : open(); }
       else if (e.key === 'Escape' && pal && pal.classList.contains('open')) close();
     });
     if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) { const k = btn.querySelector('kbd'); if (k) k.textContent = 'Ctrl K'; }
@@ -272,7 +272,7 @@ void main(){
     if (lab && inp) { lab.hidden = false;
       inp.addEventListener('input', () => { q = inp.value.trim().toLowerCase(); f = 'all'; root.classList.toggle('s3-q', !!q); run(); });
       inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && q) { e.preventDefault(); const s = d.getElementById('shelf'); if (s) s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } else if (e.key === 'Escape' && inp.value) { inp.value = ''; q = ''; root.classList.remove('s3-q'); run(); } });
-      d.addEventListener('keydown', (e) => { if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && d.activeElement === d.body) { e.preventDefault(); inp.focus(); } }); }
+      d.addEventListener('keydown', (e) => { if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !/input|textarea|select/i.test(e.target.tagName) && !e.target.isContentEditable) { e.preventDefault(); inp.focus(); } }); }
     const clr = root.querySelector('.s3-clear'); if (clr) clr.addEventListener('click', () => { q = ''; f = 'all'; if (inp) inp.value = ''; root.classList.remove('s3-q'); run(); });
     const bar = root.querySelector('.s3-bar'), hd = d.querySelector('header.nav');
     const pin = () => { if (bar && hd) bar.style.top = Math.round(hd.getBoundingClientRect().height) + 'px'; };

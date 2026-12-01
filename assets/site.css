@@ -1496,7 +1496,7 @@ body{background:linear-gradient(180deg,#101114 0,var(--bg) 420px) var(--bg)}
 .s3-pill i{font-style:normal}
 .s3-btn{position:relative;z-index:1;flex:none;min-height:40px;margin:0;padding:0 18px;font-size:14px}
 .s3-more{position:relative;z-index:1;margin:10px 0 0;font-size:13px;line-height:1.4;color:var(--mute)}
-.s3-more a{color:var(--fg2);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.s3-more a{color:var(--fg2);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px;white-space:nowrap}
 .s3-more a:hover{color:#fff}
 .s3-empty{margin:26px 0 0;font-size:16px;color:var(--fg2)}
 .s3-empty button{appearance:none;cursor:pointer;margin-left:8px;background:none;border:0;color:var(--gold);font:inherit;text-decoration:underline}
