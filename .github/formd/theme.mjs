@@ -192,6 +192,8 @@ const PLIST = ({ nData, minPrice }) => [
   ['Public data', 'Apify, plus 1 free list', [
     ['501', 'Pull company filings, funding rounds and listings into a sheet', 'Data tools on Apify', minPrice != null ? `From USD ${minPrice} per 1,000 rows` : 'Pay per result', 'live', 'Live', '#data'],
     ['502', 'See which companies raised money this week', 'SEC Form D filings, updated daily', '<b>Free</b>', 'live', 'Live', '/form-d/']]],
+  ['Web app', '1 app', [
+    ['601', 'Combine your monthly files into one clean sheet', 'Rowrecipe, in your browser', '<b>Free.</b> Pro from USD 4 a month', 'live', 'Live', '/rowrecipe/']]],
 ];
 
 // ---------- orbs ----------
@@ -219,11 +221,14 @@ const shotSrc = (s) => s.p || `/assets/shots/${s.f}`;
 
 // ---------- shared chrome ----------
 const head = ({ title, desc, url, extra = '' }) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><meta property="og:type" content="website"><meta property="og:site_name" content="SKILLMERC"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0c0e"><meta name="color-scheme" content="dark"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/touch.png"><link rel="preload" href="/assets/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css?v=${ver()}"><script>document.documentElement.classList.add('js')</script>${extra}</head>`;
-const NAV = HOME12 ? [['Tools', '/#kit', 'kit'], ['Guides', '/guides/', 'guides'], ['About', '/about/', 'about']] : [['Tools', '/#kit', 'kit'], ['Operations', '/operations/', 'operations'], ['Guides', '/guides/', 'guides'], ['About', '/about/', 'about']];
+// SKILLMERC Store (task 2410): the Store link in the header and the footer, only with switches.json "store2410" on (or SITE_SWITCH_STORE2410=1 for a scratch test build).
+const STORE_ON = (() => { try { return JSON.parse(fs.readFileSync('switches.json', 'utf8')).store2410 === true; } catch { return false; } })() || process.env.SITE_SWITCH_STORE2410 === '1';
+const NAV0 = HOME12 ? [['Tools', '/#kit', 'kit'], ['Guides', '/guides/', 'guides'], ['About', '/about/', 'about']] : [['Tools', '/#kit', 'kit'], ['Operations', '/operations/', 'operations'], ['Guides', '/guides/', 'guides'], ['About', '/about/', 'about']];
+const NAV = STORE_ON ? [NAV0[0], ['Store', '/store/', 'store'], ...NAV0.slice(1)] : NAV0;
 const navHtml = (here = '') => `<a class="skip" href="#main">Skip to content</a><header class="nav"><div class="wrap nav-in">${brand}<nav class="nav-links" aria-label="Main">${NAV.map(([t, h, k]) => `<a href="${h}"${k === here ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<a class="boxed" href="mailto:kyle@skillmerc.com">Contact</a></nav><button class="kbtn" type="button" data-k aria-label="Search tools and guides"><svg class="ki" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 3.5 3.5"/></svg><span>Search</span><kbd>&#8984;K</kbd></button><button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div></header>`;
 const footHtml = () => `<footer class="foot"><div class="wrap"><div class="foot-grid">
 <div class="foot-about">${brand}<p>${CATLINE}.</p><p>SKILLMERC (Pty) Ltd, South Africa.<br>Reg. ${REG}<br><a href="mailto:kyle@skillmerc.com">kyle@skillmerc.com</a></p></div>
-<div><h2 class="fh">Tools</h2><ul><li><a href="/sa-shipping-woocommerce/">Shipping for WooCommerce</a></li><li><a href="/payfast-woocommerce/">PayFast for WooCommerce</a></li><li><a href="/sage-accounting-woocommerce/">WooCommerce to Sage</a></li><li><a href="/freeagent-woocommerce/">WooCommerce to FreeAgent</a></li><li><a href="/shopify-freeagent/">Ledgerline for Shopify</a></li><li><a href="/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/threadkeep/">Threadkeep</a></li><li><a href="/changekeep/">Changekeep</a></li><li><a href="/decision-log-confluence/">Decision Keeper for Confluence</a></li><li><a href="/#data">Data tools on Apify</a></li></ul></div>
+<div><h2 class="fh">Tools</h2><ul>${STORE_ON ? '<li><a href="/store/">The store: every tool</a></li>' : ''}<li><a href="/sa-shipping-woocommerce/">Shipping for WooCommerce</a></li><li><a href="/payfast-woocommerce/">PayFast for WooCommerce</a></li><li><a href="/sage-accounting-woocommerce/">WooCommerce to Sage</a></li><li><a href="/freeagent-woocommerce/">WooCommerce to FreeAgent</a></li><li><a href="/shopify-freeagent/">Ledgerline for Shopify</a></li><li><a href="/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/threadkeep/">Threadkeep</a></li><li><a href="/changekeep/">Changekeep</a></li><li><a href="/rowrecipe/">Rowrecipe</a></li><li><a href="/decision-log-confluence/">Decision Keeper for Confluence</a></li><li><a href="/#data">Data tools on Apify</a></li></ul></div>
 <div><h2 class="fh">The company</h2><ul><li><a href="/operations/">Operations</a></li><li><a href="/about/">About</a></li><li><a href="/support/">Support</a></li></ul></div>
 <div><h2 class="fh">Help and data</h2><ul><li><a href="/guides/">All guides</a></li><li><a href="/payfast-woocommerce/help/">PayFast fixes</a></li><li><a href="/form-d/">Form D filings this week</a></li><li><a href="/shopify-sage-accounting/">Shopify to Sage</a></li><li><a href="https://profiles.wordpress.org/skillmerc/">WordPress.org</a></li><li><a href="https://apify.com/skillmerc">Apify</a></li><li><a href="https://www.youtube.com/@skillmerc">YouTube</a></li></ul></div>
 <div><h2 class="fh">Privacy</h2><ul><li><a href="/privacy/website/">This website</a></li><li><a href="/privacy/email-updates/">Email updates</a></li><li><a href="/privacy/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/privacy/threadkeep/">Threadkeep</a></li><li><a href="/privacy/changekeep/">Changekeep</a></li><li><a href="/privacy/transcript-pull/">Transcript Pull</a></li><li><a href="/shopify-freeagent/privacy/">Ledgerline</a></li></ul></div>
@@ -329,7 +334,7 @@ function docPage(rel, title, desc, body) {
   const sc = isHub && SCHEMA[segs[0]] ? SCHEMA[segs[0]] : null;
   const app = sc ? ld({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: sc.name, applicationCategory: sc.cat, operatingSystem: sc.os, url, sameAs: sc.same || sc.url, description: nod(desc), publisher: { '@type': 'Organization', name: 'SKILLMERC', url: BASE + '/' }, offers: sc.offers.map(([n, p]) => ({ '@type': 'Offer', name: n, price: String(p), priceCurrency: 'USD' })) }) : '';
   const bl = ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([t, h], i) => ({ '@type': 'ListItem', position: i + 1, name: nod(t), item: h ? BASE + h : url })) });
-  const wide = segs[0] === 'form-d' || segs[0] === 'guides';
+  const wide = segs[0] === 'form-d' || segs[0] === 'guides' || segs[0] === 'store';
   const words = strip(rest).split(' ').length;
   const meta = isGuide ? [`${Math.max(2, Math.round(words / 220))} min read`, hub.name] : segs[0] === 'apify' ? ['Runs on Apify', 'Pay per result'] : [];
   let band;
@@ -351,7 +356,7 @@ function docPage(rel, title, desc, body) {
   const pick = CARDS.filter(c => c.k !== segs[0]).slice(0, 3);
   const crewLine = '';
   const more = `<section class="more"><div class="wrap">${crewLine}<div class="more-head"><h2 class="hx">More from the price list.</h2><a class="tlink" href="/#kit">All tools ${ARROW}</a></div><div class="tcards">${pick.map(tcard).join('')}</div></div></section>`;
-  return `${head({ title, desc, url, extra: bl + app })}<body class="doc-page">${bfcmBar(rel)}${navHtml(segs[0] === 'guides' || isGuide ? 'guides' : '')}<main id="main">${band}${gallery}<div class="wrap doc-grid${wide ? ' wide' : ''}"><article class="prose"${wide ? '' : ' data-toc'}>${rest}</article>${wide ? '' : `<aside class="side">${promo}${promoAlt}</aside>`}</div>${more}</main>${footHtml()}${dock}${scripts()}</body></html>`;
+  return `${head({ title, desc, url, extra: bl + app })}<body class="doc-page">${bfcmBar(rel)}${navHtml(segs[0] === 'store' ? 'store' : segs[0] === 'guides' || isGuide ? 'guides' : '')}<main id="main">${band}${gallery}<div class="wrap doc-grid${wide ? ' wide' : ''}"><article class="prose"${wide ? '' : ' data-toc'}>${rest}</article>${wide ? '' : `<aside class="side">${promo}${promoAlt}</aside>`}</div>${segs[0] === 'store' ? '' : more}</main>${footHtml()}${dock}${scripts()}</body></html>`;
 }
 
 // ---------- homepage ----------
@@ -508,7 +513,7 @@ export function homeBody({ actors = [], priceLine = () => '', fdDays = [] } = {}
     const ORDER = ['chats', 'tables', 'shipping', 'payments', 'books', 'data'];
     const J = ORDER.map(id => JOBS.find(j => j.id === id));
     const S = ORDER.map(id => STRUCK.find(r => r[0] === '#' + id));
-    const P = ['Browser', 'WooCommerce', 'Jira and Confluence', 'Shopify', 'Public data'].map(g => plist.find(x => x[0] === g)).filter(Boolean);
+    const P = ['Browser', 'Web app', 'WooCommerce', 'Jira and Confluence', 'Shopify', 'Public data'].map(g => plist.find(x => x[0] === g)).filter(Boolean);
     return home12({ nLive, nFree, nReview, guides, glinks, P, J, S });
   }
   return `<section class="tscreen" aria-labelledby="hero-h"><div class="hero-bg" aria-hidden="true"></div><div class="wrap hero-grid">
