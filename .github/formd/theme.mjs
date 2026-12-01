@@ -156,7 +156,7 @@ const HUBS = {
 };
 // schema.org SoftwareApplication facts for released products (prices as listed on each page)
 const SCHEMA = {
-  'sa-shipping-woocommerce': { name: 'Skillmerc Shipping for The Courier Guy, Pudo and PAXI', os: 'WordPress, WooCommerce', cat: 'BusinessApplication', offers: [['Free', 0], ['Pro, one site, one year', 49]], url: WP('skillmerc-shipping-courier-guy-pudo-paxi') },
+  'sa-shipping-woocommerce': { name: 'SKILLMERC Shipping for The Courier Guy, Pudo and PAXI', os: 'WordPress, WooCommerce', cat: 'BusinessApplication', offers: [['Free', 0], ['Pro, one site, one year', 49]], url: WP('skillmerc-shipping-courier-guy-pudo-paxi') },
   'payfast-woocommerce': { name: 'Skillmerc Payment Gateway for PayFast', os: 'WordPress, WooCommerce', cat: 'BusinessApplication', offers: [['Free', 0], ['Pro, one site, one year', 49]], url: WP('skillmerc-payment-gateway-for-payfast') },
   'sage-accounting-woocommerce': { name: 'Skillmerc Sync for Sage Accounting', os: 'WordPress, WooCommerce', cat: 'BusinessApplication', offers: [['Free', 0]], url: WP('skillmerc-sync-for-sage-accounting') },
   'freeagent-woocommerce': { name: 'Skillmerc Sync for FreeAgent', os: 'WordPress, WooCommerce', cat: 'BusinessApplication', offers: [['Free', 0]], url: WP('skillmerc-sync-for-freeagent') },
@@ -285,7 +285,7 @@ const fold = (html) => { const nodes = topNodes(html); if (!nodes) return html; 
   return out.map(x => { if (x.raw) return x.raw; const title = strip(x.title); let body = x.body; if (/frequently asked|^faq/i.test(title)) body = qa(body);
     // open at the start: how it works (or the first real section), anything with a form or a video, and everything a buyer or a store reviewer must see without a click: limits, prices, anything about a paid tier ("Pro version", "Pro: ..."), licence, privacy, data, permissions, outside services
     const lead = x === leadSec;
-    const open = lead || /<form[\s>]|<iframe[\s>]|class="yt"|id="(demo|notify)"/.test(body) || /does not do|does not stop|^no tests|limits|not affiliated|pricing|free and pro|free tier|^pro version$|^pro:|licen[cs]e|privacy|stays on your device|^data$|permissions|external services?/i.test(title.trim());
+    const open = lead || /<form[\s>]|<iframe[\s>]|class="yt"|id="(demo|notify)"/.test(body) || /does not do|does not stop|^no tests|limits|not affiliated|pricing|free and pro|free tier|^pro version$|^pro:|licen[cs]e|privacy|stays on your device|^data$|permissions|external services?|^the fine print$/i.test(title.trim()); // the fine print heading starts open; its parts are closed <details> (task 2487)
     return `<details class="fold"${x.id ? ` id="${x.id}"` : ''}${open ? ' open' : ''}><summary><h2${x.attrs}>${x.title}</h2></summary><div class="fold-b">${body}</div></details>`; }).join(''); };
 
 // ---------- content page shell ----------
@@ -312,6 +312,23 @@ const TK30_HUB = {
   dockSub: 'Projects for AI chats',
   img: { src: '/threadkeep/tk3-bring-landed.png', w: 1280, h: 800, alt: 'Threadkeep 3 after Bring, in a new chat: the chat box holds the brief of the project "Pricing page redesign" (Goal, Decided, Open), and a note under it reads "Caught up: 80 words in the box. Add your question and send."', cap: 'A new chat, already caught up: one click put the project brief in the box. You add your question and press send.' },
 };
+// Threadkeep 3.1.1 launch day (task 2385): only with the tk311 switch on (switches.json "tk311", or SITE_SWITCH_TK311=1 for a scratch test build).
+// Off: every page and every asset as before, byte for byte; the files below are not even copied into the build.
+// On: the new Threadkeep mark (static/assets/store/threadkeep-311.png = 3.1.1 src/icons/icon128.png, two linked chat bubbles) on /store/ (gen.mjs),
+// and the /threadkeep/ gallery shows the 3.1.1 store set from static/assets/shots/threadkeep-311/: 1.jpg to N.jpg, 1280x800, and captions.json,
+// a JSON array of N captions in image order. "tk311gallery": false ships the day without screenshots: the gallery section is left out.
+// gen.mjs refuses a switch-on build (exit 3) unless a store serves 3.1.1 or later and, with the gallery, the folder is complete. Steps: site/HANDOFF.md.
+const TK311_SW = (() => { try { return JSON.parse(fs.readFileSync('switches.json', 'utf8')); } catch { return {}; } })();
+const TK311_ON = TK311_SW.tk311 === true || process.env.SITE_SWITCH_TK311 === '1';
+const TK311_GALLERY = TK311_ON && TK311_SW.tk311gallery !== false && process.env.SITE_SWITCH_TK311GALLERY !== '0';
+const TK311_DIR = path.join(HERE, 'static/assets/shots/threadkeep-311');
+const tk311Shots = () => { if (!fs.existsSync(TK311_DIR)) return { files: [], caps: null };
+  const files = fs.readdirSync(TK311_DIR).filter((f) => /^\d+\.jpg$/.test(f)).sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
+  let caps = null; try { caps = JSON.parse(fs.readFileSync(path.join(TK311_DIR, 'captions.json'), 'utf8')); } catch {}
+  return { files, caps }; };
+export const TK311 = { on: TK311_ON, gallery: TK311_GALLERY, dir: TK311_DIR, shots: tk311Shots };
+const tk311Gallery = () => { if (!TK311_GALLERY) return []; const { files, caps } = tk311Shots(); return files.map((f, i) => ({ p: '/assets/shots/threadkeep-311/' + f, cap: Array.isArray(caps) ? caps[i] : '' })); };
+const tk311Skip = (rel, f) => (rel === 'store/' && f === 'threadkeep-311.png' && !TK311_ON) || (rel === 'guides/threadkeep/' && f === 'tk311-library.jpg' && !TK311_ON) || (rel === 'shots/threadkeep-311/' && !(TK311_GALLERY && /^\d+\.jpg$/.test(f)));
 // Help pages of a product with no HUBS entry (task 1724): the breadcrumb and the meta line name the product, not SKILLMERC. Only /<seg>/help/ pages use it.
 const HELP_HUBS = { changekeep: { cat: 'more', name: 'Changekeep' } };
 function docPage(rel, title, desc, body) {
@@ -357,11 +374,11 @@ function docPage(rel, title, desc, body) {
   const short = s => s.replace(/^Add to /, '').replace(/, free$/, '');
   const promoAlt = alt ? `<a class="promo-alt" href="${alt[1]}" rel="noopener">${esc(alt[0])} ${ARROW_UP}</a>` : '';
   const dock = !offer ? '' : alt ? `<div class="dock dock2" data-dock><b>${esc(hub.name)}${hub.dockSub ? `<small style="display:block;font-size:12px;font-weight:450;opacity:.7;margin-top:3px">${esc(hub.dockSub)}</small>` : ''}</b><a href="${offer[2]}" rel="noopener" aria-label="${esc(offer[1])}"><span>${esc(short(offer[1]))} ${ARROW_UP}</span></a><a href="${alt[1]}" rel="noopener" aria-label="${esc(alt[0])}"><span>${esc(short(alt[0]))} ${ARROW_UP}</span></a></div>` : `<a class="dock" href="${offer[2]}"${ext ? ' rel="noopener"' : ''} data-dock><b>${esc(hub.name)}</b><span>${esc(offer[1])} ${ext ? ARROW_UP : ARROW}</span></a>`;
-  const shots = isHub ? (SHOTS[segs[0]] || []) : [];
-  const gallery = shots.length ? `<section class="shots"><div class="wrap"><div class="shots-head"><h2 class="hx">See it working.</h2><span class="typed">${shots.length} real screenshots. Click one to enlarge.</span></div><div class="strip">${shots.map((s, i) => `<figure class="shot"><a href="${shotSrc(s)}" data-zoom aria-label="Enlarge screenshot ${i + 1}${s.cap ? ': ' + esc(s.cap) : ''}"><img src="${shotSrc(s)}" alt="${esc(s.cap || hub.name)}" loading="lazy" decoding="async"></a>${s.cap ? `<figcaption><b>${String(i + 1).padStart(2, '0')}</b>${esc(s.cap)}</figcaption>` : ''}</figure>`).join('')}</div></div></section>` : '';
+  const shots = isHub ? (segs[0] === 'threadkeep' && TK311_ON ? tk311Gallery() : (SHOTS[segs[0]] || [])) : [];
+  const gallery = shots.length ? `<section class="shots"><div class="wrap"><div class="shots-head"><h2 class="hx">See it working.</h2><span class="typed">${shots.length} real screenshots. Click one to enlarge.</span></div><div class="strip">${shots.map((s, i) => `<figure class="shot"><a href="${shotSrc(s)}" data-zoom aria-label="Enlarge screenshot ${i + 1}${s.cap ? ': ' + esc(s.cap) : ''}"><img src="${shotSrc(s)}" alt="${esc(s.alt || s.cap || hub.name)}"${s.w ? ` width="${s.w}" height="${s.h}"` : ''}${s.pos ? ` style="object-position:${esc(s.pos)}"` : ''} loading="lazy" decoding="async"></a>${s.cap ? `<figcaption><b>${String(i + 1).padStart(2, '0')}</b>${esc(s.cap)}</figcaption>` : ''}</figure>`).join('')}</div></div></section>` : '';
   const pick = CARDS.filter(c => c.k !== segs[0]).slice(0, 3);
   const crewLine = '';
-  const more = `<section class="more"><div class="wrap">${crewLine}<div class="more-head"><h2 class="hx">More from the price list.</h2><a class="tlink" href="/#kit">All tools ${ARROW}</a></div><div class="tcards">${pick.map(tcard).join('')}</div></div></section>`;
+  const more = `<section class="more"><div class="wrap">${crewLine}<div class="more-head"><h2 class="hx">More from SKILLMERC.</h2><a class="tlink" href="/#kit">All tools ${ARROW}</a></div><div class="tcards">${pick.map(tcard).join('')}</div></div></section>`;
   return `${head({ title, desc, url, extra: bl + app })}<body class="doc-page">${bfcmBar(rel)}${navHtml(segs[0] === 'store' ? 'store' : segs[0] === 'guides' || isGuide ? 'guides' : '')}<main id="main">${band}${gallery}<div class="wrap doc-grid${wide ? ' wide' : ''}"><article class="prose"${wide ? '' : ' data-toc'}>${rest}</article>${wide ? '' : `<aside class="side">${promo}${promoAlt}</aside>`}</div>${segs[0] === 'store' ? '' : more}</main>${footHtml()}${dock}${scripts()}</body></html>`;
 }
 
@@ -703,7 +720,7 @@ export function searchIndex() {
 
 /** Copy theme assets into the build output and write the theme's root files. */
 export function copyAssets(out) {
-  const src = path.join(HERE, 'static/assets'); const walk = (d, rel = '') => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p, rel + f + '/'); else { const o = path.join(out, 'assets', rel + f); fs.mkdirSync(path.dirname(o), { recursive: true }); fs.copyFileSync(p, o); } } };
+  const src = path.join(HERE, 'static/assets'); const walk = (d, rel = '') => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p, rel + f + '/'); else if (!tk311Skip(rel, f)) { const o = path.join(out, 'assets', rel + f); fs.mkdirSync(path.dirname(o), { recursive: true }); fs.copyFileSync(p, o); } } };
   walk(src);
   fs.writeFileSync(path.join(out, 'favicon.svg'), FAVICON);
   fs.writeFileSync(path.join(out, 'assets', 'search.json'), searchIndex());
