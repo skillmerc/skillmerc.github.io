@@ -220,6 +220,8 @@ let SHOTS = {}; try { SHOTS = JSON.parse(fs.readFileSync(path.join(HERE, 'shots.
 const shotSrc = (s) => s.p || `/assets/shots/${s.f}`;
 
 // ---------- shared chrome ----------
+// Product marks for page heads (task 2537): Rowrecipe and Form D main pages. Apify actor pages are picked in page().
+const PMARK = { rowrecipe: 'rowrecipe-mark.svg', 'form-d': 'form-d.svg' };
 const head = ({ title, desc, url, extra = '' }) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><meta property="og:type" content="website"><meta property="og:site_name" content="SKILLMERC"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0c0e"><meta name="color-scheme" content="dark"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/touch.png"><link rel="preload" href="/assets/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css?v=${ver()}"><script>document.documentElement.classList.add('js')</script>${extra}</head>`;
 // SKILLMERC Store (task 2410): the Store link in the header and the footer, only with switches.json "store2410" on (or SITE_SWITCH_STORE2410=1 for a scratch test build).
 const STORE_ON = (() => { try { return JSON.parse(fs.readFileSync('switches.json', 'utf8')).store2410 === true; } catch { return false; } })() || process.env.SITE_SWITCH_STORE2410 === '1';
@@ -337,6 +339,9 @@ function docPage(rel, title, desc, body) {
   const hub0 = HUBS[segs[0]] || (segs[1] === 'help' && HELP_HUBS[segs[0]]) || { cat: 'more', name: 'SKILLMERC' };
   const hub = TK30_ON && segs[0] === 'threadkeep' && segs.length === 1 ? { ...hub0, ...TK30_HUB } : hub0; const cat = CATS[hub.cat];
   const isHub = segs.length === 1 && hub.hero; const isGuide = segs[1] === 'help' && segs.length > 2;
+  // Product mark (task 2537, files from brand/marks/): on the Rowrecipe and Form D main pages and on each Apify actor page.
+  const pmFile = segs.length === 1 ? PMARK[segs[0]] : segs[0] === 'apify' && segs.length === 2 ? (segs[1] === 'sec-form-d-funding-leads' ? 'form-d.svg' : 'data-tools.svg') : null;
+  const pm = (s) => pmFile ? `<img class="pmark" src="/assets/store/${pmFile}" alt="" width="${s}" height="${s}" decoding="async">` : '';
   let rest = nod(body); let h1;
   // Store look v3 (task 2436): /store/ brings its own hero, so its body fills <main> whole (no band, no prose column). The
   // search palette and the breadcrumb keep the name "The SKILLMERC store.".
@@ -362,9 +367,9 @@ function docPage(rel, title, desc, body) {
   const meta = isGuide ? [`${Math.max(2, Math.round(words / 220))} min read`, hub.name] : segs[0] === 'apify' ? ['Runs on Apify', 'Pay per result'] : [];
   let band;
   if (isHub) {
-    band = `<header class="band hub"><canvas id="ribbon" aria-hidden="true"></canvas><div class="wrap">${crumbHtml}<div class="hub-grid"><div class="ex-tx"><h1>${h1}</h1><p class="display">${hub.tag}</p>${hub.tale ? `<p class="tale">${esc(hub.tale)}</p>` : ''}<p class="say">${esc(hub.say)}</p>${facts(hub.facts)}${hub.cta.length ? `<div class="row-ctas">${hub.cta.map((c, i) => i > 1 ? tcta(c) : btn(c, i ? 'btn-line' : '')).join('')}</div>` : ''}</div>${hub.img ? `<figure class="ex-shot" style="margin:0;align-self:center;min-width:0"><img src="${hub.img.src}" alt="${esc(hub.img.alt)}" width="${hub.img.w}" height="${hub.img.h}" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.16)"><figcaption style="font-size:.85em;opacity:.75;margin-top:8px">${esc(hub.img.cap)}</figcaption></figure>` : orbFig(hub.doc, hub.docNo ? { no: hub.docNo } : undefined)}</div></div></header>`;
+    band = `<header class="band hub"><canvas id="ribbon" aria-hidden="true"></canvas><div class="wrap">${crumbHtml}<div class="hub-grid"><div class="ex-tx">${pmFile ? `<div class="pid">${pm(40)}<h1>${h1}</h1></div>` : `<h1>${h1}</h1>`}<p class="display">${hub.tag}</p>${hub.tale ? `<p class="tale">${esc(hub.tale)}</p>` : ''}<p class="say">${esc(hub.say)}</p>${facts(hub.facts)}${hub.cta.length ? `<div class="row-ctas">${hub.cta.map((c, i) => i > 1 ? tcta(c) : btn(c, i ? 'btn-line' : '')).join('')}</div>` : ''}</div>${hub.img ? `<figure class="ex-shot" style="margin:0;align-self:center;min-width:0"><img src="${hub.img.src}" alt="${esc(hub.img.alt)}" width="${hub.img.w}" height="${hub.img.h}" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.16)"><figcaption style="font-size:.85em;opacity:.75;margin-top:8px">${esc(hub.img.cap)}</figcaption></figure>` : orbFig(hub.doc, hub.docNo ? { no: hub.docNo } : undefined)}</div></div></header>`;
   } else {
-    band = `<header class="band"><div class="wrap">${crumbHtml}<h1>${h1}</h1>${meta.length ? `<div class="meta">${meta.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}</div></header>`;
+    band = `<header class="band"><div class="wrap">${crumbHtml}${pm(48)}<h1>${h1}</h1>${meta.length ? `<div class="meta">${meta.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}</div></header>`;
   }
   // The tool for this page: a card beside the text on wide screens, a dock along the bottom on small ones.
   const offer = isHub ? (hub.cta[0] ? [hub.say, hub.cta[0][0], hub.cta[0][1]] : null) : (hub.promo || null);
@@ -485,7 +490,7 @@ export function homeBody({ actors = [], priceLine = () => '', fdDays = [] } = {}
     ['data', 'clamp(130px,12.5vw,190px)', 73, 73, 5, .9, '#data', 'Public data', '0px', 0, 0, dataOpts],
     ['chat', 'clamp(118px,11vw,168px)', 87.5, 77, 3, 1.2, '#chats', 'AI chats', '0px', 0, 0],
   ];
-  const dlist = `<div class="ledger" data-rv><div class="ledger-head"><h3>Data tools</h3><p>Run on Apify. Pay per result. <a href="https://apify.com/skillmerc">See them all on Apify</a>.</p></div><div class="dlist">${actors.map(a => `<a href="/apify/${a.name}/" title="${esc(a.title.split(' - ')[0])}"><b>${esc(a.title.split(' - ')[0])}</b><span>${esc((String(priceLine(a)).match(/USD [\d.]+ per 1,000/) || ['Apify'])[0])}</span></a>`).join('')}</div></div>`;
+  const dlist = `<div class="ledger" data-rv><div class="ledger-head"><h3><img class="pmark" src="/assets/store/data-tools.svg" alt="" width="36" height="36" loading="lazy" decoding="async">Data tools</h3><p>Run on Apify. Pay per result. <a href="https://apify.com/skillmerc">See them all on Apify</a>.</p></div><div class="dlist">${actors.map(a => `<a href="/apify/${a.name}/" title="${esc(a.title.split(' - ')[0])}"><b>${esc(a.title.split(' - ')[0])}</b><span>${esc((String(priceLine(a)).match(/USD [\d.]+ per 1,000/) || ['Apify'])[0])}</span></a>`).join('')}</div></div>`;
   const pickG = ['payfast-order-still-pending', 'courier-guy-no-shipping-method', 'wikipedia-table-to-excel', 'freeagent-shopify-integration-discontinued', 'pudo-woocommerce', 'importhtml-not-working'];
   const glinks = pickG.map(s => guides.find(g => g.segs[2] === s)).filter(Boolean).concat(guides).filter((g, i, a) => a.indexOf(g) === i).slice(0, 6);
   const groupName = (seg) => (GUIDE_GROUPS.find(g => g[0] === seg) || [, 'Guide'])[1];
