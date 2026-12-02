@@ -336,7 +336,7 @@ const HELP_HUBS = { changekeep: { cat: 'more', name: 'Changekeep' } };
 function docPage(rel, title, desc, body) {
   const url = BASE + '/' + rel.replace(/index\.html$/, '');
   const segs = rel.replace(/\/?index\.html$/, '').split('/').filter(Boolean);
-  const hub0 = HUBS[segs[0]] || (segs[1] === 'help' && HELP_HUBS[segs[0]]) || { cat: 'more', name: 'SKILLMERC' };
+  const hub0 = HUBS[segs[0]] || (['help', 'redeem'].includes(segs[1]) && HELP_HUBS[segs[0]]) || { cat: 'more', name: 'SKILLMERC' };
   const hub = TK30_ON && segs[0] === 'threadkeep' && segs.length === 1 ? { ...hub0, ...TK30_HUB } : hub0; const cat = CATS[hub.cat];
   const isHub = segs.length === 1 && hub.hero; const isGuide = segs[1] === 'help' && segs.length > 2;
   // Product mark (task 2537, files from brand/marks/): on the Rowrecipe and Form D main pages and on each Apify actor page.
