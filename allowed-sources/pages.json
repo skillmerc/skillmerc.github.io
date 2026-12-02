@@ -7,6 +7,7 @@
     "/allowed-sources/app-home-hosts/",
     "/allowed-sources/google-fonts/",
     "/allowed-sources/wildcards/",
-    "/allowed-sources/websocket-wss/"
+    "/allowed-sources/websocket-wss/",
+    "/allowed-sources/network-access-email/"
   ]
 }

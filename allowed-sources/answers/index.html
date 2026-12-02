@@ -31,6 +31,7 @@
 <li><a class="as-link" href="../google-fonts/">Do Google Fonts need to be in allowed_sources?</a><p class="sk-muted an-desc">Yes. If your app uses Google Fonts on the online store, list fonts.googleapis.com and fonts.gstatic.com. The testing console does not warn about them.</p></li>
 <li><a class="as-link" href="../wildcards/">Can allowed_sources use wildcards like *.example.com?</a><p class="sk-muted an-desc">Yes. Start a host with *. to cover its subdomains; it does not cover the host itself. Navigation hosts take no wildcards, and shared domains are refused.</p></li>
 <li><a class="as-link" href="../websocket-wss/">Can allowed_sources declare a WebSocket (wss://) origin?</a><p class="sk-muted an-desc">Not yet. On 1 Dec 2026 Shopify staff said wss:// support is coming shortly. Until then the reference asks for HTTPS origins. How to test it.</p></li>
+<li><a class="as-link" href="../network-access-email/">I got Shopify's network access email: what do I do?</a><p class="sk-muted an-desc">Declare your app's outside servers in allowed_sources, or an empty list, and deploy before 8 Dec 2026. Public apps without it are delisted on 1 Jan 2027.</p></li>
 </ul>
 <p class="an-tool"><a class="sk-btn sk-btn--primary" href="../">Build your list: Allowed Sources Finder</a></p>
 </article>
