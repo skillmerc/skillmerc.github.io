@@ -183,7 +183,7 @@ const PLIST = ({ nData, minPrice }) => [
     ['201', 'Send paid Shopify orders to FreeAgent as invoices', 'Ledgerline', 'From USD 9 a month, planned', 'review', 'In review at Shopify', '/shopify-freeagent/']]],
   ['Jira and Confluence', '3 apps', [
     ['301', 'Keep a risk register and heat map in each Jira project', 'Riskwell', 'Not on sale yet', 'review', 'In review at Atlassian', '/riskwell/'],
-    ['302', 'Write decisions down where the team already works', 'Decision Keeper for Confluence', '<b>Free</b> for up to 10 live decisions', 'live', 'Live', '/decision-log-confluence/'],
+    ['302', 'Write decisions down where the team already works', 'Decision Keeper for Confluence', '30-day free trial, then from USD 6.70 a month', 'live', 'Live', '/decision-log-confluence/'],
     ['303', 'Ask for proof before a Jira work item ships', 'Ship Rules for Jira', '<b>Free</b> for up to 10 users, then up to USD 0.97 a user a month', 'live', 'Live', '/ship-rules/']]],
   ['Browser', '3 add-ons', [
     ['401', 'Turn any web table or list into Excel', 'List & Table Scraper for Firefox and Chrome', '<b>Free.</b> Pro from USD 4 a month', 'live', 'Live', '/list-table-scraper/'],
