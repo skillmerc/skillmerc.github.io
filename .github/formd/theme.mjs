@@ -188,7 +188,7 @@ const PLIST = ({ nData, minPrice }) => [
   ['Browser', '3 add-ons', [
     ['401', 'Turn any web table or list into Excel', 'List & Table Scraper for Firefox and Chrome', '<b>Free.</b> Pro from USD 4 a month', 'live', 'Live', '/list-table-scraper/'],
     ['402', 'Save, search and export your AI chats', 'Threadkeep for Firefox and Chrome', '<b>Free.</b> Pro from USD 4.99 a month', 'live', 'Live', '/threadkeep/'],
-    ['403', 'Get an alert when part of a web page changes', 'Changekeep for Firefox', '<b>Free.</b> Pro is coming', 'live', 'Live', '/changekeep/']]],
+    ['403', 'Get an alert when part of a web page changes', 'Changekeep for Firefox', '<b>Free.</b> Pro from USD 3.99 a month', 'live', 'Live', '/changekeep/']]],
   ['Public data', 'Apify, plus 1 free list', [
     ['501', 'Pull company filings, funding rounds and listings into a sheet', 'Data tools on Apify', minPrice != null ? `From USD ${minPrice} per 1,000 rows` : 'Pay per result', 'live', 'Live', '#data'],
     ['502', 'See which companies raised money this week', 'SEC Form D filings, updated daily', '<b>Free</b>', 'live', 'Live', '/form-d/']]],
