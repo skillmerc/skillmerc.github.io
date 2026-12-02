@@ -123,8 +123,9 @@
 <h2>Privacy</h2>
 <ul>
 <li>Nothing in the memory folder is sent to us. Threadkeep writes it on your own computer.</li>
-<li>threadkeep-mcp only reads. It starts only on a folder that holds a Threadkeep index (.threadkeep/index.json), and it reads only the Markdown files listed in that index, inside that folder. It never writes, changes or deletes a file.</li>
+<li>The MCP server only reads. It starts only on a folder that holds a Threadkeep index (.threadkeep/index.json), and it reads only the Markdown files listed in that index, inside that folder. It never writes, changes or deletes a file.</li>
 <li>It opens no network connection and sends nothing to us or to anyone else. It talks only to the app that started it, through that app&#39;s standard input and output.</li>
+<li>From version 0.3.0 the same package has a separate import command, threadkeep-mcp import, which the MCP server never runs. It is the only part that writes files, and only when you type the command. See <a href="/threadkeep/help/import-coding-sessions/">Bring your coding sessions into a project</a>.</li>
 <li>The app you connect decides what it does with the text it reads. That can include sending it to that app&#39;s AI provider under your account with that app. Read that app&#39;s privacy policy.</li>
 <li>The files are plain text, not encrypted. Any person or program that can open that folder can read them.</li>
 </ul>
