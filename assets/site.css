@@ -1525,3 +1525,20 @@ body{background:linear-gradient(180deg,#101114 0,var(--bg) 420px) var(--bg)}
 .ledger-head h3{display:flex;align-items:center;gap:12px}
 .ledger-head h3 .pmark{width:36px;height:36px}
 .jx .ledger-head h3 .pmark{width:32px;height:32px}
+
+/* Task 2123: product pages. A hero with two store buttons and a text link gives the words a wider column at desktop, so all three stay on one row at 1440; below that they wrap under the buttons. The open sections on product pages read tighter (line height, measure, spacing, a capped demo video and screenshot), so List & Table and Threadkeep sit near the 6.5 screen limit with every section and fact still on the page. */
+@media (min-width:1181px){
+  .hub-grid.cta3{grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr);column-gap:clamp(24px,3.4vw,48px)}
+  .hub-grid.cta3 .row-ctas{column-gap:18px}
+  .hub-grid.cta3 .row-ctas>.tlink{margin-left:4px}
+}
+@media (min-width:901px){
+  .band.hub~.doc-grid .prose{line-height:1.56}
+  .band.hub~.doc-grid .prose :is(p,li,dd,blockquote){max-width:43em}
+  .band.hub~.doc-grid .prose li+li{margin-top:.35em}
+  .band.hub~.doc-grid .fold>summary{padding:12px 2px}
+  .band.hub~.doc-grid .fold-b{padding-bottom:18px}
+  .band.hub~.doc-grid .fold-b>*+*{margin-top:.8em}
+  .band.hub~.doc-grid .fold-b>:is(.yt,figure){max-width:600px}
+  .band.hub~.doc-grid .fold-b figure img{display:block;width:100%;height:auto}
+}
