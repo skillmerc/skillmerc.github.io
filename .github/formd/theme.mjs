@@ -121,8 +121,8 @@ const HUBS = {
     tag: 'Combine monthly files. <em>Repeat it next month.</em>',
     tale: 'Rowrecipe cleans messy tables and combines many files into one sheet, in your browser. Next month, run the recipe on the new files: the same sheet, and a list of what changed.',
     say: 'For people who copy data into spreadsheets every month: branch reports, supplier price lists, bank and order exports.',
-    facts: ['Runs in your browser', 'Excel and CSV', '*Pro from USD 4 a month'], cta: [['Open Rowrecipe', '#open', 'dn'], ['How it works', '#jobs', 'dn']],
-    img: { src: '/rowrecipe/img/month-two.png', w: 1232, h: 602, alt: 'Rowrecipe, month two of the sample recipe Monthly branch report: Rows: 13. Columns: 7. Files: 3. A card, What is different from last month: branch-pretoria-2026-11.csv has a new column "Discount". It is left out, so the sheet keeps last month\'s columns. Buttons Add column, Update recipe and Save as a new recipe.', cap: 'Month two of the sample recipe: one new column, named before you save.' },
+    facts: ['Runs in your browser', 'Excel and CSV', '*Free. Pro USD 4 a month or USD 49 once'], cta: [['Open Rowrecipe', '#open', 'dn'], ['How it works', '#jobs', 'dn']],
+    img: { src: '/rowrecipe/img/month-two.png', w: 1232, h: 568, alt: 'Rowrecipe, month two of the saved recipe Monthly branch report: 13 rows from 3 files, 7 columns. Buttons Add files, Undo and Start again. A card, What is different from last month: branch-pretoria-2026-11.csv has a new column "Discount". It is left out, so the sheet keeps last month\'s columns. Button Add column. Changes you make here (matches, columns, choices) go into the recipe when you press Update recipe. Buttons Update recipe and Save as a new recipe.', cap: 'Month two of a saved recipe: one new column, named before you save.' },
     promo: ['Combine your monthly files into one clean sheet. Next month, run the recipe again.', 'How it works', '/rowrecipe/'] },
   privacy: { cat: 'more', name: 'Privacy' },
   threadkeep: { cat: 'more', name: 'Threadkeep', doc: 'chat', stamp: 'Saved', hero: true,
@@ -136,7 +136,7 @@ const HUBS = {
     tag: 'Every project risk, <em>in one register.</em>',
     tale: 'The risk register is a spreadsheet. It was last opened at kickoff. Riskwell keeps it inside the Jira project, next to the work, and emails the risk owner when a review is due.',
     say: 'Riskwell keeps a risk register in each Jira project: inherent and residual scores, a heat map, review reminders, CSV export and a Rovo agent.',
-    facts: ['Jira', 'Heat map', 'CSV export'], cta: [] },
+    facts: ['Jira', 'Heat map', '*Free for up to 10 users'], cta: [['Get it on the Atlassian Marketplace', 'https://marketplace.atlassian.com/apps/3612332161/riskwell-risk-register-risk-matrix-for-jira', 'up']] },
   apify: { cat: 'data', name: 'Data tools', link: '/#data',
     promo: ['Scrapers and monitors on Apify. Pay only for the rows you get.', 'Browse on Apify', 'https://apify.com/skillmerc'] },
   'form-d': { cat: 'data', name: 'Form D filings' },
@@ -182,7 +182,7 @@ const PLIST = ({ nData, minPrice }) => [
   ['Shopify', '1 app', [
     ['201', 'Send paid Shopify orders to FreeAgent as invoices', 'Ledgerline', 'From USD 9 a month, planned', 'review', 'In review at Shopify', '/shopify-freeagent/']]],
   ['Jira and Confluence', '3 apps', [
-    ['301', 'Keep a risk register and heat map in each Jira project', 'Riskwell', 'Not on sale yet', 'review', 'In review at Atlassian', '/riskwell/'],
+    ['301', 'Keep a risk register and heat map in each Jira project', 'Riskwell for Jira', '<b>Free</b> for up to 10 users, then up to USD 0.97 a user a month', 'live', 'Live', '/riskwell/'],
     ['302', 'Write decisions down where the team already works', 'Decision Keeper for Confluence', '30-day free trial, then from USD 6.70 a month', 'live', 'Live', '/decision-keeper/'],
     ['303', 'Ask for proof before a Jira work item ships', 'Ship Rules for Jira', '<b>Free</b> for up to 10 users, then up to USD 0.97 a user a month', 'live', 'Live', '/ship-rules/']]],
   ['Browser', '3 add-ons', [
@@ -230,7 +230,7 @@ const NAV = STORE_ON ? [NAV0[0], ['Store', '/store/', 'store'], ...NAV0.slice(1)
 const navHtml = (here = '') => `<a class="skip" href="#main">Skip to content</a><header class="nav"><div class="wrap nav-in">${brand}<nav class="nav-links" aria-label="Main">${NAV.map(([t, h, k]) => `<a href="${h}"${k === here ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<a class="boxed" href="/support/">Contact</a></nav><button class="kbtn" type="button" data-k aria-label="Search tools and guides"><svg class="ki" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 3.5 3.5"/></svg><span>Search</span><kbd>&#8984;K</kbd></button><button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div></header>`;
 const footHtml = () => `<footer class="foot"><div class="wrap"><div class="foot-grid">
 <div class="foot-about">${brand}<p>${CATLINE}.</p><p>SKILLMERC (Pty) Ltd, South Africa.<br>Reg. ${REG}<br><a href="mailto:kyle@skillmerc.com">kyle@skillmerc.com</a></p></div>
-<div><h2 class="fh">Tools</h2><ul>${STORE_ON ? '<li><a href="/store/">The store: every tool</a></li>' : ''}<li><a href="/sa-shipping-woocommerce/">Shipping for WooCommerce</a></li><li><a href="/payfast-woocommerce/">PayFast for WooCommerce</a></li><li><a href="/sage-accounting-woocommerce/">WooCommerce to Sage</a></li><li><a href="/freeagent-woocommerce/">WooCommerce to FreeAgent</a></li><li><a href="/shopify-freeagent/">Ledgerline for Shopify</a></li><li><a href="/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/threadkeep/">Threadkeep</a></li><li><a href="/changekeep/">Changekeep</a></li><li><a href="/rowrecipe/">Rowrecipe</a></li><li><a href="/decision-keeper/">Decision Keeper for Confluence</a></li><li><a href="/ship-rules/">Ship Rules for Jira</a></li><li><a href="/#data">Data tools on Apify</a></li></ul></div>
+<div><h2 class="fh">Tools</h2><ul>${STORE_ON ? '<li><a href="/store/">The store: every tool</a></li>' : ''}<li><a href="/sa-shipping-woocommerce/">Shipping for WooCommerce</a></li><li><a href="/payfast-woocommerce/">PayFast for WooCommerce</a></li><li><a href="/sage-accounting-woocommerce/">WooCommerce to Sage</a></li><li><a href="/freeagent-woocommerce/">WooCommerce to FreeAgent</a></li><li><a href="/shopify-freeagent/">Ledgerline for Shopify</a></li><li><a href="/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/threadkeep/">Threadkeep</a></li><li><a href="/changekeep/">Changekeep</a></li><li><a href="/rowrecipe/">Rowrecipe</a></li><li><a href="/decision-keeper/">Decision Keeper for Confluence</a></li><li><a href="/ship-rules/">Ship Rules for Jira</a></li><li><a href="/riskwell/">Riskwell for Jira</a></li><li><a href="/#data">Data tools on Apify</a></li></ul></div>
 <div><h2 class="fh">The company</h2><ul><li><a href="/operations/">Operations</a></li><li><a href="/about/">About</a></li><li><a href="/support/">Support</a></li></ul></div>
 <div><h2 class="fh">Help and data</h2><ul><li><a href="/guides/">All guides</a></li><li><a href="/payfast-woocommerce/help/">PayFast fixes</a></li><li><a href="/form-d/">Form D filings this week</a></li><li><a href="/shopify-sage-accounting/">Shopify to Sage</a></li><li><a href="https://profiles.wordpress.org/skillmerc/">WordPress.org</a></li><li><a href="https://apify.com/skillmerc">Apify</a></li><li><a href="https://www.youtube.com/@skillmerc">YouTube</a></li></ul></div>
 <div><h2 class="fh">Privacy</h2><ul><li><a href="/privacy/website/">This website</a></li><li><a href="/privacy/email-updates/">Email updates</a></li><li><a href="/privacy/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/privacy/threadkeep/">Threadkeep</a></li><li><a href="/privacy/changekeep/">Changekeep</a></li><li><a href="/privacy/transcript-pull/">Transcript Pull</a></li><li><a href="/shopify-freeagent/privacy/">Ledgerline</a></li></ul></div>
@@ -421,7 +421,6 @@ const PICKS = {
 // In the in-tray: built and tested, waiting on a store's review. Update as reviews land.
 const LAB = [
   ['/shopify-freeagent/', 'Ledgerline', 'Paid Shopify orders into FreeAgent, with VAT. From USD 9 a month, planned.', 'In review', 'Shopify'],
-  ['/riskwell/', 'Riskwell', 'A risk register and risk matrix inside Jira.', 'In review', 'Atlassian'],
 ];
 // How the company is organised (theme v11 "operations", 21 Nov 2026). Keep the focus on the operational setup, not on the
 // owner. Credit rule (22 Nov 2026): no "AI agents" in public copy; eight departments, one task queue, shared controls.
