@@ -143,11 +143,11 @@ const HUBS = {
   'wayback-machine': { cat: 'data', name: 'Wayback Machine Scraper', link: '/apify/internet-archive-search-scraper/' },
   'youtube-transcripts': { cat: 'data', name: 'YouTube Transcript Scraper', link: '/apify/youtube-transcript-scraper-pro/', promo: ['Transcripts of public YouTube videos, channels and playlists as text with timestamps. USD 1 per 1,000 on Apify\'s free plan; failed videos are free.', 'Open on Apify', 'https://apify.com/skillmerc/youtube-transcript-scraper-pro'] },
   guides: { cat: 'more', name: 'Guides' },
-  'decision-log-confluence': { cat: 'more', name: 'Decision Keeper for Confluence', doc: 'min', stamp: 'On record', hero: true,
+  'decision-keeper': { cat: 'more', name: 'Decision Keeper for Confluence', doc: 'min', stamp: 'On record', hero: true,
     tag: 'Every decision, <em>on the record.</em>',
     tale: 'Six months on, someone asks why you chose that vendor. The answer was said out loud in a meeting. Decision Keeper gives each decision a record in Confluence and lists them in one register.',
     say: 'Decision records, the Decision Register, a draft check and the Decision Keeper Rovo agent, inside Confluence.',
-    facts: ['Confluence', 'Decision Register', 'Rovo agent'], cta: [] },
+    facts: ['Confluence', 'Decision Register', 'Rovo agent'], cta: [['Get it on the Atlassian Marketplace', 'https://marketplace.atlassian.com/apps/1903727186', 'up']] },
   'ship-rules': { cat: 'more', name: 'Ship Rules for Jira', doc: 'tag', stamp: 'Not yet', hero: true,
     tag: 'Proof first. <em>Then it ships.</em>',
     tale: '"Done" means one thing to whoever wrote the code and another to whoever gets the call when it breaks. Ship rules say what must be true before a Jira work item ships, and ask for the proof.',
@@ -171,7 +171,7 @@ const CARDS = [
   { k: 'freeagent-woocommerce', m: 'Bookkeeping', b: 'WooCommerce to FreeAgent', p: 'Paid orders become FreeAgent invoices with the right VAT.', ft: 'Free', href: '/freeagent-woocommerce/' },
   { k: 'form-d', m: 'Data', b: 'Who raised money this week', p: 'New SEC Form D filings, largest first. Updated daily.', ft: 'Free', href: '/form-d/' },
 ];
-const GUIDE_GROUPS = [['sealboard', 'Sealboard for AI coding tools'], ['rowrecipe', 'Rowrecipe: clean and combine tables'], ['sa-shipping-woocommerce', 'Shipping in South Africa'], ['payfast-woocommerce', 'PayFast'], ['shopify-freeagent', 'Shopify and FreeAgent'], ['list-table-scraper', 'Web tables to spreadsheets'], ['threadkeep', 'Saving AI chats'], ['changekeep', 'Page change alerts'], ['sage-accounting-woocommerce', 'WooCommerce and Sage'], ['freeagent-woocommerce', 'WooCommerce and FreeAgent'], ['wayback-machine', 'Wayback Machine'], ['youtube-transcripts', 'YouTube transcripts']];
+const GUIDE_GROUPS = [['sealboard', 'Sealboard for AI coding tools'], ['rowrecipe', 'Rowrecipe: clean and combine tables'], ['sa-shipping-woocommerce', 'Shipping in South Africa'], ['payfast-woocommerce', 'PayFast'], ['shopify-freeagent', 'Shopify and FreeAgent'], ['list-table-scraper', 'Web tables to spreadsheets'], ['threadkeep', 'Saving AI chats'], ['changekeep', 'Page change alerts'], ['decision-log-confluence', 'Decision Keeper for Confluence'], ['sage-accounting-woocommerce', 'WooCommerce and Sage'], ['freeagent-woocommerce', 'WooCommerce and FreeAgent'], ['wayback-machine', 'Wayback Machine'], ['youtube-transcripts', 'YouTube transcripts']];
 // The price list on the homepage. st: live | review. Prices and statuses must match the product pages and the Board.
 const PLIST = ({ nData, minPrice }) => [
   ['WooCommerce', '4 plugins', [
@@ -183,7 +183,7 @@ const PLIST = ({ nData, minPrice }) => [
     ['201', 'Send paid Shopify orders to FreeAgent as invoices', 'Ledgerline', 'From USD 9 a month, planned', 'review', 'In review at Shopify', '/shopify-freeagent/']]],
   ['Jira and Confluence', '3 apps', [
     ['301', 'Keep a risk register and heat map in each Jira project', 'Riskwell', 'Not on sale yet', 'review', 'In review at Atlassian', '/riskwell/'],
-    ['302', 'Write decisions down where the team already works', 'Decision Keeper for Confluence', '30-day free trial, then from USD 6.70 a month', 'live', 'Live', '/decision-log-confluence/'],
+    ['302', 'Write decisions down where the team already works', 'Decision Keeper for Confluence', '30-day free trial, then from USD 6.70 a month', 'live', 'Live', '/decision-keeper/'],
     ['303', 'Ask for proof before a Jira work item ships', 'Ship Rules for Jira', '<b>Free</b> for up to 10 users, then up to USD 0.97 a user a month', 'live', 'Live', '/ship-rules/']]],
   ['Browser', '3 add-ons', [
     ['401', 'Turn any web table or list into Excel', 'List & Table Scraper for Firefox and Chrome', '<b>Free.</b> Pro from USD 4 a month', 'live', 'Live', '/list-table-scraper/'],
@@ -230,7 +230,7 @@ const NAV = STORE_ON ? [NAV0[0], ['Store', '/store/', 'store'], ...NAV0.slice(1)
 const navHtml = (here = '') => `<a class="skip" href="#main">Skip to content</a><header class="nav"><div class="wrap nav-in">${brand}<nav class="nav-links" aria-label="Main">${NAV.map(([t, h, k]) => `<a href="${h}"${k === here ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<a class="boxed" href="/support/">Contact</a></nav><button class="kbtn" type="button" data-k aria-label="Search tools and guides"><svg class="ki" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 3.5 3.5"/></svg><span>Search</span><kbd>&#8984;K</kbd></button><button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div></header>`;
 const footHtml = () => `<footer class="foot"><div class="wrap"><div class="foot-grid">
 <div class="foot-about">${brand}<p>${CATLINE}.</p><p>SKILLMERC (Pty) Ltd, South Africa.<br>Reg. ${REG}<br><a href="mailto:kyle@skillmerc.com">kyle@skillmerc.com</a></p></div>
-<div><h2 class="fh">Tools</h2><ul>${STORE_ON ? '<li><a href="/store/">The store: every tool</a></li>' : ''}<li><a href="/sa-shipping-woocommerce/">Shipping for WooCommerce</a></li><li><a href="/payfast-woocommerce/">PayFast for WooCommerce</a></li><li><a href="/sage-accounting-woocommerce/">WooCommerce to Sage</a></li><li><a href="/freeagent-woocommerce/">WooCommerce to FreeAgent</a></li><li><a href="/shopify-freeagent/">Ledgerline for Shopify</a></li><li><a href="/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/threadkeep/">Threadkeep</a></li><li><a href="/changekeep/">Changekeep</a></li><li><a href="/rowrecipe/">Rowrecipe</a></li><li><a href="/decision-log-confluence/">Decision Keeper for Confluence</a></li><li><a href="/ship-rules/">Ship Rules for Jira</a></li><li><a href="/#data">Data tools on Apify</a></li></ul></div>
+<div><h2 class="fh">Tools</h2><ul>${STORE_ON ? '<li><a href="/store/">The store: every tool</a></li>' : ''}<li><a href="/sa-shipping-woocommerce/">Shipping for WooCommerce</a></li><li><a href="/payfast-woocommerce/">PayFast for WooCommerce</a></li><li><a href="/sage-accounting-woocommerce/">WooCommerce to Sage</a></li><li><a href="/freeagent-woocommerce/">WooCommerce to FreeAgent</a></li><li><a href="/shopify-freeagent/">Ledgerline for Shopify</a></li><li><a href="/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/threadkeep/">Threadkeep</a></li><li><a href="/changekeep/">Changekeep</a></li><li><a href="/rowrecipe/">Rowrecipe</a></li><li><a href="/decision-keeper/">Decision Keeper for Confluence</a></li><li><a href="/ship-rules/">Ship Rules for Jira</a></li><li><a href="/#data">Data tools on Apify</a></li></ul></div>
 <div><h2 class="fh">The company</h2><ul><li><a href="/operations/">Operations</a></li><li><a href="/about/">About</a></li><li><a href="/support/">Support</a></li></ul></div>
 <div><h2 class="fh">Help and data</h2><ul><li><a href="/guides/">All guides</a></li><li><a href="/payfast-woocommerce/help/">PayFast fixes</a></li><li><a href="/form-d/">Form D filings this week</a></li><li><a href="/shopify-sage-accounting/">Shopify to Sage</a></li><li><a href="https://profiles.wordpress.org/skillmerc/">WordPress.org</a></li><li><a href="https://apify.com/skillmerc">Apify</a></li><li><a href="https://www.youtube.com/@skillmerc">YouTube</a></li></ul></div>
 <div><h2 class="fh">Privacy</h2><ul><li><a href="/privacy/website/">This website</a></li><li><a href="/privacy/email-updates/">Email updates</a></li><li><a href="/privacy/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/privacy/threadkeep/">Threadkeep</a></li><li><a href="/privacy/changekeep/">Changekeep</a></li><li><a href="/privacy/transcript-pull/">Transcript Pull</a></li><li><a href="/shopify-freeagent/privacy/">Ledgerline</a></li></ul></div>
@@ -287,7 +287,7 @@ const fold = (html) => { const nodes = topNodes(html); if (!nodes) return html; 
   return out.map(x => { if (x.raw) return x.raw; const title = strip(x.title); let body = x.body; if (/frequently asked|^faq/i.test(title)) body = qa(body);
     // open at the start: how it works (or the first real section), anything with a form or a video, and everything a buyer or a store reviewer must see without a click: limits, prices, anything about a paid tier ("Pro version", "Pro: ..."), licence, privacy, data, permissions, outside services
     const lead = x === leadSec;
-    const open = lead || /<form[\s>]|<iframe[\s>]|class="yt"|id="(demo|notify)"/.test(body) || /does not do|does not stop|^no tests|limits|not affiliated|pricing|free and pro|free tier|^pro version$|^pro:|licen[cs]e|privacy|stays on your device|^data$|permissions|external services?|^the fine print$/i.test(title.trim()); // the fine print heading starts open; its parts are closed <details> (task 2487)
+    const open = lead || /<form[\s>]|<iframe[\s>]|class="yt"|id="(demo|notify)"/.test(body) || /<img [^>]*src="\/assets\/guides\//.test(body) || /does not do|does not stop|^no tests|limits|not affiliated|pricing|free and pro|free tier|^pro version$|^pro:|licen[cs]e|privacy|stays on your device|^data$|permissions|external services?|^the fine print$/i.test(title.trim()); // the fine print heading starts open; its parts are closed <details> (task 2487)
     return `<details class="fold"${x.id ? ` id="${x.id}"` : ''}${open ? ' open' : ''}><summary><h2${x.attrs}>${x.title}</h2></summary><div class="fold-b">${body}</div></details>`; }).join(''); };
 
 // ---------- content page shell ----------
@@ -333,6 +333,8 @@ const tk311Gallery = () => { if (!TK311_GALLERY) return []; const { files, caps 
 const tk311Skip = (rel, f) => (rel === 'store/' && f === 'threadkeep-311.png' && !TK311_ON) || (rel === 'guides/threadkeep/' && f === 'tk311-library.jpg' && !TK311_ON) || (rel === 'shots/threadkeep-311/' && !(TK311_GALLERY && /^\d+\.jpg$/.test(f)));
 // Help pages of a product with no HUBS entry (task 1724): the breadcrumb and the meta line name the product, not SKILLMERC. Only /<seg>/help/ pages use it.
 const HELP_HUBS = { changekeep: { cat: 'more', name: 'Changekeep' } };
+// Task 2545: the Decision Keeper guides stay at /decision-log-confluence/help/; their breadcrumb names the product and links to /decision-keeper/.
+HUBS['decision-log-confluence'] = { cat: 'more', name: 'Decision Keeper for Confluence', link: '/decision-keeper/' };
 function docPage(rel, title, desc, body) {
   const url = BASE + '/' + rel.replace(/index\.html$/, '');
   const segs = rel.replace(/\/?index\.html$/, '').split('/').filter(Boolean);
@@ -367,7 +369,7 @@ function docPage(rel, title, desc, body) {
   const meta = isGuide ? [`${Math.max(2, Math.round(words / 220))} min read`, hub.name] : segs[0] === 'apify' ? ['Runs on Apify', 'Pay per result'] : [];
   let band;
   if (isHub) {
-    band = `<header class="band hub"><canvas id="ribbon" aria-hidden="true"></canvas><div class="wrap">${crumbHtml}<div class="hub-grid"><div class="ex-tx">${pmFile ? `<div class="pid">${pm(40)}<h1>${h1}</h1></div>` : `<h1>${h1}</h1>`}<p class="display">${hub.tag}</p>${hub.tale ? `<p class="tale">${esc(hub.tale)}</p>` : ''}<p class="say">${esc(hub.say)}</p>${facts(hub.facts)}${hub.cta.length ? `<div class="row-ctas">${hub.cta.map((c, i) => i > 1 ? tcta(c) : btn(c, i ? 'btn-line' : '')).join('')}</div>` : ''}</div>${hub.img ? `<figure class="ex-shot" style="margin:0;align-self:center;min-width:0"><img src="${hub.img.src}" alt="${esc(hub.img.alt)}" width="${hub.img.w}" height="${hub.img.h}" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.16)"><figcaption style="font-size:.85em;opacity:.75;margin-top:8px">${esc(hub.img.cap)}</figcaption></figure>` : orbFig(hub.doc, hub.docNo ? { no: hub.docNo } : undefined)}</div></div></header>`;
+    band = `<header class="band hub"><canvas id="ribbon" aria-hidden="true"></canvas><div class="wrap">${crumbHtml}<div class="hub-grid${hub.cta.length > 2 ? ' cta3' : ''}"><div class="ex-tx">${pmFile ? `<div class="pid">${pm(40)}<h1>${h1}</h1></div>` : `<h1>${h1}</h1>`}<p class="display">${hub.tag}</p>${hub.tale ? `<p class="tale">${esc(hub.tale)}</p>` : ''}<p class="say">${esc(hub.say)}</p>${facts(hub.facts)}${hub.cta.length ? `<div class="row-ctas">${hub.cta.map((c, i) => i > 1 ? tcta(c) : btn(c, i ? 'btn-line' : '')).join('')}</div>` : ''}</div>${hub.img ? `<figure class="ex-shot" style="margin:0;align-self:center;min-width:0"><img src="${hub.img.src}" alt="${esc(hub.img.alt)}" width="${hub.img.w}" height="${hub.img.h}" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.16)"><figcaption style="font-size:.85em;opacity:.75;margin-top:8px">${esc(hub.img.cap)}</figcaption></figure>` : orbFig(hub.doc, hub.docNo ? { no: hub.docNo } : undefined)}</div></div></header>`;
   } else {
     band = `<header class="band"><div class="wrap">${crumbHtml}${pm(48)}<h1>${h1}</h1>${meta.length ? `<div class="meta">${meta.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}</div></header>`;
   }
@@ -474,9 +476,12 @@ export const scoreStrip = ({ nLive = 0, nFree = 0, nReview = 0, nGuides = 0 } = 
 const OPS_TAG = { direction: 'Priorities', research: 'Demand', engineering: 'Build and maintain', quality: 'Review', support: 'Every day', growth: 'Listings', finance: 'Ledger', oversight: 'Audit' };
 export const opsPanel = ({ id = 'ops', cls = '' } = {}) => `<figure class="ops ${cls}" aria-labelledby="${id}-h"><figcaption class="ops-top"><span id="${id}-h">Operations</span><span class="ops-live"><i></i>Running</span></figcaption><ol class="ops-rows ops-plain">${DEPTS.map(d => `<li><i class="ops-dot" aria-hidden="true"></i><span class="ops-n">${esc(d.name)}</span><span class="ops-t">${esc(OPS_TAG[d.k] || '')}</span></li>`).join('')}</ol><p class="ops-ft">Eight departments, one task queue</p></figure>`;
 
+// Task 2259: one list of guides for the homepage count and /guides/, so the two numbers always agree.
+const allGuides = () => registry.filter(r => r.segs[1] === 'help' && r.segs.length > 2);
+
 export function homeBody({ actors = [], priceLine = () => '', fdDays = [] } = {}) {
   const day = fdDays.find(d => d.rows && d.rows.some(r => !r.pooled && r.sold));
-  const guides = registry.filter(r => r.segs[1] === 'help' && r.segs.length > 2);
+  const guides = allGuides();
   const per1k = actors.map(a => (String(priceLine(a)).match(/USD ([\d.]+) per 1,000/) || [])[1]).filter(Boolean).sort((x, y) => x - y);
   const minPrice = per1k.length ? per1k[0] : null;
   const ops = day ? day.rows.filter(r => !r.pooled && r.sold).sort((a, b) => (b.sold || 0) - (a.sold || 0)) : [];
@@ -663,8 +668,9 @@ ${J.map((j, i) => job({ ...j, on: i === 0 })).join('\n')}
 }
 
 export function guidesBody() {
-  const guides = registry.filter(r => r.segs[1] === 'help' && r.segs.length > 2);
-  const groups = GUIDE_GROUPS.map(([seg, label]) => { const gs = guides.filter(g => g.segs[0] === seg); if (!gs.length) return ''; return `<section class="glist"><h2>${esc(label)} <span>${String(gs.length).padStart(2, '0')}</span></h2><ul class="toc-list">${gs.map((g, i) => `<li><a href="${g.url}"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="t">${esc(g.h1)}</span><span class="dl"></span><span class="g">Read</span></a></li>`).join('')}</ul></section>`; }).join('');
+  const guides = allGuides();
+  const extra = [...new Set(guides.map(g => g.segs[0]))].filter(seg => !GUIDE_GROUPS.some(x => x[0] === seg)).map(seg => [seg, (HUBS[seg] && HUBS[seg].name) || 'More guides']);
+  const groups = GUIDE_GROUPS.concat(extra).map(([seg, label]) => { const gs = guides.filter(g => g.segs[0] === seg); if (!gs.length) return ''; return `<section class="glist"><h2>${esc(label)} <span>${String(gs.length).padStart(2, '0')}</span></h2><ul class="toc-list">${gs.map((g, i) => `<li><a href="${g.url}"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="t">${esc(g.h1)}</span><span class="dl"></span><span class="g">Read</span></a></li>`).join('')}</ul></section>`; }).join('');
   return `<h1>Guides</h1><p>Short, practical fixes for the problems online stores hit most: payments stuck on pending, missing shipping methods, VAT that is a penny out, tables that will not paste. Most apply whichever plugin you use.</p>${groups}`;
 }
 
@@ -713,7 +719,7 @@ export function reshell(rel, html) {
 
 /** Search index for the Cmd+K palette: every tool, then every page. */
 export function searchIndex() {
-  const tools = [['Shipping for WooCommerce', '/sa-shipping-woocommerce/', 'Tool', 'courier guy fastway pudo paxi locker rates label'], ['PayFast for WooCommerce', '/payfast-woocommerce/', 'Tool', 'payment gateway card eft snapscan mobicred itn'], ['WooCommerce to Sage Accounting', '/sage-accounting-woocommerce/', 'Tool', 'sage invoices vat bookkeeping'], ['WooCommerce to FreeAgent', '/freeagent-woocommerce/', 'Tool', 'freeagent invoices vat bookkeeping'], ['Ledgerline: Shopify to FreeAgent', '/shopify-freeagent/', 'Tool', 'shopify freeagent invoices vat'], ['List & Table Scraper', '/list-table-scraper/', 'Tool', 'scraper excel csv json table list firefox chrome'], ['Threadkeep', '/threadkeep/', 'Tool', 'chatgpt claude gemini deepseek chat export pdf markdown word library firefox chrome'], ['Riskwell for Jira', '/riskwell/', 'Tool', 'risk register matrix heat map jira'], ['Decision Keeper for Confluence', '/decision-log-confluence/', 'Tool', 'decision log record register confluence'], ['Ship Rules for Jira', '/ship-rules/', 'Tool', 'ship rules evidence release jira'], ['Data tools on Apify', '/#data', 'Tool', 'scraper companies house sec edgar form d youtube transcripts threads wayback'], ['Form D filings this week', '/form-d/', 'Data'], ['All guides', '/guides/', 'Guides']];
+  const tools = [['Shipping for WooCommerce', '/sa-shipping-woocommerce/', 'Tool', 'courier guy fastway pudo paxi locker rates label'], ['PayFast for WooCommerce', '/payfast-woocommerce/', 'Tool', 'payment gateway card eft snapscan mobicred itn'], ['WooCommerce to Sage Accounting', '/sage-accounting-woocommerce/', 'Tool', 'sage invoices vat bookkeeping'], ['WooCommerce to FreeAgent', '/freeagent-woocommerce/', 'Tool', 'freeagent invoices vat bookkeeping'], ['Ledgerline: Shopify to FreeAgent', '/shopify-freeagent/', 'Tool', 'shopify freeagent invoices vat'], ['List & Table Scraper', '/list-table-scraper/', 'Tool', 'scraper excel csv json table list firefox chrome'], ['Threadkeep', '/threadkeep/', 'Tool', 'chatgpt claude gemini deepseek chat export pdf markdown word library firefox chrome'], ['Riskwell for Jira', '/riskwell/', 'Tool', 'risk register matrix heat map jira'], ['Decision Keeper for Confluence', '/decision-keeper/', 'Tool', 'decision log record register confluence'], ['Ship Rules for Jira', '/ship-rules/', 'Tool', 'ship rules evidence release jira'], ['Data tools on Apify', '/#data', 'Tool', 'scraper companies house sec edgar form d youtube transcripts threads wayback'], ['Form D filings this week', '/form-d/', 'Data'], ['All guides', '/guides/', 'Guides']];
   // story pages are rendered by gen.mjs before the homepage, so they are in the registry by now
   const seen = new Set(tools.map(x => x[1]));
   const pages = registry.filter(r => !(r.segs[0] === 'form-d' && r.segs.length > 1) && !seen.has(r.url)).map(r => {
