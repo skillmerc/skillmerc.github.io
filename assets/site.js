@@ -271,7 +271,7 @@ void main(){
     btns.forEach(b => b.addEventListener('click', () => { f = b.dataset.f; run(); }));
     if (lab && inp) { lab.hidden = false;
       inp.addEventListener('input', () => { q = inp.value.trim().toLowerCase(); f = 'all'; root.classList.toggle('s3-q', !!q); run(); });
-      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && q) { e.preventDefault(); const s = d.getElementById('shelf'); if (s) s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } else if (e.key === 'Escape' && inp.value) { inp.value = ''; q = ''; root.classList.remove('s3-q'); run(); } });
+      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && q) { e.preventDefault(); const s = d.getElementById('shelf'), h = d.querySelector('header.nav'); if (s) scrollTo({ top: Math.max(0, Math.round(s.getBoundingClientRect().top + scrollY + parseFloat(getComputedStyle(s).paddingTop) - (h ? h.getBoundingClientRect().height : 0))), behavior: reduce ? 'auto' : 'smooth' }); } else if (e.key === 'Escape' && inp.value) { inp.value = ''; q = ''; root.classList.remove('s3-q'); run(); } });
       d.addEventListener('keydown', (e) => { if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !/input|textarea|select/i.test(e.target.tagName) && !e.target.isContentEditable) { e.preventDefault(); inp.focus(); } }); }
     const clr = root.querySelector('.s3-clear'); if (clr) clr.addEventListener('click', () => { q = ''; f = 'all'; if (inp) inp.value = ''; root.classList.remove('s3-q'); run(); });
     const bar = root.querySelector('.s3-bar'), hd = d.querySelector('header.nav');
