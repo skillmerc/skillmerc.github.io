@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to watermark a folder of product photos at once, without uploading them</title><meta name="description" content="Put the same logo or text on every photo in a folder, resize for your shop and save copies, with a free Python script or a browser tool. Plus where marketplaces ban watermarks."><link rel="canonical" href="https://skillmerc.com/guides/watermark-product-photos-in-bulk/"><meta property="og:type" content="website"><meta property="og:site_name" content="SKILLMERC"><meta property="og:title" content="How to watermark a folder of product photos at once, without uploading them"><meta property="og:description" content="Put the same logo or text on every photo in a folder, resize for your shop and save copies, with a free Python script or a browser tool. Plus where marketplaces ban watermarks."><meta property="og:url" content="https://skillmerc.com/guides/watermark-product-photos-in-bulk/"><meta property="og:image" content="https://skillmerc.com/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0c0e"><meta name="color-scheme" content="dark"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/touch.png"><link rel="preload" href="/assets/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css?v=066941f4"><script>document.documentElement.classList.add('js')</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://skillmerc.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://skillmerc.com/guides/"},{"@type":"ListItem","position":3,"name":"How to watermark a folder of product photos at...","item":"https://skillmerc.com/guides/watermark-product-photos-in-bulk/"}]}</script></head><body class="doc-page"><a class="skip" href="#main">Skip to content</a><header class="nav"><div class="wrap nav-in"><a class="brand" href="/" aria-label="SKILLMERC home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f26a1b"/><stop offset="1" stop-color="#ffb02e"/></linearGradient><mask id="lg-m"><rect width="32" height="32" fill="#fff"/><circle cx="24.6" cy="7.9" r="7" fill="#000"/></mask></defs><circle cx="13.6" cy="18.2" r="11.8" fill="currentColor" mask="url(#lg-m)"/><circle cx="24.6" cy="7.9" r="5.1" fill="url(#lg-g)"/></svg><span>SKILLMERC</span></a><nav class="nav-links" aria-label="Main"><a href="/#kit">Tools</a><a href="/store/">Store</a><a href="/guides/" aria-current="page">Guides</a><a href="/about/">About</a><a class="boxed" href="/support/">Contact</a></nav><button class="kbtn" type="button" data-k aria-label="Search tools and guides"><svg class="ki" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 3.5 3.5"/></svg><span>Search</span><kbd>&#8984;K</kbd></button><button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div></header><main id="main"><header class="band"><div class="wrap"><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li><span aria-current="page">How to watermark a folder of product photos at...</span></li></ol><h1>How to watermark a folder of product photos at once, without uploading them</h1></div></header><div class="wrap doc-grid wide"><article class="prose">
+<p>Short answer: keep your originals, then run every photo through one tool that puts the same mark in the same spot, resizes and saves copies. You can do it for free with a short Python script, or in a browser tool that works on your own computer. Before you start, check where the photos will go: some marketplaces refuse watermarked photos.</p>
+<h2>First: where a watermark is allowed</h2>
+<ul>
+<li><strong>eBay</strong> does not allow &quot;watermarks of any type, including those used for ownership attributions&quot;, on any listing photo (<a href="https://www.ebay.com/help/policies/listing-policies/picture-policy?id=4370">eBay picture policy</a>).</li>
+<li><strong>Google Shopping</strong> rules out &quot;stock photo watermarks, copyright symbols, or graphic stamps&quot; and logos added after the photo was taken (<a href="https://support.google.com/merchants/answer/6324350?hl=en">Merchant Center image requirements</a>).</li>
+<li><strong>Etsy</strong> allows watermarks but does not recommend them: watermarked photos are left out of Etsy features like Etsy Finds emails and of off-site ads like Google Shopping (<a href="https://help.etsy.com/hc/en-us/articles/360000338427-How-to-Protect-Listing-Images">Etsy Help</a>).</li>
+<li><strong>Your own shop, social posts, catalogues and wholesale sheets</strong> are your call. That is where a mark does the most good: a shared copy still points back to you.</li>
+</ul>
+<p>So the usual setup is two sets from one folder: clean copies for marketplaces, marked copies for everywhere else.</p>
+<h2>Before you start</h2>
+<ol>
+<li><strong>Copy the folder.</strong> Every method below saves new files, but a spare copy costs nothing.</li>
+<li><strong>Make one mark.</strong> A short text like &quot;© Your Shop&quot;, or a logo saved as a PNG with a clear background.</li>
+<li><strong>Pick a size.</strong> Many shops ask for squares (for example 2000 x 2000 pixels). For social posts a long edge of 1600 pixels is plenty.</li>
+<li><strong>Think about location data.</strong> Phone photos often carry GPS in their EXIF data. If you shoot at home, strip it before you post.</li>
+</ol>
+<h2>Option 1: a free Python script</h2>
+<p>This works on Windows, Mac and Linux, and nothing leaves your computer. You need Python 3 and the Pillow library (<code>pip install pillow</code>, version 10.1 or newer).</p>
+<ol>
+<li>Make a folder with two things in it: a folder called <code>photos</code> with your pictures, and a file called <code>watermark.py</code> with the script below.</li>
+<li>Change <code>TEXT</code>, <code>LONG_EDGE</code> and <code>OPACITY</code> at the top if you like.</li>
+<li>Open a terminal in that folder and run <code>python3 watermark.py</code> (on Windows, <code>py watermark.py</code>).</li>
+</ol>
+<pre><code class="language-python"># watermark.py: put the same text mark on every photo in a folder, resize, and save copies.
+# Needs Python 3 and Pillow (pip install pillow). Your photos stay on your computer.
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+SOURCE = Path(&quot;photos&quot;)       # the folder with your photos
+OUT = Path(&quot;marked&quot;)          # where the marked copies go (your originals are not touched)
+TEXT = &quot;© Your Shop&quot;          # your mark
+LONG_EDGE = 1600              # longest side of each saved photo, in pixels
+OPACITY = 0.6                 # 0.0 (invisible) to 1.0 (solid)
+MARGIN = 0.03                 # gap from the edge, as a share of the photo&#39;s width
+
+OUT.mkdir(exist_ok=True)
+done = 0
+for path in sorted(SOURCE.iterdir()):
+    if path.suffix.lower() not in {&quot;.jpg&quot;, &quot;.jpeg&quot;, &quot;.png&quot;, &quot;.webp&quot;}:
+        continue
+    photo = ImageOps.exif_transpose(Image.open(path))   # turn phone photos the right way up
+    photo.thumbnail((LONG_EDGE, LONG_EDGE))             # shrink, never enlarge
+    photo = photo.convert(&quot;RGBA&quot;)
+
+    size = max(16, min(photo.size) // 25)               # text grows with the photo
+    font = ImageFont.load_default(size=size)
+    layer = Image.new(&quot;RGBA&quot;, photo.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+    left, top, right, bottom = draw.textbbox((0, 0), TEXT, font=font)
+    gap = int(photo.width * MARGIN)
+    x = photo.width - (right - left) - gap              # bottom right corner
+    y = photo.height - (bottom - top) - gap
+    draw.text((x - left, y - top), TEXT, font=font, fill=(255, 255, 255, int(255 * OPACITY)))
+
+    marked = Image.alpha_composite(photo, layer).convert(&quot;RGB&quot;)
+    marked.save(OUT / (path.stem + &quot;.jpg&quot;), quality=85)  # saved without the camera&#39;s EXIF data
+    done += 1
+
+print(f&quot;Marked {done} photos into {OUT}/&quot;)
+</code></pre>
+<p>What it does: it turns phone photos the right way up, shrinks each one so its longest side is 1600 pixels, writes your text in the bottom right corner at 60% opacity and saves a JPG copy in <code>marked</code>. The copies carry no EXIF data, so no location either. The text size follows the shorter side of each photo, so the mark looks the same on tall and wide shots.</p>
+<p>Limits: it only writes text, it does not open iPhone HEIC files, and every copy is saved as JPG (a transparent PNG gets a black background, and two photos with the same name, like <code>shoe.png</code> and <code>shoe.jpg</code>, end up as one copy). For a logo, open it with <code>Image.open(&quot;logo.png&quot;)</code> and paste it onto <code>layer</code> in place of the text.</p>
+<h2>Option 2: a browser tool that keeps your photos on your computer</h2>
+<p>If you would rather not touch a terminal, several free browser tools mark photos in the browser itself, without uploading them. Watermarkly, for example, does this with saved templates and a preview per photo, 10 photos at a time on its free plan, where each copy also carries a &quot;Watermarkly&quot; logo that its paid plan removes. Search for &quot;batch watermark photos without uploading&quot; and check that each tool&#39;s privacy page says your files stay on your device before you drop in a folder.</p>
+<h3>Folderstamp</h3>
+<p><a href="https://skillmerc.com/folderstamp/?utm_source=guide&utm_campaign=watermark-photos-bulk">Folderstamp</a> is our tool for this, made by SKILLMERC. It runs in your browser and your photos never leave your device.</p>
+<ol>
+<li>Drop in your photos, or press &quot;Choose a folder&quot;. JPG, PNG and WebP work.</li>
+<li>Under &quot;Your mark&quot;, type your text or choose a logo, then set the size, colour and opacity.</li>
+<li>Pick one of nine spots under Position. The mark lands in the same spot on tall and wide photos alike.</li>
+<li>Under Export, keep the original size or set a long edge, and pick JPG, PNG or WebP.</li>
+<li>Press &quot;Download 10 as ZIP&quot;. Every photo is marked, saved in one ZIP and has its location data removed.</li>
+</ol>
+<p>Free marks 10 photos at a time, with no mark of ours. Pro (USD 39, paid once) marks the whole folder in one go and adds shop sizes with crop or pad (Square 2000 x 2000 and Portrait 1080 x 1350), name patterns like <code>listing-{n:3}</code>, saved templates and a nudge for single photos. Like most browsers, it cannot open HEIC files yet: it leaves them out and tells you which ones.</p>
+<h2>Tips for a mark that works</h2>
+<ul>
+<li><strong>Same spot, every photo.</strong> A corner mark at 40 to 60% opacity protects without hiding the product.</li>
+<li><strong>Size it to the photo, not in pixels.</strong> A mark about 4% of the shorter side reads on a phone and stays out of the way.</li>
+<li><strong>Contrast.</strong> White text with some opacity works on most shots. On white backgrounds use a dark mark.</li>
+<li><strong>A repeated mark</strong> across the whole photo is harder to crop out, but it also hides the product. Keep it for proofs and previews.</li>
+<li><strong>Check one photo large</strong> before you post the whole batch.</li>
+</ul>
+<h2>FAQ</h2>
+<p><strong>Can someone remove my watermark?</strong> A corner mark can be cropped out. A repeated mark is harder to remove but costs you a clean look. A mark deters casual copying; it is not a lock.</p>
+<p><strong>Will a watermark hurt my sales?</strong> On eBay, Google Shopping and Amazon main images it can stop the photo or listing from showing at all. On your own site and social posts it does no harm.</p>
+<p><strong>Do I need to remove location data?</strong> If the photos were taken at home or in a private workshop, yes. The script and Folderstamp both save copies without it. In any other tool, check the export settings for a &quot;keep metadata&quot; switch and leave it off.</p>
+<p>Made by SKILLMERC.</p>
+</article></div><section class="more"><div class="wrap"><div class="more-head"><h2 class="hx">More from SKILLMERC.</h2><a class="tlink" href="/#kit">All tools <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5"/></svg></a></div><div class="tcards"><a class="tcard" href="/sa-shipping-woocommerce/"><span class="lbl">Shipping</span><b>Shipping for WooCommerce</b><p>Live courier rates and locker pickers. Pro adds booking and labels.</p><span class="ft"><span>Free / Pro</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5"/></svg></span></a><a class="tcard" href="/shopify-freeagent/"><span class="lbl">Bookkeeping</span><b>Ledgerline for Shopify</b><p>Paid Shopify orders into FreeAgent, with VAT. In review at Shopify.</p><span class="ft"><span>In review</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5"/></svg></span></a><a class="tcard" href="/list-table-scraper/"><span class="lbl">Web tables</span><b>List &amp; Table Scraper</b><p>Web tables and lists into Excel, CSV or JSON.</p><span class="ft"><span>Free / Pro</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5"/></svg></span></a></div></div></section></main><footer class="foot"><div class="wrap"><div class="foot-grid">
+<div class="foot-about"><a class="brand" href="/" aria-label="SKILLMERC home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f26a1b"/><stop offset="1" stop-color="#ffb02e"/></linearGradient><mask id="lg-m"><rect width="32" height="32" fill="#fff"/><circle cx="24.6" cy="7.9" r="7" fill="#000"/></mask></defs><circle cx="13.6" cy="18.2" r="11.8" fill="currentColor" mask="url(#lg-m)"/><circle cx="24.6" cy="7.9" r="5.1" fill="url(#lg-g)"/></svg><span>SKILLMERC</span></a><p>Focused tools for AI chats, web data, online stores and bookkeeping.</p><p>SKILLMERC (Pty) Ltd, South Africa.<br>Reg. 2025/673155/07<br><a href="mailto:kyle@skillmerc.com">kyle@skillmerc.com</a></p></div>
+<div><h2 class="fh">Tools</h2><ul><li><a href="/store/">The store: every tool</a></li><li><a href="/sa-shipping-woocommerce/">Shipping for WooCommerce</a></li><li><a href="/payfast-woocommerce/">PayFast for WooCommerce</a></li><li><a href="/sage-accounting-woocommerce/">WooCommerce to Sage</a></li><li><a href="/freeagent-woocommerce/">WooCommerce to FreeAgent</a></li><li><a href="/shopify-freeagent/">Ledgerline for Shopify</a></li><li><a href="/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/threadkeep/">Threadkeep</a></li><li><a href="/changekeep/">Changekeep</a></li><li><a href="/rowrecipe/">Rowrecipe</a></li><li><a href="/decision-keeper/">Decision Keeper for Confluence</a></li><li><a href="/ship-rules/">Ship Rules for Jira</a></li><li><a href="/riskwell/">Riskwell for Jira</a></li><li><a href="/#data">Data tools on Apify</a></li></ul></div>
+<div><h2 class="fh">The company</h2><ul><li><a href="/operations/">Operations</a></li><li><a href="/about/">About</a></li><li><a href="/support/">Support</a></li></ul></div>
+<div><h2 class="fh">Help and data</h2><ul><li><a href="/guides/">All guides</a></li><li><a href="/payfast-woocommerce/help/">PayFast fixes</a></li><li><a href="/form-d/">Form D filings this week</a></li><li><a href="/shopify-sage-accounting/">Shopify to Sage</a></li><li><a href="https://profiles.wordpress.org/skillmerc/">WordPress.org</a></li><li><a href="https://apify.com/skillmerc">Apify</a></li><li><a href="https://www.youtube.com/@skillmerc">YouTube</a></li></ul></div>
+<div><h2 class="fh">Legal</h2><ul><li><a href="/terms/">Terms of use</a></li><li><a href="/privacy/website/">This website</a></li><li><a href="/privacy/email-updates/">Email updates</a></li><li><a href="/privacy/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/privacy/threadkeep/">Threadkeep</a></li><li><a href="/privacy/changekeep/">Changekeep</a></li><li><a href="/privacy/folderstamp/">Folderstamp</a></li><li><a href="/privacy/tagsheet/">Tagsheet</a></li><li><a href="/privacy/transcript-pull/">Transcript Pull</a></li><li><a href="/shopify-freeagent/privacy/">Ledgerline</a></li></ul></div>
+</div><div class="wordmark" aria-hidden="true">SKILLMERC</div><div class="foot-base"><span>&copy; <span data-year>2026</span> SKILLMERC (Pty) Ltd. Reg. 2025/673155/07</span><span>Made by SKILLMERC.</span></div><p class="foot-ind">SKILLMERC is independent. It is not affiliated with PayFast, Sage, FreeAgent, The Courier Guy, WooCommerce, Shopify, Atlassian, Mozilla, Google, Microsoft, OpenAI, Anthropic or DeepSeek. Those names belong to their owners.</p></div></footer><script src="/assets/site.js?v=066941f4" defer></script></body></html>
