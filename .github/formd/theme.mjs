@@ -105,7 +105,7 @@ const HUBS = {
     tale: 'The add-on finds the rows in tables, search results and product cards, and puts each field in its own column.',
     who: 'For anyone who copies tables, search results or product lists from websites into a spreadsheet.',
     say: 'It follows the Next button and exports CSV, Excel or JSON. Scraped data stays in your browser.',
-    facts: ['Free up to 3 pages', '*Pro up to 500 pages', 'No account needed'],
+    facts: ['Free up to 3 pages', '*Pro from USD 4 a month', 'Up to 500 pages with Pro'],
     cta: [['Add to Chrome, free', 'https://chromewebstore.google.com/detail/list-table-scraper-table/jikilncomjfjaphhffkghehnackohggf?utm_source=skillmerc.com&utm_medium=site&utm_campaign=lt-hub-hero', 'up'], ['Add to Firefox, free', AMO('list-table-scraper'), 'up'], ['Watch the demo', '#demo', 'dn']],
     promo: ['Tables and lists on a web page, into Excel, CSV or JSON.', 'Add to Chrome, free', 'https://chromewebstore.google.com/detail/list-table-scraper-table/jikilncomjfjaphhffkghehnackohggf'],
     alt: ['Add to Firefox, free', AMO('list-table-scraper')],
@@ -123,7 +123,7 @@ const HUBS = {
     tag: 'Combine monthly files. <em>Repeat it next month.</em>',
     tale: 'Rowrecipe cleans messy tables and combines many files into one sheet, in your browser. Next month, run the recipe on the new files: the same sheet, and a list of what changed.',
     say: 'For people who copy data into spreadsheets every month: branch reports, supplier price lists, bank and order exports.',
-    facts: ['Runs in your browser', 'Excel and CSV', '*Free. Pro USD 4 a month or USD 49 once'], cta: [['Open Rowrecipe', '#open', 'dn'], ['How it works', '#jobs', 'dn']],
+    facts: ['Runs in your browser', 'Excel and CSV', '*Free. Pro from USD 4 a month'], cta: [['Open Rowrecipe', '#open', 'dn'], ['How it works', '#jobs', 'dn']],
     img: { src: '/rowrecipe/img/month-two.png', w: 1232, h: 568, alt: 'Rowrecipe, month two of the saved recipe Monthly branch report: 13 rows from 3 files, 7 columns. Buttons Add files, Undo and Start again. A card, What is different from last month: branch-pretoria-2026-11.csv has a new column "Discount". It is left out, so the sheet keeps last month\'s columns. Button Add column. Changes you make here (matches, columns, choices) go into the recipe when you press Update recipe. Buttons Update recipe and Save as a new recipe.', cap: 'Month two of a saved recipe: one new column, named before you save.' },
     promo: ['Combine your monthly files into one clean sheet. Next month, run the recipe again.', 'How it works', '/rowrecipe/'] },
   privacy: { cat: 'more', name: 'Privacy' },
@@ -227,7 +227,9 @@ const shotSrc = (s) => s.p || `/assets/shots/${s.f}`;
 const PMARK = { rowrecipe: 'rowrecipe-mark.svg', 'form-d': 'form-d.svg' };
 // Task 2714: each product page shows the product's own mark as its tab icon (the same files the store cards use). Only the product page itself, not its help pages. Threadkeep follows the store card: threadkeep-311.png while switches.json tk311 is on (review 2738).
 const PICON = { rowrecipe: '/assets/store/rowrecipe-mark.svg', 'list-table-scraper': '/assets/store/list-table.png', threadkeep: '/assets/store/threadkeep.png', changekeep: '/assets/store/changekeep.svg', 'sa-shipping-woocommerce': '/assets/store/shipping.png' };
-const head = ({ title, desc, url, extra = '', icon = '' }) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><meta property="og:type" content="website"><meta property="og:site_name" content="SKILLMERC"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0c0e"><meta name="color-scheme" content="dark"><link rel="icon" href="${icon || '/favicon.svg'}" type="${/\.png$/.test(icon) ? 'image/png' : 'image/svg+xml'}"><link rel="apple-touch-icon" href="/assets/touch.png"><link rel="preload" href="/assets/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css?v=${ver()}"><script>document.documentElement.classList.add('js')</script>${extra}</head>`;
+// Product pages with their own share image (launch-check share-image-own). Path under /assets/og/, 1200x630.
+const POG = { 'list-table-scraper': '/assets/og/list-table-scraper.png' };
+const head = ({ title, desc, url, extra = '', icon = '', og = '' }) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><meta property="og:type" content="website"><meta property="og:site_name" content="SKILLMERC"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}${og || '/assets/og.jpg'}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0c0e"><meta name="color-scheme" content="dark"><link rel="icon" href="${icon || '/favicon.svg'}" type="${/\.png$/.test(icon) ? 'image/png' : 'image/svg+xml'}"><link rel="apple-touch-icon" href="/assets/touch.png"><link rel="preload" href="/assets/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css?v=${ver()}"><script>document.documentElement.classList.add('js')</script>${extra}</head>`;
 // SKILLMERC Store (task 2410): the Store link in the header and the footer, only with switches.json "store2410" on (or SITE_SWITCH_STORE2410=1 for a scratch test build).
 const STORE_ON = (() => { try { return JSON.parse(fs.readFileSync('switches.json', 'utf8')).store2410 === true; } catch { return false; } })() || process.env.SITE_SWITCH_STORE2410 === '1';
 const NAV0 = HOME12 ? [['Tools', '/#kit', 'kit'], ['Guides', '/guides/', 'guides'], ['About', '/about/', 'about']] : [['Tools', '/#kit', 'kit'], ['Operations', '/operations/', 'operations'], ['Guides', '/guides/', 'guides'], ['About', '/about/', 'about']];
@@ -274,7 +276,7 @@ const fold = (html) => { const nodes = topNodes(html); if (!nodes) return html; 
     if (n.tag === 'h2') { cur = { attrs: n.open.slice(3, -1), title: n.inner, body: '' }; secs.push(cur); continue; }
     const card = n.tag === 'div' && /class="card"/.test(n.open) && n.inner.match(/^\s*<h2([^>]*)>([\s\S]*?)<\/h2>/);
     if (card) { secs.push({ id: (n.open.match(/\sid="([^"]+)"/) || [])[1], attrs: card[1], title: card[2], body: n.inner.slice(card[0].length) }); cur = null; continue; } // a card's id moves to its fold, so links to it still land
-    if (cur) cur.body += n.html; else secs.push({ raw: n.html, tag: n.tag, inner: n.inner }); }
+    if (cur) cur.body += n.html; else secs.push({ raw: n.html, tag: n.tag, inner: n.inner, keep: n.tag === 'form' && /class="su"/.test(n.open) }); } // keep: an email signup below the folds (task 2679) stays as it is, never turned into a "How it works" section
   // Loose text outside any h2 (a plugin's long description) becomes sections too: one per h3 or bold one-line heading.
   // Its lead stays as the page's opening text when it comes first, and becomes "How it works" when it comes later.
   const isHead = (r) => r.tag === 'h3' || (r.tag === 'p' && /^\s*<(strong|b)>[^<]{2,80}<\/\1>\s*$/.test(r.inner || ''));
@@ -283,7 +285,7 @@ const fold = (html) => { const nodes = topNodes(html); if (!nodes) return html; 
     for (const r of items) { if (isHead(r)) { c = { attrs: '', title: r.inner.replace(/<\/?(strong|b)>/g, '').trim(), body: '' }; g.push(c); } else if (c) c.body += r.raw; else lead.push(r); }
     const text = lead.map(r => r.raw).join(''); if (after && strip(lead.filter(r => !/^<(script|style)\b/i.test(r.raw)).map(r => r.raw).join('')).length >= 500) out.push({ attrs: '', title: 'How it works', body: text }); else out.push(...lead);
     out.push(...g); if (g.length) seen = true; };
-  for (const x of secs) { if (x.raw) run.push(x); else { flush(); out.push(x); seen = true; } } flush();
+  for (const x of secs) { if (x.raw && !x.keep) run.push(x); else { flush(); out.push(x); if (!x.keep) seen = true; } } flush();
   if (out.filter(x => !x.raw).length < 3) return html;
   const real = out.filter(x => !x.raw);
   // When the page already opens with a real explanation in plain view (500 characters or more before the first section), no section is opened just for being first.
@@ -391,7 +393,7 @@ function docPage(rel, title, desc, body) {
   const pick = CARDS.filter(c => c.k !== segs[0]).slice(0, 3);
   const crewLine = '';
   const more = `<section class="more"><div class="wrap">${crewLine}<div class="more-head"><h2 class="hx">More from SKILLMERC.</h2><a class="tlink" href="/#kit">All tools ${ARROW}</a></div><div class="tcards">${pick.map(tcard).join('')}</div></div></section>`;
-  return `${head({ title, desc, url, extra: bl + app, icon: segs.length === 1 ? (segs[0] === 'threadkeep' && TK311.on ? '/assets/store/threadkeep-311.png' : PICON[segs[0]] || '') : '' })}<body class="doc-page">${bfcmBar(rel)}${navHtml(segs[0] === 'store' ? 'store' : segs[0] === 'guides' || isGuide ? 'guides' : '')}<main id="main">${band}${gallery}<div class="wrap doc-grid${wide ? ' wide' : ''}"><article class="prose"${wide ? '' : ' data-toc'}>${rest}</article>${wide ? '' : `<aside class="side">${promo}${promoAlt}</aside>`}</div>${segs[0] === 'store' ? '' : more}</main>${footHtml()}${dock}${scripts()}</body></html>`;
+  return `${head({ title, desc, url, extra: bl + app, og: segs.length === 1 ? (POG[segs[0]] || '') : '', icon: segs.length === 1 ? (segs[0] === 'threadkeep' && TK311.on ? '/assets/store/threadkeep-311.png' : PICON[segs[0]] || '') : '' })}<body class="doc-page">${bfcmBar(rel)}${navHtml(segs[0] === 'store' ? 'store' : segs[0] === 'guides' || isGuide ? 'guides' : '')}<main id="main">${band}${gallery}<div class="wrap doc-grid${wide ? ' wide' : ''}"><article class="prose"${wide ? '' : ' data-toc'}>${rest}</article>${wide ? '' : `<aside class="side">${promo}${promoAlt}</aside>`}</div>${segs[0] === 'store' ? '' : more}</main>${footHtml()}${dock}${scripts()}</body></html>`;
 }
 
 // ---------- homepage ----------
