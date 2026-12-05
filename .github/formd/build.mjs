@@ -57,9 +57,10 @@ const files = fs.readdirSync(DATA).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(
 for (const f of files.slice(60)) { fs.rmSync(path.join(DATA, f)); fs.rmSync(path.join(ROOT, 'form-d', f.replace('.json', '')), { recursive: true, force: true }); }
 const fdDays = files.slice(0, 60).map(f => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'))).filter(d => d.rows.length);
 const lastmod = renderFormD({ fdDays, page, esc, BASE });
-// Patch sitemap: drop old /form-d/ entries, add current ones.
+// Patch sitemap: drop old /form-d/ entries (both hosts: the site moved to skillmerc.com on 14 Nov 2026 and the old
+// github.io-only pattern left every run appending a second copy), add current ones.
 const smf = path.join(ROOT, 'sitemap.xml');
-let sm = fs.readFileSync(smf, 'utf8').replace(/<url><loc>https:\/\/skillmerc\.github\.io\/form-d\/[^<]*<\/loc>(<lastmod>[^<]*<\/lastmod>)?<\/url>\n?/g, '');
+let sm = fs.readFileSync(smf, 'utf8').replace(/<url><loc>https:\/\/(?:skillmerc\.github\.io|skillmerc\.com)\/form-d\/[^<]*<\/loc>(<lastmod>[^<]*<\/lastmod>)?<\/url>\n?/g, '');
 sm = sm.replace('</urlset>', pages.map(u => `<url><loc>${u}</loc><lastmod>${lastmod[u] || ymd(new Date())}</lastmod></url>`).join('\n') + '\n</urlset>');
 fs.writeFileSync(smf, sm);
 console.log('pages', pages.length);
