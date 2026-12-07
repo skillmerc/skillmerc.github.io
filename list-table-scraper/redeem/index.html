@@ -41,12 +41,16 @@
   // (contract: engine/services/hq/redeem.mjs, branch redeem-2766) for a Pro key and shows it once. When the service cannot do it
   // (not deployed, a network or CORS failure, 80 s with no answer, a page that is not JSON, or any error not in SHOW), the page
   // opens today's Freemius checkout with the code applied. SHOW errors are ones the checkout cannot fix: read them here.
+  // Task 2913 (code stacking, HQ_REDEEM_STACK): a 200 with stacked true adds the code to the key this email already has
+  // (fields quota and message, no key) and is a success here; a 409 "full" (3 codes on that key) stays here with its own
+  // words. Neither ever opens the checkout: there a code would make a separate 1-browser key.
   var API='https://api.skillmerc.com/api/redeem', CHECKOUT='https://checkout.freemius.com/app/43817/plan/77163/licenses/1/?', TIMEOUT=80000;
   var SHOW=['code','used','busy','stuck','email','rate'];
   var f=document.getElementById('redeem'), m=document.getElementById('redeem-msg'), hint=m.textContent;
   var btn=f.querySelector('button[type=submit]'), label=btn.textContent, busy=false;
   var q=new URLSearchParams(location.search); if(q.get('code')) f.code.value=q.get('code');
-  function clearError(){ if(m.getAttribute('data-error')){ m.textContent=hint; m.style.color=''; m.removeAttribute('data-error'); f.code.removeAttribute('aria-invalid'); f.email.removeAttribute('aria-invalid'); } }
+  function added(n, note){ m.textContent=(n?'This code is added to your key. Your key now works on '+n+' browsers. ':(note||'This code is added to your key. '))+'Nothing to re-enter: the key we emailed you before keeps working.'+(n>=10?' This key is now full: a fourth code needs a different email.':' Have another code? Redeem it here with the same email.'); m.style.color=''; m.removeAttribute('data-error'); m.setAttribute('data-ok','1'); f.code.value=''; f.code.focus(); m.scrollIntoView({block:'center'}); }
+  function clearError(){ if(m.getAttribute('data-ok')){ m.removeAttribute('data-ok'); m.textContent=hint; } if(m.getAttribute('data-error')){ m.textContent=hint; m.style.color=''; m.removeAttribute('data-error'); f.code.removeAttribute('aria-invalid'); f.email.removeAttribute('aria-invalid'); } }
   function error(text, field){ m.textContent=text; m.style.color='#ff6b6b'; m.setAttribute('data-error','1'); if(field){ field.setAttribute('aria-invalid','true'); field.focus(); } m.scrollIntoView({block:'center'}); }
   function checkoutUrl(code, email, name){
     var parts=String(name||'').trim().split(/\s+/).filter(Boolean);
@@ -94,6 +98,10 @@
       if(!a||!a.data||typeof a.data!=='object') return toCheckout(url);
       var d=a.data;
       busy=false; btn.disabled=false; btn.textContent=label;
+      if(a.status===200&&d.ok===true&&d.stacked===true){
+        var n=Number(d.quota); return added(n>=2&&n<=10&&Math.floor(n)===n?n:0, typeof d.message==='string'?d.message.trim()+' ':'');
+      }
+      if(d.error==='full') return error('Not redeemed: the key for this email already holds 3 codes, the most one key takes (10 browsers). This code is still unused. To use it, redeem it here again with a different email: that gives you a separate key. Stuck? Email kyle@skillmerc.com with your code and we will help.', f.email);
       if(a.status===200&&d.ok===true){
         if(typeof d.key==='string'&&d.key.trim()) return showKey(d.key.trim(), typeof d.message==='string'?d.message:'');
         return error('Your key was made but this page could not show it. It is on its way to your email.', null);
