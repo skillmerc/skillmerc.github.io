@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Redeem a deal code for Rowrecipe Pro</title><meta name="description" content="Turn a one-time deal code into a lifetime Rowrecipe Pro license key. No card needed. Steps to redeem and activate the key in your browser."><link rel="canonical" href="https://skillmerc.com/rowrecipe/redeem/"><meta property="og:type" content="website"><meta property="og:site_name" content="SKILLMERC"><meta property="og:title" content="Redeem a deal code for Rowrecipe Pro"><meta property="og:description" content="Turn a one-time deal code into a lifetime Rowrecipe Pro license key. No card needed. Steps to redeem and activate the key in your browser."><meta property="og:url" content="https://skillmerc.com/rowrecipe/redeem/"><meta property="og:image" content="https://skillmerc.com/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0c0e"><meta name="color-scheme" content="dark"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/touch.png"><link rel="preload" href="/assets/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css?v=31bc866c"><script>document.documentElement.classList.add('js')</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://skillmerc.com/"},{"@type":"ListItem","position":2,"name":"Rowrecipe","item":"https://skillmerc.com/rowrecipe/"},{"@type":"ListItem","position":3,"name":"Redeem a deal code for Rowrecipe Pro","item":"https://skillmerc.com/rowrecipe/redeem/"}]}</script></head><body class="doc-page"><a class="skip" href="#main">Skip to content</a><header class="nav"><div class="wrap nav-in"><a class="brand" href="/" aria-label="SKILLMERC home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f26a1b"/><stop offset="1" stop-color="#ffb02e"/></linearGradient><mask id="lg-m"><rect width="32" height="32" fill="#fff"/><circle cx="24.6" cy="7.9" r="7" fill="#000"/></mask></defs><circle cx="13.6" cy="18.2" r="11.8" fill="currentColor" mask="url(#lg-m)"/><circle cx="24.6" cy="7.9" r="5.1" fill="url(#lg-g)"/></svg><span>SKILLMERC</span></a><nav class="nav-links" aria-label="Main"><a href="/#kit">Tools</a><a href="/store/">Store</a><a href="/guides/">Guides</a><a href="/about/">About</a><a class="boxed" href="/support/">Contact</a></nav><button class="kbtn" type="button" data-k aria-label="Search tools and guides"><svg class="ki" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 3.5 3.5"/></svg><span>Search</span><kbd>&#8984;K</kbd></button><button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div></header><main id="main"><header class="band"><div class="wrap"><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/rowrecipe/">Rowrecipe</a></li><li><span aria-current="page">Redeem a deal code for Rowrecipe Pro</span></li></ol><h1>Redeem a deal code for Rowrecipe Pro</h1></div></header><div class="wrap doc-grid"><article class="prose" data-toc>
 <!-- LAUNCH PLACEHOLDER: gen.mjs fills the redeem block below from rowrecipe-src/launch.json redeem_checkout_url. Until that is set, the page says redeeming is not open and shows no form. The Steps list lives in redeem-form.html (task 1824): it points at the form, so it shows only with the form. -->
-<p>If you bought <strong>Rowrecipe Pro</strong> as a deal, you received a one-time code. This page turns that code into a lifetime Pro license key. The total is USD 0.00 and you are not asked for a card.</p>
+<p>If you bought <strong>Rowrecipe Pro</strong> as a deal, you received a one-time code. This page turns that code into a lifetime Pro license and makes your SKILLMERC account, so you can sign in to Rowrecipe. You are not asked for a card or a phone number.</p>
 <style>
 /* Task 1833: the redeem form on product kit v1 (brand/kit/kit.css: card, field, label, hint, input, primary button, error notice, focus ring).
    Values are the kit's dark roles from brand/kit/tokens.css. skillmerc.com is dark only (meta color-scheme dark), so the form keeps the dark
@@ -32,38 +32,92 @@
 @media (forced-colors:active){#redeem .sk-input:focus-visible,#redeem .sk-btn--primary:focus-visible{outline:2px solid CanvasText;outline-offset:2px}#redeem .sk-hint[data-error]::before{background:CanvasText}}
 @media (prefers-reduced-motion:reduce){#redeem .sk-input,#redeem .sk-btn--primary{transition:none}#redeem .sk-btn--primary:active{transform:none}}
 </style>
-<form id="redeem">
-<div class="sk-field"><label class="sk-label" for="rr-first">First name</label><input class="sk-input" id="rr-first" name="first" required autocomplete="given-name"></div>
-<div class="sk-field"><label class="sk-label" for="rr-last">Last name</label><input class="sk-input" id="rr-last" name="last" required autocomplete="family-name"></div>
-<div class="sk-field"><label class="sk-label" for="rr-email">Email <span class="sk-label__note">(your license key is sent here)</span></label><input class="sk-input" id="rr-email" name="email" type="email" required autocomplete="email"></div>
+
+<!-- Task 2946 (ACCOUNTS-SPEC 5.1, AppSumo help 93): redeeming makes the SKILLMERC account in the same step. Name, email, password and
+     deal code; never a card or a phone number. Posts to https://api.skillmerc.com/api/redeem; words are the server's own answers
+     (engine/services/hq/redeem.mjs MSG, branch accounts-2937), written with textContent only. If the server cannot be reached, the
+     page offers the old checkout path (spec 5.1: the account is then made with Forgot password). Built only when switches.json
+     "accounts" is on (gen.mjs rrAcct). -->
+<style>
+#redeem .sk-input[type=password]{letter-spacing:normal}
+#redeem .rr-done{display:flex;flex-direction:column;gap:12px}
+#redeem .rr-done__title{margin:0;font-size:17px;line-height:1.35;font-weight:650;color:var(--sk-text)}
+#redeem .rr-done p{margin:0}
+#redeem .rr-key{font-family:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;word-break:break-all;color:var(--sk-text)}
+#redeem a.sk-btn--primary{text-decoration:none;align-self:flex-start}
+#redeem .sk-hint a{color:var(--sk-text)}
+#redeem .sk-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+</style>
+<form id="redeem" novalidate>
+<div class="sk-field"><label class="sk-label" for="rr-name">Name</label><input class="sk-input" id="rr-name" name="name" required maxlength="80" autocomplete="name"></div>
+<div class="sk-field"><label class="sk-label" for="rr-email">Email <span class="sk-label__note">(you sign in with it, and your license key is sent here)</span></label><input class="sk-input" id="rr-email" name="email" type="email" required maxlength="254" autocomplete="email"></div>
+<div class="sk-field"><label class="sk-label" for="rr-pw">Password <span class="sk-label__note">(10 to 128 characters)</span></label><input class="sk-input" id="rr-pw" name="password" type="password" required minlength="10" maxlength="128" autocomplete="new-password" aria-describedby="rr-pw-hint"><p class="sk-hint" id="rr-pw-hint">Not your email and not a common password. Already have a SKILLMERC account? Type its password.</p></div>
 <div class="sk-field"><label class="sk-label" for="rr-code">Deal code</label><input class="sk-input" id="rr-code" name="code" aria-describedby="redeem-msg" required autocomplete="off" spellcheck="false" style="text-transform:uppercase"></div>
+<div class="sk-hp" aria-hidden="true"><label for="rr-web">Website</label><input id="rr-web" name="website" tabindex="-1" autocomplete="off"></div>
 <p class="sk-actions"><button type="submit" class="sk-btn sk-btn--primary">Redeem code</button></p>
-<p id="redeem-msg" class="sk-hint" role="status" aria-live="polite">The next screen is the checkout of Freemius, our licensing provider. It shows the Pro lifetime plan with your code applied (100% off).</p>
+<p id="redeem-msg" class="sk-hint" role="status" aria-live="polite">Redeeming makes your SKILLMERC account and a lifetime Pro license in one step. No card, no phone number.</p>
 </form>
-<noscript><p>Without JavaScript: open the <a href="https://checkout.freemius.com/app/46247/plan/81463/licenses/5/?billing_cycle=lifetime">Pro lifetime checkout</a>, click "Have a promotional code?" and enter your code. The total drops to USD 0.00.</p></noscript>
+<noscript><p>Without JavaScript the account cannot be made here. Open the <a href="https://checkout.freemius.com/app/46247/plan/81463/licenses/5/?billing_cycle=lifetime">Pro lifetime checkout</a>, click "Have a promotional code?" and enter your code: the total drops to USD 0.00. Then set a password on the <a href="/account/reset/">password page</a> with the same email.</p></noscript>
 <script>
 (function(){
-  var f=document.getElementById('redeem'), m=document.getElementById('redeem-msg'), hint=m.textContent;
+  var API='https://api.skillmerc.com/api/redeem', APP='https://rowrecipe.skillmerc.com/app/#signin', CHECKOUT="https://checkout.freemius.com/app/46247/plan/81463/licenses/5/?billing_cycle=lifetime";
+  var f=document.getElementById('redeem'), m=document.getElementById('redeem-msg'), hint=m.textContent, busy=false;
   var q=new URLSearchParams(location.search); if(q.get('code')) f.code.value=q.get('code');
-  // Task 1822: an error stays only until the buyer changes a field, so a corrected code never sits under an old error.
-  function clearError(){ if(m.getAttribute('data-error')){ m.textContent=hint; m.style.color=''; m.removeAttribute('data-error'); f.code.removeAttribute('aria-invalid'); } }
-  f.addEventListener('input',clearError);
+  function mark(el){ ['name','email','password','code'].forEach(function(n){ f[n].removeAttribute('aria-invalid'); }); if(el){ el.setAttribute('aria-invalid','true'); el.focus(); } }
+  function say(t,err,field){ m.textContent=t; if(err){ m.setAttribute('data-error','1'); } else { m.removeAttribute('data-error'); } mark(field||null); if(err) m.scrollIntoView({block:'center'}); }
+  function add(t,href){ var a=document.createElement('a'); a.href=href; a.textContent=t; m.appendChild(document.createTextNode(' ')); m.appendChild(a); }
+  // An error stays only until the buyer changes a field (task 1822).
+  f.addEventListener('input',function(){ if(m.getAttribute('data-error')){ m.textContent=hint; m.removeAttribute('data-error'); mark(null); } });
+  function done(b,email){
+    var box=document.createElement('div'); box.className='rr-done'; box.setAttribute('role','status'); box.tabIndex=-1;
+    function p(t,cls){ var e=document.createElement('p'); if(cls) e.className=cls; e.textContent=t; box.appendChild(e); return e; }
+    if(b.account){
+      p('Pro is ready, and so is your account.','rr-done__title');
+      p('Open Rowrecipe, press Sign in, and type '+email+' and the password you chose. Pro turns on in that browser. Do the same in each browser you use.');
+    } else {
+      p('Pro is ready.','rr-done__title');
+      p('Your account could not be saved just now. In a few minutes, set your password on the password page with '+email+', then sign in. Or paste the license key below into Rowrecipe.');
+    }
+    var a=document.createElement('a'); a.className='sk-btn sk-btn--primary'; a.href=APP; a.textContent='Open Rowrecipe and sign in'; box.appendChild(a);
+    if(typeof b.key==='string' && b.key){ p('Your license key, also emailed to you (keep it private):'); p(b.key,'rr-key'); }
+    f.replaceChildren(box); box.focus();
+  }
+  function fallback(){
+    say('Our redeem server could not be reached just now, so redeem through the checkout instead: the total is USD 0.00 and it asks for no card. Your account is made later: set a password on the password page with the same email.',true);
+    var c=f.code.value.trim().toUpperCase().replace(/\s+/g,''), p=new URLSearchParams({coupon:c,hide_coupon:'true',user_email:f.email.value.trim(),user_firstname:f.name.value.trim()});
+    add('Open the checkout',CHECKOUT+(CHECKOUT.indexOf('?')<0?'?':'&')+p.toString()); m.appendChild(document.createTextNode(' \u00b7')); add('Password page','/account/reset/');
+  }
   f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var code=f.code.value.trim().toUpperCase().replace(/\s+/g,'');
-    if(!/^[A-Z0-9_-]{6,40}$/.test(code)){ m.textContent='Not redeemed: that does not look like a deal code. Codes are letters and numbers only. Check the code from your purchase and type it again.'; m.setAttribute('data-error','1'); f.code.setAttribute('aria-invalid','true'); f.code.focus(); m.scrollIntoView({block:'center'}); return; }
-    clearError();
-    var p=new URLSearchParams({coupon:code,hide_coupon:'true',user_email:f.email.value.trim(),user_firstname:f.first.value.trim(),user_lastname:f.last.value.trim()});
-    var u="https://checkout.freemius.com/app/46247/plan/81463/licenses/5/?billing_cycle=lifetime"; location.href=u+(u.indexOf('?')<0?'?':'&')+p.toString();
+    e.preventDefault(); if(busy) return;
+    var name=f.name.value.trim(), email=f.email.value.trim(), pw=f.password.value, code=f.code.value.trim().toUpperCase().replace(/\s+/g,'');
+    if(!name || name.length>80){ say('Please enter your name (up to 80 characters).',true,f.name); return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ say('Please enter a valid email address. You sign in with it, and we send your key there as a backup.',true,f.email); return; }
+    if(pw.length<10 || pw.length>128){ say('Choose a password of 10 to 128 characters that is not your email and not a common password.',true,f.password); return; }
+    if(!/^[A-Z0-9_-]{6,40}$/.test(code)){ say('Not redeemed: that does not look like a deal code. Codes are letters and numbers only. Check the code from your purchase and type it again.',true,f.code); return; }
+    busy=true; say('Redeeming...',false);
+    fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({product:'rowrecipe',code:code,email:email,name:name,password:pw,website:f.website.value}),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'}).then(function(r){
+      return r.json().then(function(b){ return {s:r.status,b:b||{}}; },function(){ return {s:r.status,b:{}}; });
+    }).then(function(x){
+      busy=false; var b=x.b, err=typeof b.error==='string'?b.error:'', msg=typeof b.message==='string'?b.message:'';
+      if(x.s===200 && b.ok){ f.password.value=''; done(b,email); return; }
+      if(err==='password'){ say(msg,true,f.password); return; }
+      if(err==='name'){ say(msg,true,f.name); return; }
+      if(err==='email'){ say(msg,true,f.email); return; }
+      if(err==='account'){ say(msg,true,f.password); add('Reset the password','/account/reset/'); return; }
+      if(err==='code'||err==='used'||err==='busy'){ say(msg,true,f.code); return; }
+      if((err==='rate'||err==='paused'||err==='retry'||err==='stuck') && msg){ say(msg,true); return; }
+      fallback();
+    },function(){ busy=false; fallback(); });
   });
 })();
 </script>
 <h2>Steps</h2>
 <ol>
-<li>Fill in your name, email and deal code above and click "Redeem code".</li>
-<li>On the Freemius screen, check that the total is USD 0.00, then finish. Freemius, our licensing provider, emails the license key to the address you entered.</li>
-<li>Open Rowrecipe in each browser you use, press Pro and license, paste the key under "Already have a license key?" and press Activate. See <a href="/rowrecipe/help/license-and-devices/">Pro license, browsers and devices</a>.</li>
+<li>Fill in your name, email, a password and your deal code above and click "Redeem code". Your SKILLMERC account and your lifetime Pro license are made in one step.</li>
+<li>Open Rowrecipe, press Sign in and type the same email and password. Pro turns on in that browser. Do the same in each browser you use. See <a href="/rowrecipe/help/license-and-devices/">Pro license, browsers and devices</a>.</li>
+<li>Forgot the password? Get a new one on the <a href="/account/reset/">password page</a>.</li>
 </ol>
+
 
 <h2>Good to know</h2>
 <ul>
@@ -71,7 +125,8 @@
 <li>One code covers up to 5 browsers. Codes do not stack: each extra code is its own license for up to 5 browsers. To move one, press "Free this browser" on the Pro and license screen of the old browser first.</li>
 <li>Pro adds no row limit of ours on saves (Excel files stop at Excel's own 1,048,576 rows; CSV has no limit), combining many files into one, and recipes.</li>
 <li>Your tables never leave this computer. Pro checks its license key. To check it, Rowrecipe sends your license key, a random id for this browser, the install id Freemius gave this browser and the app name and version to Freemius, our licensing provider. No table, file name, column name or cell is ever sent. If the license server cannot be reached, Pro stays on.</li>
-<li>If the Freemius screen shows a total other than USD 0.00 or asks for a card, the code was not accepted (mistyped or already used). Do not pay. Go back, check the code, or email us.</li>
+<li>Your account holds your email, your name and a scrambled form of your password that cannot be read back, and which products you hold. <a href="/privacy/accounts/">What we keep and how to delete it</a>.</li>
+<li>If our redeem server cannot be reached, the page offers the Freemius checkout instead. There the total must be USD 0.00 with no card; if it is not, do not pay and email us.</li>
 <li>Refunds of deal codes are handled by the store you bought the code from, under its refund policy. When a code is refunded, its license is cancelled. Nothing on your computer is deleted.</li>
 <li>Stuck? Email <a href="mailto:kyle+rowrecipe@skillmerc.com">kyle+rowrecipe@skillmerc.com</a> with your code and we will sort it out.</li>
 </ul>

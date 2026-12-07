@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="connect-src https://api.skillmerc.com; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Delete your SKILLMERC account</title><meta name="description" content="Delete your SKILLMERC account with your email and password. Pro you bought keeps working."><link rel="canonical" href="https://skillmerc.com/account/delete/"><meta property="og:type" content="website"><meta property="og:site_name" content="SKILLMERC"><meta property="og:title" content="Delete your SKILLMERC account"><meta property="og:description" content="Delete your SKILLMERC account with your email and password. Pro you bought keeps working."><meta property="og:url" content="https://skillmerc.com/account/delete/"><meta property="og:image" content="https://skillmerc.com/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0c0e"><meta name="color-scheme" content="dark"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/touch.png"><link rel="preload" href="/assets/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css?v=31bc866c"></head><body class="doc-page"><a class="skip" href="#main">Skip to content</a><header class="nav"><div class="wrap nav-in"><a class="brand" href="/" aria-label="SKILLMERC home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f26a1b"/><stop offset="1" stop-color="#ffb02e"/></linearGradient><mask id="lg-m"><rect width="32" height="32" fill="#fff"/><circle cx="24.6" cy="7.9" r="7" fill="#000"/></mask></defs><circle cx="13.6" cy="18.2" r="11.8" fill="currentColor" mask="url(#lg-m)"/><circle cx="24.6" cy="7.9" r="5.1" fill="url(#lg-g)"/></svg><span>SKILLMERC</span></a><nav class="nav-links" aria-label="Main"><a href="/#kit">Tools</a><a href="/store/">Store</a><a href="/guides/">Guides</a><a href="/about/">About</a><a class="boxed" href="/support/">Contact</a></nav><button class="kbtn" type="button" data-k aria-label="Search tools and guides"><svg class="ki" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 3.5 3.5"/></svg><span>Search</span><kbd>&#8984;K</kbd></button><button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div></header><main id="main"><header class="band"><div class="wrap"><ol class="crumbs"><li><a href="/">Home</a></li><li><span aria-current="page">Delete your SKILLMERC account</span></li></ol><h1>Delete your SKILLMERC account</h1></div></header><div class="wrap doc-grid"><article class="prose" data-toc>
+<!-- Task 2941 (ACCOUNTS-SPEC section 5.5 and 10): delete page. gen.mjs strips every other script from this page (no site.js stats beacon)
+     and adds a meta CSP. Answer words: spec 5.2 (wrong email or password), 9 (limits). Messages are written with textContent only. -->
+<style>
+/* Task 2941: account forms, copied from the redeem form (task 1833) on product kit v1 (brand/kit/kit.css: card, field, label, hint, input, primary button, error notice, focus ring).
+   Values are the kit's dark roles from brand/kit/tokens.css. skillmerc.com is dark only (meta color-scheme dark), so the form keeps the dark
+   kit under a light system setting too. Scoped to .acct; the !important lines beat site.css ".prose input[type=email]" (font, border, padding). */
+.acct{--sk-surface:#121215;--sk-text:#f5f5f6;--sk-text-muted:#a8a8b2;--sk-line:#2a2a30;--sk-line-strong:#6b6b75;--sk-accent:#ff6a48;--sk-accent-hover:#ff8466;--sk-on-accent:#050506;--sk-danger:#ff7b70;--sk-danger-soft:#2e1211;
+  --sk-font:Geist,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--sk-focus-ring:0 0 0 2px var(--sk-surface),0 0 0 4px var(--sk-accent);
+  color-scheme:dark;display:flex;flex-direction:column;gap:16px;max-width:460px;margin:24px 0;padding:24px;box-sizing:border-box;
+  background:var(--sk-surface);border:1px solid var(--sk-line);border-radius:12px;color:var(--sk-text);font-family:var(--sk-font);font-size:15px;line-height:1.45;font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.acct *,.acct *::before{box-sizing:border-box}
+.acct .sk-field{display:flex;flex-direction:column;gap:8px;min-width:0;margin:0}
+.acct .sk-label{margin:0;font-family:var(--sk-font);font-size:15px;line-height:1.45;font-weight:600;color:var(--sk-text)}
+.acct .sk-label__note{font-weight:400;color:var(--sk-text-muted)}
+.acct .sk-input{display:block;width:100%;min-width:0;min-height:40px;margin:0;padding:8px 12px!important;border:1px solid var(--sk-line-strong)!important;border-radius:8px;background:var(--sk-surface)!important;color:var(--sk-text);
+  font-family:var(--sk-font)!important;font-size:16px!important;line-height:22px!important;font-weight:400!important;text-rendering:geometricPrecision;outline:none;box-shadow:none;scroll-margin:96px 0 24px;transition:border-color 120ms cubic-bezier(0.2,0.7,0.2,1)}
+.acct .sk-input:focus-visible{outline:none;border-color:var(--sk-accent)!important;border-radius:8px;box-shadow:var(--sk-focus-ring)}
+.acct .sk-input[aria-invalid="true"]{border-color:var(--sk-danger)!important}
+.acct .sk-input:-webkit-autofill{-webkit-text-fill-color:var(--sk-text);caret-color:var(--sk-text);box-shadow:0 0 0 40px var(--sk-surface) inset}
+.acct .sk-input:-webkit-autofill:focus-visible{box-shadow:0 0 0 40px var(--sk-surface) inset,var(--sk-focus-ring)}
+.acct .sk-actions{margin:4px 0 0}
+.acct .sk-btn--primary{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin:0;padding:8px 20px;border:1px solid var(--sk-accent);border-radius:8px;background:var(--sk-accent);color:var(--sk-on-accent);
+  font-family:var(--sk-font);font-size:15px;line-height:1.2;font-weight:600;text-rendering:geometricPrecision;cursor:pointer;box-shadow:none;transition:background-color 120ms cubic-bezier(0.2,0.7,0.2,1),border-color 120ms cubic-bezier(0.2,0.7,0.2,1)}
+.acct .sk-btn--primary:hover{background:var(--sk-accent-hover);border-color:var(--sk-accent-hover);color:var(--sk-on-accent)}
+.acct .sk-btn--primary:active{transform:translateY(1px)}
+.acct .sk-btn--primary:focus-visible{outline:none;border-radius:8px;box-shadow:var(--sk-focus-ring)}
+.acct .sk-hint{margin:0;font-family:var(--sk-font);font-size:13px;line-height:1.45;color:var(--sk-text-muted)}
+.acct .sk-hint[data-error]{position:relative;padding:10px 12px 10px 32px;border:1px solid transparent;border-left:4px solid var(--sk-danger);border-radius:8px;background:var(--sk-danger-soft);color:var(--sk-text)}
+.acct .sk-hint[data-error]::before{content:"";position:absolute;left:13px;top:16px;width:7px;height:7px;border-radius:0;background:var(--sk-danger);transform:rotate(45deg)}
+@media (max-width:480px){.acct{padding:16px}.acct .sk-btn--primary{width:100%}}
+@media (forced-colors:active){.acct .sk-input:focus-visible,.acct .sk-btn--primary:focus-visible{outline:2px solid CanvasText;outline-offset:2px}.acct .sk-hint[data-error]::before{background:CanvasText}}
+@media (prefers-reduced-motion:reduce){.acct .sk-input,.acct .sk-btn--primary{transition:none}.acct .sk-btn--primary:active{transform:none}}
+.acct .sk-row{display:flex;gap:8px;align-items:stretch}
+.acct .sk-row .sk-input{flex:1 1 auto}
+.acct .sk-btn--quiet{min-height:40px;padding:8px 14px;border:1px solid var(--sk-line-strong);border-radius:8px;background:transparent;color:var(--sk-text);font-family:var(--sk-font);font-size:15px;font-weight:600;cursor:pointer}
+.acct .sk-btn--quiet:focus-visible{outline:none;box-shadow:var(--sk-focus-ring)}
+.acct .sk-check{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:15px;line-height:1.45;color:var(--sk-text)}
+.acct .sk-check input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--sk-accent);flex:0 0 auto}
+.acct .sk-hint[data-ok]{padding:10px 12px;border:1px solid var(--sk-line);border-left:4px solid var(--sk-accent);border-radius:8px;color:var(--sk-text)}
+.acct .sk-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.acct[hidden]{display:none}
+@media (max-width:480px){.acct .sk-btn--quiet{width:auto}}
+/* These pages load no site.js: hide the header controls it drives, and no tool cards next to a password form. */
+.kbtn[data-k],.burger,section.more{display:none!important}
+</style>
+
+<p id="acct-lead">Type the email and password of your account. Deleting it removes your email, name, scrambled password, the list of products it holds, its password links and its sign-in records.</p>
+<form class="acct" id="acct-del" novalidate>
+<div class="sk-field"><label class="sk-label" for="ad-email">Email</label><input class="sk-input" id="ad-email" name="email" type="email" required autocomplete="email" maxlength="254"></div>
+<div class="sk-field"><label class="sk-label" for="ad-pw">Password</label><input class="sk-input" id="ad-pw" name="password" type="password" required maxlength="128" autocomplete="current-password" aria-describedby="ad-msg"></div>
+<div class="sk-hp" aria-hidden="true"><label for="ad-web">Website</label><input id="ad-web" name="website" tabindex="-1" autocomplete="off"></div>
+<label class="sk-check"><input type="checkbox" id="ad-ok" name="ok" required> I understand the account cannot be brought back. Pro I bought keeps working in the browsers that have it.</label>
+<p class="sk-actions"><button type="submit" class="sk-btn sk-btn--primary">Delete my account</button></p>
+<p id="ad-msg" class="sk-hint" role="status" aria-live="polite">Forgot the password? <a href="/account/reset/">Reset it first</a>, or email kyle@skillmerc.com from the account's address and we delete it within 30 days.</p>
+</form>
+<h2>What stays</h2>
+<ul>
+<li>Pro you bought is not cancelled. Your license key keeps working in the browsers that have it. To free a browser's seat, press Sign out there first.</li>
+<li>The purchase record (your email, your name, a scrambled form of the deal code if you redeemed one, and the license) is kept for as long as Freemius and AppSumo need it for refunds and tax.</li>
+<li>More in <a href="/privacy/accounts/">Privacy: SKILLMERC accounts</a>.</li>
+</ul>
+<script id="acct-js">
+(function(){
+  var API='https://api.skillmerc.com/api/account/';
+  var f=document.getElementById('acct-del'), msg=document.getElementById('ad-msg'), lead=document.getElementById('acct-lead'), hintNodes=Array.prototype.slice.call(msg.childNodes), busy=false;
+  function say(t,kind){ msg.textContent=t; msg.removeAttribute('data-error'); msg.removeAttribute('data-ok'); if(kind) msg.setAttribute('data-'+kind,'1'); }
+  function restore(){ msg.textContent=''; hintNodes.forEach(function(n){ msg.appendChild(n); }); msg.removeAttribute('data-error'); }
+  f.addEventListener('input',function(){ if(msg.hasAttribute('data-error')) restore(); });
+  var DOWN='Could not reach our server just now. Try again in a minute, or email kyle@skillmerc.com.';
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); if(busy) return;
+    var em=f.email.value.trim(), pw=f.password.value;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)||!pw){ say('Type your email and password.','error'); return; }
+    if(!f.ok.checked){ say('Tick the box to confirm.','error'); f.ok.focus(); return; }
+    busy=true; say('Deleting...');
+    fetch(API+'delete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em,password:pw,website:f.website.value}),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'}).then(function(r){
+      busy=false;
+      if(r.status===200){ f.password.value=''; f.hidden=true; lead.textContent='Your account is deleted. Pro already on your browsers keeps working.'; return; }
+      if(r.status===401){ say('Email or password is wrong.','error'); f.password.focus(); return; }
+      if(r.status===429){ say('Too many tries. Wait 15 minutes.','error'); return; }
+      say(DOWN,'error');
+    },function(){ busy=false; say(DOWN,'error'); });
+  });
+})();
+</script>
+</article><aside class="side"></aside></div><section class="more"><div class="wrap"><div class="more-head"><h2 class="hx">More from SKILLMERC.</h2><a class="tlink" href="/#kit">All tools <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5"/></svg></a></div><div class="tcards"><a class="tcard" href="/sa-shipping-woocommerce/"><span class="lbl">Shipping</span><b>Shipping for WooCommerce</b><p>Live courier rates and locker pickers. Pro adds booking and labels.</p><span class="ft"><span>Free / Pro</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5"/></svg></span></a><a class="tcard" href="/shopify-freeagent/"><span class="lbl">Bookkeeping</span><b>Ledgerline for Shopify</b><p>Paid Shopify orders into FreeAgent, with VAT. In review at Shopify.</p><span class="ft"><span>In review</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5"/></svg></span></a><a class="tcard" href="/list-table-scraper/"><span class="lbl">Web tables</span><b>List &amp; Table Scraper</b><p>Web tables and lists into Excel, CSV or JSON.</p><span class="ft"><span>Free / Pro</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5"/></svg></span></a></div></div></section></main><footer class="foot"><div class="wrap"><div class="foot-grid">
+<div class="foot-about"><a class="brand" href="/" aria-label="SKILLMERC home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f26a1b"/><stop offset="1" stop-color="#ffb02e"/></linearGradient><mask id="lg-m"><rect width="32" height="32" fill="#fff"/><circle cx="24.6" cy="7.9" r="7" fill="#000"/></mask></defs><circle cx="13.6" cy="18.2" r="11.8" fill="currentColor" mask="url(#lg-m)"/><circle cx="24.6" cy="7.9" r="5.1" fill="url(#lg-g)"/></svg><span>SKILLMERC</span></a><p>Focused tools for AI chats, web data, online stores and bookkeeping.</p><p>SKILLMERC (Pty) Ltd, South Africa.<br>Reg. 2025/673155/07<br><a href="mailto:kyle@skillmerc.com">kyle@skillmerc.com</a></p></div>
+<div><h2 class="fh">Tools</h2><ul><li><a href="/store/">The store: every tool</a></li><li><a href="/sa-shipping-woocommerce/">Shipping for WooCommerce</a></li><li><a href="/payfast-woocommerce/">PayFast for WooCommerce</a></li><li><a href="/sage-accounting-woocommerce/">WooCommerce to Sage</a></li><li><a href="/freeagent-woocommerce/">WooCommerce to FreeAgent</a></li><li><a href="/shopify-freeagent/">Ledgerline for Shopify</a></li><li><a href="/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/threadkeep/">Threadkeep</a></li><li><a href="/changekeep/">Changekeep</a></li><li><a href="/rowrecipe/">Rowrecipe</a></li><li><a href="/folderstamp/">Folderstamp</a></li><li><a href="/tagsheet/">Tagsheet</a></li><li><a href="/decision-keeper/">Decision Keeper for Confluence</a></li><li><a href="/ship-rules/">Ship Rules for Jira</a></li><li><a href="/riskwell/">Riskwell for Jira</a></li><li><a href="/#data">Data tools on Apify</a></li></ul></div>
+<div><h2 class="fh">The company</h2><ul><li><a href="/operations/">Operations</a></li><li><a href="/about/">About</a></li><li><a href="/support/">Support</a></li></ul></div>
+<div><h2 class="fh">Help and data</h2><ul><li><a href="/guides/">All guides</a></li><li><a href="/payfast-woocommerce/help/">PayFast fixes</a></li><li><a href="/form-d/">Form D filings this week</a></li><li><a href="/shopify-sage-accounting/">Shopify to Sage</a></li><li><a href="https://profiles.wordpress.org/skillmerc/">WordPress.org</a></li><li><a href="https://apify.com/skillmerc">Apify</a></li><li><a href="https://www.youtube.com/@skillmerc">YouTube</a></li></ul></div>
+<div><h2 class="fh">Legal</h2><ul><li><a href="/terms/">Terms of use</a></li><li><a href="/privacy/website/">This website</a></li><li><a href="/privacy/email-updates/">Email updates</a></li><li><a href="/privacy/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/privacy/threadkeep/">Threadkeep</a></li><li><a href="/privacy/changekeep/">Changekeep</a></li><li><a href="/privacy/folderstamp/">Folderstamp</a></li><li><a href="/privacy/tagsheet/">Tagsheet</a></li><li><a href="/privacy/transcript-pull/">Transcript Pull</a></li><li><a href="/shopify-freeagent/privacy/">Ledgerline</a></li></ul></div>
+</div><div class="wordmark" aria-hidden="true">SKILLMERC</div><div class="foot-base"><span>&copy; <span data-year>2026</span> SKILLMERC (Pty) Ltd. Reg. 2025/673155/07</span><span>Made by SKILLMERC.</span></div><p class="foot-ind">SKILLMERC is independent. It is not affiliated with PayFast, Sage, FreeAgent, The Courier Guy, WooCommerce, Shopify, Atlassian, Mozilla, Google, Microsoft, OpenAI, Anthropic or DeepSeek. Those names belong to their owners.</p></div></footer></body></html>
