@@ -52,7 +52,7 @@
 <div class="sk-hp" aria-hidden="true"><label for="ad-web">Website</label><input id="ad-web" name="website" tabindex="-1" autocomplete="off"></div>
 <label class="sk-check"><input type="checkbox" id="ad-ok" name="ok" required> I understand the account cannot be brought back. Pro I bought keeps working in the browsers that have it.</label>
 <p class="sk-actions"><button type="submit" class="sk-btn sk-btn--primary">Delete my account</button></p>
-<p id="ad-msg" class="sk-hint" role="status" aria-live="polite">Forgot the password? <a href="/account/reset/">Reset it first</a>, or email kyle@skillmerc.com from the account's address and we delete it within 30 days.</p>
+<p id="ad-msg" class="sk-hint" role="status" aria-live="polite">Forgot the password? <a href="/account/reset/">Reset it first</a>, or email hello@skillmerc.com from the account's address and we delete it within 30 days.</p>
 </form>
 <h2>What stays</h2>
 <ul>
@@ -67,7 +67,7 @@
   function say(t,kind){ msg.textContent=t; msg.removeAttribute('data-error'); msg.removeAttribute('data-ok'); if(kind) msg.setAttribute('data-'+kind,'1'); }
   function restore(){ msg.textContent=''; hintNodes.forEach(function(n){ msg.appendChild(n); }); msg.removeAttribute('data-error'); }
   f.addEventListener('input',function(){ if(msg.hasAttribute('data-error')) restore(); });
-  var DOWN='Could not reach our server just now. Try again in a minute, or email kyle@skillmerc.com.';
+  var DOWN='Could not reach our server just now. Try again in a minute, or email hello@skillmerc.com.';
   f.addEventListener('submit',function(e){
     e.preventDefault(); if(busy) return;
     var em=f.email.value.trim(), pw=f.password.value;
