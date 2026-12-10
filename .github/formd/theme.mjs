@@ -132,7 +132,7 @@ const HUBS = {
     tale: 'An AI chat that finally got somewhere. Close the tab and it becomes a scroll you will never find again. Threadkeep keeps it in a library you can search, or saves it to a file on your own computer.',
     who: 'For people who do real work in AI chats and want to find it again.',
     say: 'Save, search and export your AI chats as Markdown, text, JSON, PDF or Word. On Firefox and Chrome for ChatGPT, Claude, Gemini and DeepSeek. Everything stays in your browser.',
-    facts: ['Free on Firefox', 'Free on Chrome', 'Stays in your browser'], cta: [['Add to Chrome, free', 'https://chromewebstore.google.com/detail/threadkeep-ai-chat-export/ljgbggaigllccpkekifimabljmneaiec', 'up'], ['Add to Firefox, free', AMO('threadkeep-deepseek'), 'up'], ['Ask a question', 'mailto:kyle@skillmerc.com', '']],
+    facts: ['Free on Chrome and Firefox', '*Pro from USD 4.99 a month', 'Stays in your browser'], cta: [['Add to Chrome, free', 'https://chromewebstore.google.com/detail/threadkeep-ai-chat-export/ljgbggaigllccpkekifimabljmneaiec', 'up'], ['Add to Firefox, free', AMO('threadkeep-deepseek'), 'up'], ['Ask a question', 'mailto:kyle@skillmerc.com', '']],
     alt: ['Add to Chrome, free', 'https://chromewebstore.google.com/detail/threadkeep-ai-chat-export/ljgbggaigllccpkekifimabljmneaiec'],
     hubAlt: ['Add to Firefox, free', AMO('threadkeep-deepseek')] },
   riskwell: { cat: 'more', name: 'Riskwell for Jira', doc: 'risk', stamp: 'Reviewed', hero: true,
