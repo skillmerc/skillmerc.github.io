@@ -331,6 +331,8 @@ const TK30_HUB = {
 // gen.mjs refuses a switch-on build (exit 3) unless a store serves 3.1.1 or later and, with the gallery, the folder is complete. Steps: site/HANDOFF.md.
 const TK311_SW = (() => { try { return JSON.parse(fs.readFileSync('switches.json', 'utf8')); } catch { return {}; } })();
 const TK311_ON = TK311_SW.tk311 === true || process.env.SITE_SWITCH_TK311 === '1';
+// Task 3128: a shot's capWait caption shows while switches.json "pdfOnChrome" is false (List & Table PDF frame: "(Firefox now)"). gen.mjs has the page line.
+const PDF_ON_CHROME = TK311_SW.pdfOnChrome === true || process.env.SITE_SWITCH_PDF_ON_CHROME === '1';
 const TK311_GALLERY = TK311_ON && TK311_SW.tk311gallery !== false && process.env.SITE_SWITCH_TK311GALLERY !== '0';
 const TK311_DIR = path.join(HERE, 'static/assets/shots/threadkeep-311');
 const tk311Shots = () => { if (!fs.existsSync(TK311_DIR)) return { files: [], caps: null };
@@ -391,7 +393,7 @@ function docPage(rel, title, desc, body) {
   const promoAlt = alt ? `<a class="promo-alt" href="${alt[1]}" rel="noopener">${esc(alt[0])} ${ARROW_UP}</a>` : '';
   // Task 3046: no dock on deal-code redeem pages. At 320 px it cut the name and covered the steps under the key (REVIEW-3029 Shots).
   const dock = !offer || rel.endsWith('/redeem/index.html') ? '' : alt ? `<div class="dock dock2" data-dock><b>${esc(hub.name)}${hub.dockSub ? `<small style="display:block;font-size:12px;font-weight:450;opacity:.7;margin-top:3px">${esc(hub.dockSub)}</small>` : ''}</b><a href="${offer[2]}" rel="noopener" aria-label="${esc(offer[1])}"><span>${esc(short(offer[1]))} ${ARROW_UP}</span></a><a href="${alt[1]}" rel="noopener" aria-label="${esc(alt[0])}"><span>${esc(short(alt[0]))} ${ARROW_UP}</span></a></div>` : `<a class="dock" href="${offer[2]}"${ext ? ' rel="noopener"' : ''} data-dock><b>${esc(hub.name)}</b><span>${esc(offer[1])} ${ext ? ARROW_UP : ARROW}</span></a>`;
-  const shots = isHub ? (segs[0] === 'threadkeep' && TK311_ON ? tk311Gallery() : (SHOTS[segs[0]] || [])) : [];
+  const shots = isHub ? (segs[0] === 'threadkeep' && TK311_ON ? tk311Gallery() : (SHOTS[segs[0]] || []).map(s => s.capWait && !PDF_ON_CHROME ? { ...s, cap: s.capWait } : s)) : [];
   const gallery = shots.length ? `<section class="shots"><div class="wrap"><div class="shots-head"><h2 class="hx">See it working.</h2><span class="typed">${shots.length} real screenshots. Click one to enlarge.</span></div><div class="strip">${shots.map((s, i) => `<figure class="shot"><a href="${shotSrc(s)}" data-zoom aria-label="Enlarge screenshot ${i + 1}${s.cap ? ': ' + esc(s.cap) : ''}"><img src="${shotSrc(s)}" alt="${esc(s.alt || s.cap || hub.name)}"${s.w ? ` width="${s.w}" height="${s.h}"` : ''}${s.pos ? ` style="object-position:${esc(s.pos)}"` : ''} loading="lazy" decoding="async"></a>${s.cap ? `<figcaption><b>${String(i + 1).padStart(2, '0')}</b>${esc(s.cap)}</figcaption>` : ''}</figure>`).join('')}</div></div></section>` : '';
   const pick = CARDS.filter(c => c.k !== segs[0]).slice(0, 3);
   const crewLine = '';
