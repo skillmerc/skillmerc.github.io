@@ -343,7 +343,7 @@ export const TK311 = { on: TK311_ON, gallery: TK311_GALLERY, dir: TK311_DIR, sho
 const tk311Gallery = () => { if (!TK311_GALLERY) return []; const { files, caps } = tk311Shots(); return files.map((f, i) => ({ p: '/assets/shots/threadkeep-311/' + f, cap: Array.isArray(caps) ? caps[i] : '' })); };
 const tk311Skip = (rel, f) => (rel === 'store/' && f === 'threadkeep-311.png' && !TK311_ON) || (rel === 'guides/threadkeep/' && f === 'tk311-library.jpg' && !TK311_ON) || (rel === 'shots/threadkeep-311/' && !(TK311_GALLERY && /^\d+\.jpg$/.test(f)));
 // Help pages of a product with no HUBS entry (task 1724): the breadcrumb and the meta line name the product, not SKILLMERC. Only /<seg>/help/ pages use it.
-const HELP_HUBS = { changekeep: { cat: 'more', name: 'Changekeep' }, folderstamp: { cat: 'more', name: 'Support', link: '/support/' }, tagsheet: { cat: 'more', name: 'Support', link: '/support/' } };
+const HELP_HUBS = { changekeep: { cat: 'more', name: 'Changekeep' }, folderstamp: { cat: 'more', name: 'Support', link: '/support/' }, tagsheet: { cat: 'more', name: 'Support', link: '/support/' }, pagewend: { cat: 'more', name: 'Support', link: '/support/' } };
 // Task 2545: the Decision Keeper guides stay at /decision-log-confluence/help/; their breadcrumb names the product and links to /decision-keeper/.
 HUBS['decision-log-confluence'] = { cat: 'more', name: 'Decision Keeper for Confluence', link: '/decision-keeper/' };
 function docPage(rel, title, desc, body) {
@@ -488,7 +488,10 @@ const OPS_TAG = { direction: 'Priorities', research: 'Demand', engineering: 'Bui
 export const opsPanel = ({ id = 'ops', cls = '' } = {}) => `<figure class="ops ${cls}" aria-labelledby="${id}-h"><figcaption class="ops-top"><span id="${id}-h">Operations</span><span class="ops-live"><i></i>Running</span></figcaption><ol class="ops-rows ops-plain">${DEPTS.map(d => `<li><i class="ops-dot" aria-hidden="true"></i><span class="ops-n">${esc(d.name)}</span><span class="ops-t">${esc(OPS_TAG[d.k] || '')}</span></li>`).join('')}</ol><p class="ops-ft">Eight departments, one task queue</p></figure>`;
 
 // Task 2259: one list of guides for the homepage count and /guides/, so the two numbers always agree.
-const allGuides = () => registry.filter(r => r.segs[1] === 'help' && r.segs.length > 2);
+// Task 3139: Pagewend is not on the homepage, the store page or the footer yet, so its first-steps page is held off /guides/
+// and the homepage guide count (Folderstamp's and Tagsheet's are listed there). Take 'pagewend' out of this list the day HQ puts Pagewend on the site.
+const GUIDES_HELD = ['pagewend'];
+const allGuides = () => registry.filter(r => r.segs[1] === 'help' && r.segs.length > 2 && !GUIDES_HELD.includes(r.segs[0]));
 
 export function homeBody({ actors = [], priceLine = () => '', fdDays = [] } = {}) {
   const day = fdDays.find(d => d.rows && d.rows.some(r => !r.pooled && r.sold));
