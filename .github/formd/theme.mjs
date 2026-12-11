@@ -338,11 +338,16 @@ const PDF_ON_CHROME = TK311_SW.pdfOnChrome === true || process.env.SITE_SWITCH_P
 // blurstayOnChrome / blurstayOnFirefox: that store's button in the /blurstay/ header (and its side card and phone dock), and that store leaves the waiting line.
 // blurstayProOnSale: the Get Pro button in the page's Free and Pro section (gen.mjs) and "Pro goes on sale with the store listing." leaves the page.
 // blurstayNextUp: one row under "Next up, in store review" on the homepage (agents/site.md: tools in a store's review are listed once, there).
+// Task 3220: blurstayFiled (SITE_SWITCH_BLURSTAY_FILED=1 for a scratch build): set true by HQ the day Blurstay is filed in both stores. Off: the waiting line says
+// Blurstay is not in the stores yet, and "Pro is not on sale yet."; on: it says "in review" and "Pro goes on sale with the store listing.".
+// Only the /blurstay/ page reads it. No date and no promise while it is off (company/store-gate.md, the words rule).
 // BLURSTAY_STORE holds the listing addresses: set each one the day that listing is live. gen.mjs refuses a build whose committed switch is on with an empty address.
 const bsOn = (k, env) => TK311_SW[k] === true || process.env[env] === '1';
 const BLURSTAY_STORE = { chrome: '', firefox: '' };
 const bsUrl = (k) => BLURSTAY_STORE[k] || (TK311_SW[k === 'chrome' ? 'blurstayOnChrome' : 'blurstayOnFirefox'] === true ? '' : `https://skillmerc.invalid/scratch-build-only/${k}`);
-export const BLURSTAY = { chrome: bsOn('blurstayOnChrome', 'SITE_SWITCH_BLURSTAY_ON_CHROME'), firefox: bsOn('blurstayOnFirefox', 'SITE_SWITCH_BLURSTAY_ON_FIREFOX'), pro: bsOn('blurstayProOnSale', 'SITE_SWITCH_BLURSTAY_PRO_ON_SALE'), nextUp: bsOn('blurstayNextUp', 'SITE_SWITCH_BLURSTAY_NEXT_UP'), url: bsUrl };
+// Task 3220: the Pro line while Pro is not on sale (the header and the Free and Pro section, gen.mjs), by blurstayFiled.
+export const BLURSTAY_PRO_WAIT = () => BLURSTAY.filed ? 'Pro goes on sale with the store listing.' : 'Pro is not on sale yet.';
+export const BLURSTAY = { chrome: bsOn('blurstayOnChrome', 'SITE_SWITCH_BLURSTAY_ON_CHROME'), firefox: bsOn('blurstayOnFirefox', 'SITE_SWITCH_BLURSTAY_ON_FIREFOX'), pro: bsOn('blurstayProOnSale', 'SITE_SWITCH_BLURSTAY_PRO_ON_SALE'), nextUp: bsOn('blurstayNextUp', 'SITE_SWITCH_BLURSTAY_NEXT_UP'), filed: bsOn('blurstayFiled', 'SITE_SWITCH_BLURSTAY_FILED'), url: bsUrl };
 const TK311_GALLERY = TK311_ON && TK311_SW.tk311gallery !== false && process.env.SITE_SWITCH_TK311GALLERY !== '0';
 const TK311_DIR = path.join(HERE, 'static/assets/shots/threadkeep-311');
 const tk311Shots = () => { if (!fs.existsSync(TK311_DIR)) return { files: [], caps: null };
@@ -361,10 +366,12 @@ HUBS['decision-log-confluence'] = { cat: 'more', name: 'Decision Keeper for Conf
 // Task 3206 (store gate): whole: true shows the five pictures whole in the kit's .shot-grid (first one on its own row, centred, at most 760 px wide, by inline styles, not the .lead class, which the homepage uses and hides under 900 px; then two a row; one a row on a phone),
 // as the hub galleries did before v9, not cropped in the .strip; inline styles only, so site.css and its ?v= on every page stay the same.
 // The wait line gets 16 px under the header buttons. No orb: the header shows store picture 1. hub.wait is the line where the buttons will be (only Blurstay has one; other headers are unchanged).
-{ const c = BLURSTAY.chrome, f = BLURSTAY.firefox;
-  const waitStore = !c && !f ? 'Blurstay is in review for the Chrome Web Store and Firefox Add-ons. This page gets its install buttons the day each store lists it.'
-    : !c ? 'Blurstay is in review for the Chrome Web Store. This page gets its Chrome button the day that store lists it.'
-    : !f ? 'Blurstay is in review for Firefox Add-ons. This page gets its Firefox button the day that store lists it.' : '';
+{ const c = BLURSTAY.chrome, f = BLURSTAY.firefox, filed = BLURSTAY.filed;
+  // Task 3220: before filing (blurstayFiled off) the line says only what is true now; "in review" waits for the filing.
+  const waitStore = !c && !f ? (filed ? 'Blurstay is in review for the Chrome Web Store and Firefox Add-ons. This page gets its install buttons the day each store lists it.'
+      : 'Blurstay is not in the Chrome Web Store or Firefox Add-ons yet. This page gets its install buttons the day each store lists it.')
+    : !c ? (filed ? 'Blurstay is in review for the Chrome Web Store.' : 'Blurstay is not in the Chrome Web Store yet.') + ' This page gets its Chrome button the day that store lists it.'
+    : !f ? (filed ? 'Blurstay is in review for Firefox Add-ons.' : 'Blurstay is not in Firefox Add-ons yet.') + ' This page gets its Firefox button the day that store lists it.' : '';
   HUBS.blurstay = { cat: 'more', name: 'Blurstay', hero: true, crumb: 'Blurstay', whole: true,
     tag: 'Pick it once. <em>It stays on that site.</em>',
     tale: 'Pick anything on a web page to blur it. Keep it on a site, and the blur is back every time the page loads, before the page shows.',
@@ -372,7 +379,7 @@ HUBS['decision-log-confluence'] = { cat: 'more', name: 'Decision Keeper for Conf
     say: 'Everything happens in your browser. Made by SKILLMERC.',
     facts: ['Free on 1 site', '*Pro USD 19 once'],
     cta: [c ? ['Add to Chrome, free', BLURSTAY.url('chrome'), 'up'] : null, f ? ['Add to Firefox, free', BLURSTAY.url('firefox'), 'up'] : null, ['How it works', '#how', 'dn']].filter(Boolean),
-    wait: [waitStore, BLURSTAY.pro ? '' : 'Pro goes on sale with the store listing.'].filter(Boolean).join(' '),
+    wait: [waitStore, BLURSTAY.pro ? '' : BLURSTAY_PRO_WAIT()].filter(Boolean).join(' '),
     hubPromo: 'Blur private details on a web page before you share your screen. Keep them on a site and they are back every time the page loads.',
     dockSub: 'Blur before you share',
     img: { src: '/blurstay/1-promise-1280x800.jpg', w: 1280, h: 800, alt: 'A customer list with the API key and the Email column blurred, names and phone numbers readable, and the Blurstay bar: Kept. These blurs stay on crm.example.com.', cap: 'The API key and the Email column, blurred and kept on that site.' } };
