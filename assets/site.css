@@ -1547,3 +1547,22 @@ body{background:linear-gradient(180deg,#101114 0,var(--bg) 420px) var(--bg)}
   .band.hub~.doc-grid .fold-b>:is(.yt,figure){max-width:600px}
   .band.hub~.doc-grid .fold-b figure img{display:block;width:100%;height:auto}
 }
+/* task 3137 (10 Dec 2026): two failed browser checks on the homepage.
+   1. The handled word is never see-through. WebKit at 1440 wide still read it as faded (opacity under .9) after 7 s, so the word
+      now stays fully opaque from the first frame and only lights up from grey to white after its strike. Reduced motion: no animation. */
+@media (prefers-reduced-motion:no-preference){.struck ins{animation-name:struck-lit}}
+@keyframes struck-lit{from{color:var(--mute)}}
+/* 2. Phone homepage was 8.19 to 8.23 screens (limit 8). Cuts, phones only (680px and narrower):
+      the footer's Tools column sits on the left beside the other three columns stacked on the right (it was two rows of two),
+      the hero menu drops the grey line under each job naming where it runs (the job panel below says the same),
+      the contact block drops the company card (the footer under it carries the company, registration and email),
+      and a price row's price sits closer under its tool name. No price, limit or tool is hidden. */
+@media (max-width:680px){
+  .foot-grid>div:nth-child(2){grid-column:1;grid-row:2/span 3}
+  .foot-grid>div:nth-child(3){grid-column:2;grid-row:2}
+  .foot-grid>div:nth-child(4){grid-column:2;grid-row:3}
+  .foot-grid>div:nth-child(5){grid-column:2;grid-row:4}
+  .home .menu12 .struck .sm{display:none}
+  .home .contact .sig{display:none}
+  .home .prow{row-gap:2px}
+}
