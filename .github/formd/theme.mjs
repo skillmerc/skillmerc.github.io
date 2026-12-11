@@ -222,11 +222,21 @@ const WIRE = '<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate
 
 const registry = [];
 let SHOTS = {}; try { SHOTS = JSON.parse(fs.readFileSync(path.join(HERE, 'shots.json'), 'utf8')); } catch {}
+// Task 3220: Blurstay's five picture captions have ONE source, the store listing plan ventures/browser-extensions/blurstay/store/PICTURES.md
+// ("- Caption: `...`" under "## The five pictures", in picture order), the same words burned into the pictures. shots.json "blurstay" keeps
+// only the files, alt texts and sizes; its "cap" values are replaced here. The build stops unless there are exactly five captions.
+export const BLURSTAY_CAPS = () => { const md = fs.readFileSync(path.join(HERE, '../ventures/browser-extensions/blurstay/store/PICTURES.md'), 'utf8');
+  const sec = md.slice(md.indexOf('## The five pictures'), md.indexOf('\n## ', md.indexOf('## The five pictures') + 5)); const caps = [...sec.matchAll(/^- Caption: `([^`]+)`/gm)].map((m) => m[1]);
+  if (md.indexOf('## The five pictures') < 0 || caps.length !== 5) throw new Error('blurstay: PICTURES.md must have five "- Caption:" lines under "## The five pictures", found ' + caps.length); return caps; };
+if (SHOTS.blurstay) { const caps = BLURSTAY_CAPS(); SHOTS.blurstay = SHOTS.blurstay.map((s, i) => ({ ...s, cap: caps[i] })); }
 const shotSrc = (s) => s.p || `/assets/shots/${s.f}`;
 
 // ---------- shared chrome ----------
 // Product marks for page heads (task 2537): Rowrecipe and Form D main pages. Apify actor pages are picked in page().
-const PMARK = { rowrecipe: 'rowrecipe-mark.svg', 'form-d': 'form-d.svg' };
+const PMARK = { rowrecipe: 'rowrecipe-mark.svg', 'form-d': 'form-d.svg', blurstay: 'blurstay.png' };
+// Task 3220 (Design Director, DESIGN-1.0.0-2.md brand fix 1): the Blurstay icon also heads its privacy page (only Blurstay's; the other privacy pages are unchanged).
+// blurstay.png is the add-on's src/icons/icon128.png (128 px: 40 px in the hero and 48 px on the privacy page, so sharp at 2x).
+const PMARK_PRIV = { blurstay: 'blurstay.png' };
 // Task 2714: each product page shows the product's own mark as its tab icon (the same files the store cards use). Only the product page itself, not its help pages. Threadkeep follows the store card: threadkeep-311.png while switches.json tk311 is on (review 2738).
 const PICON = { blurstay: '/assets/store/blurstay.png', rowrecipe: '/assets/store/rowrecipe-mark.svg', 'list-table-scraper': '/assets/store/list-table.png', threadkeep: '/assets/store/threadkeep.png', changekeep: '/assets/store/changekeep.svg', 'sa-shipping-woocommerce': '/assets/store/shipping.png' };
 // Product pages with their own share image (launch-check share-image-own). Path under /assets/og/, 1200x630.
@@ -373,7 +383,9 @@ HUBS['decision-log-confluence'] = { cat: 'more', name: 'Decision Keeper for Conf
     : !c ? (filed ? 'Blurstay is in review for the Chrome Web Store.' : 'Blurstay is not in the Chrome Web Store yet.') + ' This page gets its Chrome button the day that store lists it.'
     : !f ? (filed ? 'Blurstay is in review for Firefox Add-ons.' : 'Blurstay is not in Firefox Add-ons yet.') + ' This page gets its Firefox button the day that store lists it.' : '';
   HUBS.blurstay = { cat: 'more', name: 'Blurstay', hero: true, crumb: 'Blurstay', whole: true,
-    tag: 'Pick it once. <em>It stays on that site.</em>',
+    // Task 3220 (Design Director, visual fix 1): dcls 'd2' (site.css) sets the second sentence on its own line and balances it there, so "IT" never
+    // ends line 1; on wide screens the size keeps "It stays on that site." on one line. Styling only: screen readers read the words once, as before.
+    tag: 'Pick it once. <em>It stays on that site.</em>', dcls: 'd2',
     tale: 'Pick anything on a web page to blur it. Keep it on a site, and the blur is back every time the page loads, before the page shows.',
     who: 'For anyone who shares their screen or takes screenshots.',
     say: 'Everything happens in your browser. Made by SKILLMERC.',
@@ -393,7 +405,7 @@ function docPage(rel, title, desc, body) {
   const hub = TK30_ON && segs[0] === 'threadkeep' && segs.length === 1 ? { ...hub0, ...TK30_HUB } : hub0; const cat = CATS[hub.cat];
   const isHub = segs.length === 1 && hub.hero; const isGuide = segs[1] === 'help' && segs.length > 2;
   // Product mark (task 2537, files from brand/marks/): on the Rowrecipe and Form D main pages and on each Apify actor page.
-  const pmFile = segs.length === 1 ? PMARK[segs[0]] : segs[0] === 'apify' && segs.length === 2 ? (segs[1] === 'sec-form-d-funding-leads' ? 'form-d.svg' : 'data-tools.svg') : null;
+  const pmFile = segs.length === 1 ? PMARK[segs[0]] : segs[0] === 'apify' && segs.length === 2 ? (segs[1] === 'sec-form-d-funding-leads' ? 'form-d.svg' : 'data-tools.svg') : segs[0] === 'privacy' && segs.length === 2 ? PMARK_PRIV[segs[1]] || null : null;
   const pm = (s) => pmFile ? `<img class="pmark" src="/assets/store/${pmFile}" alt="" width="${s}" height="${s}" decoding="async">` : '';
   let rest = nod(body); let h1;
   // Store look v3 (task 2436): /store/ brings its own hero, so its body fills <main> whole (no band, no prose column). The
@@ -420,7 +432,7 @@ function docPage(rel, title, desc, body) {
   const meta = isGuide ? [`${Math.max(2, Math.round(words / 220))} min read`, hub.name] : segs[0] === 'apify' ? ['Runs on Apify', 'Pay per result'] : [];
   let band;
   if (isHub) {
-    band = `<header class="band hub"><canvas id="ribbon" aria-hidden="true"></canvas><div class="wrap">${crumbHtml}<div class="hub-grid${hub.cta.length > 2 ? ' cta3' : ''}"><div class="ex-tx">${pmFile ? `<div class="pid">${pm(40)}<h1>${h1}</h1></div>` : `<h1>${h1}</h1>`}<p class="display">${hub.tag}</p>${hub.tale ? `<p class="tale">${esc(hub.tale)}</p>` : ''}<p class="say">${hub.who ? `<span id="who">${esc(hub.who)}</span> ` : ''}${esc(hub.say)}</p>${facts(hub.facts)}${hub.cta.length ? `<div class="row-ctas">${hub.cta.map((c, i) => i > 1 ? tcta(c) : btn(c, i ? 'btn-line' : '')).join('')}</div>` : ''}${hub.wait ? `<p class="say" style="margin-top:16px">${esc(hub.wait)}</p>` : ''}</div>${hub.img ? `<figure class="ex-shot" style="margin:0;align-self:center;min-width:0"><img src="${hub.img.src}" alt="${esc(hub.img.alt)}" width="${hub.img.w}" height="${hub.img.h}" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.16)"><figcaption style="font-size:.85em;opacity:.75;margin-top:8px">${esc(hub.img.cap)}</figcaption></figure>` : orbFig(hub.doc, hub.docNo ? { no: hub.docNo } : undefined)}</div></div></header>`;
+    band = `<header class="band hub"><canvas id="ribbon" aria-hidden="true"></canvas><div class="wrap">${crumbHtml}<div class="hub-grid${hub.cta.length > 2 ? ' cta3' : ''}"><div class="ex-tx">${pmFile ? `<div class="pid">${pm(40)}<h1>${h1}</h1></div>` : `<h1>${h1}</h1>`}<p class="display${hub.dcls ? ' ' + hub.dcls : ''}">${hub.tag}</p>${hub.tale ? `<p class="tale">${esc(hub.tale)}</p>` : ''}<p class="say">${hub.who ? `<span id="who">${esc(hub.who)}</span> ` : ''}${esc(hub.say)}</p>${facts(hub.facts)}${hub.cta.length ? `<div class="row-ctas">${hub.cta.map((c, i) => i > 1 ? tcta(c) : btn(c, i ? 'btn-line' : '')).join('')}</div>` : ''}${hub.wait ? `<p class="say" style="margin-top:16px">${esc(hub.wait)}</p>` : ''}</div>${hub.img ? `<figure class="ex-shot" style="margin:0;align-self:center;min-width:0"><img src="${hub.img.src}" alt="${esc(hub.img.alt)}" width="${hub.img.w}" height="${hub.img.h}" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.16)"><figcaption style="font-size:.85em;opacity:.75;margin-top:8px">${esc(hub.img.cap)}</figcaption></figure>` : orbFig(hub.doc, hub.docNo ? { no: hub.docNo } : undefined)}</div></div></header>`;
   } else {
     band = `<header class="band"><div class="wrap">${crumbHtml}${pm(48)}<h1>${h1}</h1>${meta.length ? `<div class="meta">${meta.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}</div></header>`;
   }
