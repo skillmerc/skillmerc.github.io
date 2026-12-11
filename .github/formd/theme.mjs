@@ -228,9 +228,9 @@ const shotSrc = (s) => s.p || `/assets/shots/${s.f}`;
 // Product marks for page heads (task 2537): Rowrecipe and Form D main pages. Apify actor pages are picked in page().
 const PMARK = { rowrecipe: 'rowrecipe-mark.svg', 'form-d': 'form-d.svg' };
 // Task 2714: each product page shows the product's own mark as its tab icon (the same files the store cards use). Only the product page itself, not its help pages. Threadkeep follows the store card: threadkeep-311.png while switches.json tk311 is on (review 2738).
-const PICON = { rowrecipe: '/assets/store/rowrecipe-mark.svg', 'list-table-scraper': '/assets/store/list-table.png', threadkeep: '/assets/store/threadkeep.png', changekeep: '/assets/store/changekeep.svg', 'sa-shipping-woocommerce': '/assets/store/shipping.png' };
+const PICON = { blurstay: '/assets/store/blurstay.png', rowrecipe: '/assets/store/rowrecipe-mark.svg', 'list-table-scraper': '/assets/store/list-table.png', threadkeep: '/assets/store/threadkeep.png', changekeep: '/assets/store/changekeep.svg', 'sa-shipping-woocommerce': '/assets/store/shipping.png' };
 // Product pages with their own share image (launch-check share-image-own). Path under /assets/og/, 1200x630.
-const POG = { 'list-table-scraper': '/assets/og/list-table-scraper.png', 'rowrecipe': '/assets/og/rowrecipe.png' };
+const POG = { blurstay: '/assets/og/blurstay.png', 'list-table-scraper': '/assets/og/list-table-scraper.png', 'rowrecipe': '/assets/og/rowrecipe.png' };
 const head = ({ title, desc, url, extra = '', icon = '', og = '' }) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><meta property="og:type" content="website"><meta property="og:site_name" content="SKILLMERC"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}${og || '/assets/og.jpg'}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0c0e"><meta name="color-scheme" content="dark"><link rel="icon" href="${icon || '/favicon.svg'}" type="${/\.png$/.test(icon) ? 'image/png' : 'image/svg+xml'}"><link rel="apple-touch-icon" href="/assets/touch.png"><link rel="preload" href="/assets/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css?v=${ver()}"><script>document.documentElement.classList.add('js')</script>${extra}</head>`;
 // SKILLMERC Store (task 2410): the Store link in the header and the footer, only with switches.json "store2410" on (or SITE_SWITCH_STORE2410=1 for a scratch test build).
 const STORE_ON = (() => { try { return JSON.parse(fs.readFileSync('switches.json', 'utf8')).store2410 === true; } catch { return false; } })() || process.env.SITE_SWITCH_STORE2410 === '1';
@@ -333,6 +333,16 @@ const TK311_SW = (() => { try { return JSON.parse(fs.readFileSync('switches.json
 const TK311_ON = TK311_SW.tk311 === true || process.env.SITE_SWITCH_TK311 === '1';
 // Task 3128: a shot's capWait caption shows while switches.json "pdfOnChrome" is false (List & Table PDF frame: "(Firefox now)"). gen.mjs has the page line.
 const PDF_ON_CHROME = TK311_SW.pdfOnChrome === true || process.env.SITE_SWITCH_PDF_ON_CHROME === '1';
+// Task 3148: Blurstay is built and reviewed but in no store yet. Four switches in switches.json (or SITE_SWITCH_<NAME>=1 for a scratch test build only),
+// all false until their day (site/HANDOFF.md). Off: /blurstay/ has no store button and no buy button, and says it is in review; no other page names it.
+// blurstayOnChrome / blurstayOnFirefox: that store's button in the /blurstay/ header (and its side card and phone dock), and that store leaves the waiting line.
+// blurstayProOnSale: the Get Pro button in the page's Free and Pro section (gen.mjs) and "Pro goes on sale with the store listing." leaves the page.
+// blurstayNextUp: one row under "Next up, in store review" on the homepage (agents/site.md: tools in a store's review are listed once, there).
+// BLURSTAY_STORE holds the listing addresses: set each one the day that listing is live. gen.mjs refuses a build whose committed switch is on with an empty address.
+const bsOn = (k, env) => TK311_SW[k] === true || process.env[env] === '1';
+const BLURSTAY_STORE = { chrome: '', firefox: '' };
+const bsUrl = (k) => BLURSTAY_STORE[k] || (TK311_SW[k === 'chrome' ? 'blurstayOnChrome' : 'blurstayOnFirefox'] === true ? '' : `https://skillmerc.invalid/scratch-build-only/${k}`);
+export const BLURSTAY = { chrome: bsOn('blurstayOnChrome', 'SITE_SWITCH_BLURSTAY_ON_CHROME'), firefox: bsOn('blurstayOnFirefox', 'SITE_SWITCH_BLURSTAY_ON_FIREFOX'), pro: bsOn('blurstayProOnSale', 'SITE_SWITCH_BLURSTAY_PRO_ON_SALE'), nextUp: bsOn('blurstayNextUp', 'SITE_SWITCH_BLURSTAY_NEXT_UP'), url: bsUrl };
 const TK311_GALLERY = TK311_ON && TK311_SW.tk311gallery !== false && process.env.SITE_SWITCH_TK311GALLERY !== '0';
 const TK311_DIR = path.join(HERE, 'static/assets/shots/threadkeep-311');
 const tk311Shots = () => { if (!fs.existsSync(TK311_DIR)) return { files: [], caps: null };
@@ -346,6 +356,27 @@ const tk311Skip = (rel, f) => (rel === 'store/' && f === 'threadkeep-311.png' &&
 const HELP_HUBS = { changekeep: { cat: 'more', name: 'Changekeep' }, folderstamp: { cat: 'more', name: 'Support', link: '/support/' }, tagsheet: { cat: 'more', name: 'Support', link: '/support/' }, pagewend: { cat: 'more', name: 'Support', link: '/support/' } };
 // Task 2545: the Decision Keeper guides stay at /decision-log-confluence/help/; their breadcrumb names the product and links to /decision-keeper/.
 HUBS['decision-log-confluence'] = { cat: 'more', name: 'Decision Keeper for Confluence', link: '/decision-keeper/' };
+// Task 3148: the /blurstay/ header. Words from ventures/browser-extensions/blurstay/store/TEXTS.md (c1), proofs in site/REVIEW-ASK-3148.md.
+// Task 3192 (launch check): the who line (span id="who", as List & Table and Threadkeep), a "How it works" link to the first section (as Sealboard's '#how'), own tab icon (PICON) and share image (POG).
+// No orb: the header shows store picture 1. hub.wait is the line where the buttons will be (only Blurstay has one; other headers are unchanged).
+{ const c = BLURSTAY.chrome, f = BLURSTAY.firefox;
+  const waitStore = !c && !f ? 'Blurstay is in review for the Chrome Web Store and Firefox Add-ons. This page gets its install buttons the day each store lists it.'
+    : !c ? 'Blurstay is in review for the Chrome Web Store. This page gets its Chrome button the day that store lists it.'
+    : !f ? 'Blurstay is in review for Firefox Add-ons. This page gets its Firefox button the day that store lists it.' : '';
+  HUBS.blurstay = { cat: 'more', name: 'Blurstay', hero: true, crumb: 'Blurstay',
+    tag: 'Pick it once. <em>It stays on that site.</em>',
+    tale: 'Pick anything on a web page to blur it. Keep it on a site, and the blur is back every time the page loads, before the page shows.',
+    who: 'For anyone who shares their screen or takes screenshots.',
+    say: 'Everything happens in your browser. Made by SKILLMERC.',
+    facts: ['Free on 1 site', '*Pro USD 19 once'],
+    cta: [c ? ['Add to Chrome, free', BLURSTAY.url('chrome'), 'up'] : null, f ? ['Add to Firefox, free', BLURSTAY.url('firefox'), 'up'] : null, ['How it works', '#how', 'dn']].filter(Boolean),
+    wait: [waitStore, BLURSTAY.pro ? '' : 'Pro goes on sale with the store listing.'].filter(Boolean).join(' '),
+    hubPromo: 'Blur private details on a web page before you share your screen. Keep them on a site and they are back every time the page loads.',
+    dockSub: 'Blur before you share',
+    img: { src: '/blurstay/1-promise-1280x800.jpg', w: 1280, h: 800, alt: 'A customer list with the API key and the Email column blurred, names and phone numbers readable, and the Blurstay bar: Kept. These blurs stay on crm.example.com.', cap: 'The API key and the Email column, blurred and kept on that site.' } };
+  // crumb: the breadcrumb keeps the name; the h1 (blurstay.md) is the promise and too long for it.
+  if (!c && !f) HUBS.blurstay.noOffer = true;
+  if (c && f) HUBS.blurstay.hubAlt = ['Add to Firefox, free', BLURSTAY.url('firefox')]; }
 function docPage(rel, title, desc, body) {
   const url = BASE + '/' + rel.replace(/index\.html$/, '');
   const segs = rel.replace(/\/?index\.html$/, '').split('/').filter(Boolean);
@@ -369,7 +400,7 @@ function docPage(rel, title, desc, body) {
   if (hub.cat !== 'more') crumbs.push([cat.label, cat.a]);
   if (segs.length > 1 && !['privacy', 'affiliates'].includes(segs[0])) crumbs.push([hub.name, hub.link || `/${segs[0]}/`]);
   if (isGuide) crumbs.push(['Guide', '/guides/']);
-  const here = strip(h1); crumbs.push([here.length > 54 ? here.slice(0, 52).replace(/\s+\S*$/, '') + '...' : here, null]);
+  const here = isHub && hub.crumb ? hub.crumb : strip(h1); crumbs.push([here.length > 54 ? here.slice(0, 52).replace(/\s+\S*$/, '') + '...' : here, null]);
   const crumbHtml = `<ol class="crumbs">${crumbs.map(([t, h]) => `<li>${h ? `<a href="${h}">${esc(t)}</a>` : `<span aria-current="page">${esc(t)}</span>`}</li>`).join('')}</ol>`;
   const sc = isHub && SCHEMA[segs[0]] ? SCHEMA[segs[0]] : null;
   const app = sc ? ld({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: sc.name, applicationCategory: sc.cat, operatingSystem: sc.os, url, sameAs: sc.same || sc.url, description: nod(desc), publisher: { '@type': 'Organization', name: 'SKILLMERC', url: BASE + '/' }, offers: sc.offers.map(([n, p]) => ({ '@type': 'Offer', name: n, price: String(p), priceCurrency: 'USD' })) }) : '';
@@ -380,12 +411,13 @@ function docPage(rel, title, desc, body) {
   const meta = isGuide ? [`${Math.max(2, Math.round(words / 220))} min read`, hub.name] : segs[0] === 'apify' ? ['Runs on Apify', 'Pay per result'] : [];
   let band;
   if (isHub) {
-    band = `<header class="band hub"><canvas id="ribbon" aria-hidden="true"></canvas><div class="wrap">${crumbHtml}<div class="hub-grid${hub.cta.length > 2 ? ' cta3' : ''}"><div class="ex-tx">${pmFile ? `<div class="pid">${pm(40)}<h1>${h1}</h1></div>` : `<h1>${h1}</h1>`}<p class="display">${hub.tag}</p>${hub.tale ? `<p class="tale">${esc(hub.tale)}</p>` : ''}<p class="say">${hub.who ? `<span id="who">${esc(hub.who)}</span> ` : ''}${esc(hub.say)}</p>${facts(hub.facts)}${hub.cta.length ? `<div class="row-ctas">${hub.cta.map((c, i) => i > 1 ? tcta(c) : btn(c, i ? 'btn-line' : '')).join('')}</div>` : ''}</div>${hub.img ? `<figure class="ex-shot" style="margin:0;align-self:center;min-width:0"><img src="${hub.img.src}" alt="${esc(hub.img.alt)}" width="${hub.img.w}" height="${hub.img.h}" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.16)"><figcaption style="font-size:.85em;opacity:.75;margin-top:8px">${esc(hub.img.cap)}</figcaption></figure>` : orbFig(hub.doc, hub.docNo ? { no: hub.docNo } : undefined)}</div></div></header>`;
+    band = `<header class="band hub"><canvas id="ribbon" aria-hidden="true"></canvas><div class="wrap">${crumbHtml}<div class="hub-grid${hub.cta.length > 2 ? ' cta3' : ''}"><div class="ex-tx">${pmFile ? `<div class="pid">${pm(40)}<h1>${h1}</h1></div>` : `<h1>${h1}</h1>`}<p class="display">${hub.tag}</p>${hub.tale ? `<p class="tale">${esc(hub.tale)}</p>` : ''}<p class="say">${hub.who ? `<span id="who">${esc(hub.who)}</span> ` : ''}${esc(hub.say)}</p>${facts(hub.facts)}${hub.cta.length ? `<div class="row-ctas">${hub.cta.map((c, i) => i > 1 ? tcta(c) : btn(c, i ? 'btn-line' : '')).join('')}</div>` : ''}${hub.wait ? `<p class="say">${esc(hub.wait)}</p>` : ''}</div>${hub.img ? `<figure class="ex-shot" style="margin:0;align-self:center;min-width:0"><img src="${hub.img.src}" alt="${esc(hub.img.alt)}" width="${hub.img.w}" height="${hub.img.h}" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.16)"><figcaption style="font-size:.85em;opacity:.75;margin-top:8px">${esc(hub.img.cap)}</figcaption></figure>` : orbFig(hub.doc, hub.docNo ? { no: hub.docNo } : undefined)}</div></div></header>`;
   } else {
     band = `<header class="band"><div class="wrap">${crumbHtml}${pm(48)}<h1>${h1}</h1>${meta.length ? `<div class="meta">${meta.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}</div></header>`;
   }
   // The tool for this page: a card beside the text on wide screens, a dock along the bottom on small ones.
-  const offer = isHub ? (hub.cta[0] ? [hub.say, hub.cta[0][0], hub.cta[0][1]] : null) : (hub.promo || null);
+  // noOffer (only Blurstay, while no store lists it): its one header link goes down the page, so no side card or dock repeats it.
+  const offer = isHub ? (hub.cta[0] && !hub.noOffer ? [hub.say, hub.cta[0][0], hub.cta[0][1]] : null) : (hub.promo || null);
   const ext = offer && /^https?:/.test(offer[2]);
   const promo = offer ? `<a class="promo" href="${offer[2]}"${ext ? ' rel="noopener"' : ''}><span class="ph">${isHub ? 'This tool' : 'The tool for this job'}</span><span class="pb"><b>${esc(hub.name)}</b><p>${esc(isHub ? (hub.hubPromo || (hub.promo ? hub.promo[0] : hub.say)) : offer[0])}</p></span><span class="go">${esc(offer[1])} ${ext ? ARROW_UP : ARROW}</span></a>` : '';
   const alt = !offer ? null : (isHub && hub.hubAlt) || hub.alt || null;
@@ -434,6 +466,8 @@ const PICKS = {
 const LAB = [
   ['/shopify-freeagent/', 'Ledgerline', 'Paid Shopify orders into FreeAgent, with VAT. From USD 9 a month, planned.', 'In review', 'Shopify'],
 ];
+// Task 3148: Blurstay joins "Next up" only with switches.json blurstayNextUp (from filing until a store lists it).
+if (BLURSTAY.nextUp) LAB.push(['/blurstay/', 'Blurstay', 'Blur private details on a web page before you share your screen. Free on 1 site, Pro USD 19 once.', 'In review', 'Chrome, Firefox']);
 // How the company is organised (theme v11 "operations", 21 Nov 2026). Keep the focus on the operational setup, not on the
 // owner. Credit rule (22 Nov 2026): no "AI agents" in public copy; eight departments, one task queue, shared controls.
 // desks = the Board roles behind each department (board/web/play.js WORKERS). Internal mapping only: no counts are published.
