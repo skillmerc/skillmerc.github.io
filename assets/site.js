@@ -138,7 +138,9 @@ void main(){
     const a = e.target.closest && e.target.closest('a[data-zoom]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault();
     const box = d.createElement('div'); box.className = 'zoom'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Screenshot, full size. ' + ((a.querySelector('img') || {}).alt || '') + ' Press Escape to close.'); box.tabIndex = -1;
     const img = new Image(); img.src = a.href; img.alt = (a.querySelector('img') || {}).alt || ''; box.appendChild(img);
-    const key = (ev) => { if (ev.key === 'Escape') close(); else if (ev.key === 'Tab') { ev.preventDefault(); box.focus(); } }; const close = () => { box.remove(); removeEventListener('keydown', key); a.focus(); };
+    // Task 3220: a visible close button (any click in the box still closes it); Tab and Shift+Tab stay on it.
+    const x = d.createElement('button'); x.type = 'button'; x.className = 'zoom-x'; x.setAttribute('aria-label', 'Close'); x.innerHTML = '<svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>'; box.appendChild(x);
+    const key = (ev) => { if (ev.key === 'Escape') close(); else if (ev.key === 'Tab') { ev.preventDefault(); x.focus(); } }; const close = () => { box.remove(); removeEventListener('keydown', key); a.focus(); };
     box.addEventListener('click', close); addEventListener('keydown', key); d.body.appendChild(box); box.focus();
   });
 
