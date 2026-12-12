@@ -1578,3 +1578,13 @@ body{background:linear-gradient(180deg,#101114 0,var(--bg) 420px) var(--bg)}
   .home .contact .sig{display:none}
   .home .prow{row-gap:2px}
 }
+/* task 3211: List & Table hero on 320-360 px phones: Add to Chrome on the first screen (buttons above the chips, tighter gaps). Page-scoped by .lt-hero. */
+@media (max-width:360px){
+.hub-grid.lt-hero .ex-tx{display:flex;flex-direction:column;align-items:flex-start}
+.hub-grid.lt-hero .ex-tx>*{width:100%}
+.hub-grid.lt-hero .display{margin-top:10px}
+.hub-grid.lt-hero .tale{margin-top:12px}
+.hub-grid.lt-hero .tale+.say{margin-top:10px;font-size:15px;line-height:1.5}
+.hub-grid.lt-hero .row-ctas{order:1;margin-top:18px}
+.hub-grid.lt-hero .facts{order:2;margin-top:18px}
+}
