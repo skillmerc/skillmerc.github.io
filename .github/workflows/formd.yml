@@ -24,7 +24,7 @@ jobs:
         run: |
           git config user.name "skillmerc-bot"
           git config user.email "kyle@skillmerc.com"
-          git add -A _data/formd form-d sitemap.xml
+          git add -A _data/formd form-d sitemap.xml index.html
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "Form D pages $(date -u +%Y-%m-%dT%H:%MZ)"
           git push

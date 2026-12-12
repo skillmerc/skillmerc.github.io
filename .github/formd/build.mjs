@@ -1,15 +1,27 @@
 // Runs in GitHub Actions (skillmerc/skillmerc.github.io): collect new SEC Form D filings, rebuild /form-d/ pages, patch sitemap.xml.
-import fs from 'node:fs'; import path from 'node:path';
+// Task 3231: the pages, the homepage Form D tile and the sitemap must come out exactly as site/gen.mjs on main writes them, so a run
+// never undoes a publish. Check: node site/test-action-render.mjs <scratch dir> (builds both ways and compares, exit 0 = equal).
+import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { fileURLToPath } from 'node:url';
 import { parseHit, parseFormD } from './formd.js';
 import { renderFormD } from './render.mjs';
-import { render } from './theme.mjs';
 const BASE = 'https://skillmerc.com'; const ROOT = process.cwd(); const DATA = path.join(ROOT, '_data/formd');
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+// site.json is written by site/gen.mjs next to its theme.mjs copy: main's switches.json (theme.mjs reads it from the working folder
+// when it loads: the Store link in the header and footer is switch store2410) and catalog.mjs OWN_REPO_HOME (Folderstamp and Tagsheet
+// live on their own subdomains; gen.mjs ownRepoLinks points every href="/<slug>/ there).
+const SITE = JSON.parse(fs.readFileSync(path.join(HERE, 'site.json'), 'utf8'));
+const swDir = fs.mkdtempSync(path.join(os.tmpdir(), 'formd-sw-')); fs.writeFileSync(path.join(swDir, 'switches.json'), JSON.stringify(SITE.switches));
+process.chdir(swDir); const { render, homeBody } = await import('./theme.mjs'); process.chdir(ROOT); // theme.mjs reads /assets (style version) from ROOT on first render
+fs.rmSync(swDir, { recursive: true, force: true });
+const ownRepoLinks = (rel, html) => { let out = html; for (const [k, home] of Object.entries(SITE.ownRepoHome || {})) { if (rel.startsWith(k + '/')) continue; out = out.split(`href="/${k}/`).join(`href="${home}/`); } return out; };
 const nod = s => String(s||'').replace(/\u2014/g,'-').replace(/\u2013/g,'-');
 const esc = s => nod(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const pages = [];
 function page(rel, title, desc, body){
   const url = BASE + '/' + rel.replace(/index\.html$/,'');
-  const html = render(rel, title, desc, body); // shell and styles: theme.mjs (a copy of the site generator's theme; assets live in /assets)
+  // Same steps as gen.mjs page(): render (theme.mjs, the generator's own theme, copied by gen.mjs), first name only, ownRepoLinks.
+  // gen.mjs page() also runs ytLite and xsellApply; neither changes a /form-d/ page (no video, no tool card), so they are left out here.
+  const html = ownRepoLinks(rel, render(rel, title, desc, body).replace(/Kyle Pretorius/g, 'Kyle'));
   const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f),{recursive:true}); fs.writeFileSync(f, html); pages.push(url);
 }
 const UA = 'skillmerc-site/0.1 (kyle@skillmerc.com)'; const GAP = 140; let next = 0;
@@ -58,9 +70,23 @@ for (const f of files.slice(60)) { fs.rmSync(path.join(DATA, f)); fs.rmSync(path
 const fdDays = files.slice(0, 60).map(f => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'))).filter(d => d.rows.length);
 const lastmod = renderFormD({ fdDays, page, esc, BASE });
 // Patch sitemap: drop old /form-d/ entries (both hosts: the site moved to skillmerc.com on 14 Nov 2026 and the old
-// github.io-only pattern left every run appending a second copy), add current ones.
+// github.io-only pattern left every run appending a second copy), and put the current ones where gen.mjs lists them, so the file
+// stays byte for byte what gen.mjs writes: right before the first /privacy/ page (gen.mjs builds the privacy pages straight after
+// renderFormD); no privacy line: where the first old /form-d/ line was; neither: before </urlset>.
 const smf = path.join(ROOT, 'sitemap.xml');
-let sm = fs.readFileSync(smf, 'utf8').replace(/<url><loc>https:\/\/(?:skillmerc\.github\.io|skillmerc\.com)\/form-d\/[^<]*<\/loc>(<lastmod>[^<]*<\/lastmod>)?<\/url>\n?/g, '');
-sm = sm.replace('</urlset>', pages.map(u => `<url><loc>${u}</loc><lastmod>${lastmod[u] || ymd(new Date())}</lastmod></url>`).join('\n') + '\n</urlset>');
+const SM_FD = /<url><loc>https:\/\/(?:skillmerc\.github\.io|skillmerc\.com)\/form-d\/[^<]*<\/loc>(<lastmod>[^<]*<\/lastmod>)?<\/url>\n?/g;
+const smOld = fs.readFileSync(smf, 'utf8'); const smPriv = smOld.replace(SM_FD, '').indexOf('<url><loc>' + BASE + '/privacy/');
+const sm0 = smPriv >= 0 ? smOld.replace(SM_FD, '') : smOld; const smAt = smPriv >= 0 ? smPriv : sm0.search(SM_FD); const smBlock = pages.map(u => `<url><loc>${u}</loc><lastmod>${lastmod[u] || ymd(new Date())}</lastmod></url>\n`).join('');
+let sm = smAt >= 0 ? sm0.slice(0, smAt) + smBlock + sm0.slice(smAt).replace(SM_FD, '') : sm0.replace('</urlset>', smBlock + '</urlset>');
 fs.writeFileSync(smf, sm);
+// Homepage Form D tile (theme.mjs homeBody, the data screen: latest day's four largest raises). Re-render it from the same days and swap
+// only that fragment into index.html, so the tile matches the pages. Skipped (with a line) if the fragment is not found the same number of times,
+// or if any match (old or new) is not exactly cap + rows + closers (REVIEW-3231 M1: changed markup made the lazy match run on and cut the homepage).
+{ const ix = path.join(ROOT, 'index.html'); const TILE = /<span class="cap">Form D[\s\S]*?<\/span><\/span><\/div>/g;
+  const SHAPE = /^<span class="cap">Form D[^<]*<\/span>(?:<span class="row"><span>[^<]*<\/span><b>[^<]*<\/b><\/span>)*<\/span><\/span><\/div>$/;
+  if (fs.existsSync(ix)) { const h0 = fs.readFileSync(ix, 'utf8'); const fresh = homeBody({ fdDays }).match(TILE) || []; const n0 = (h0.match(TILE) || []).length;
+    const shapeOk = [...fresh, ...(h0.match(TILE) || [])].every(t => SHAPE.test(t));
+    if (!shapeOk) console.log('homepage tile skipped: tile markup is not the expected shape');
+    else if (fresh.length && fresh.length === n0) { let i = 0; const h1 = h0.replace(TILE, () => fresh[i++]); if (h1 !== h0) fs.writeFileSync(ix, h1); console.log('homepage tile', h1 !== h0 ? 'updated' : 'unchanged'); }
+    else console.log('homepage tile skipped: found', n0, 'in index.html,', fresh.length, 'in the theme'); } }
 console.log('pages', pages.length);

@@ -1,0 +1,35 @@
+{
+ "switches": {
+  "_note": "Page switches read by gen.mjs. true = the page is built and published. Flip only on the day its plan says, after its Reviewer pass.",
+  "threadkeepRedeem": true,
+  "sealboard": false,
+  "rowrecipe": true,
+  "listTableRequest": false,
+  "longtail1724": true,
+  "affiliates1127": true,
+  "tkpro1127": true,
+  "longtail2038": true,
+  "tkMemory1957": true,
+  "tkMemoryNpx": true,
+  "tk22": false,
+  "tk21guides": true,
+  "tk30launch": true,
+  "store2410": true,
+  "tk311": true,
+  "tk311gallery": true,
+  "tk31npm": true,
+  "swo2441": true,
+  "changekeepRedeem": true,
+  "accounts": true,
+  "pdfOnChrome": true,
+  "blurstayOnChrome": false,
+  "blurstayOnFirefox": false,
+  "blurstayProOnSale": false,
+  "blurstayNextUp": false,
+  "blurstayFiled": true
+ },
+ "ownRepoHome": {
+  "folderstamp": "https://folderstamp.skillmerc.com",
+  "tagsheet": "https://tagsheet.skillmerc.com"
+ }
+}
