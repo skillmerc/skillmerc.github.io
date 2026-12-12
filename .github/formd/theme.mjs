@@ -100,9 +100,9 @@ const HUBS = {
     tag: 'Shopify sales, <em>into Sage.</em>',
     say: 'Your options for getting Shopify orders into Sage Accounting today, and what Ledgerline for Sage UK will do.',
     facts: ['Guide', 'Ledgerline coming soon'], cta: [] },
-  'list-table-scraper': { cat: 'tables', name: 'List & Table Scraper', doc: 'print', stamp: 'Exported', hero: true,
+  'list-table-scraper': { cat: 'tables', name: 'List & Table Scraper', doc: 'print', stamp: 'Exported', hero: true, gcls: 'lt-hero',
     tag: 'Web tables and lists. <em>Into Excel.</em>',
-    tale: 'The add-on finds the rows in tables, search results and product cards, and puts each field in its own column.',
+    tale: 'The add-on finds the rows in tables, search results and product cards, and puts each field in its own\u00a0column.',
     who: 'For anyone who copies tables, search results or product lists from websites into a spreadsheet.',
     say: 'It follows the Next button, reads the tables in a PDF on your computer, and exports CSV, Excel or JSON. Scraped data stays in your browser.',
     facts: ['Free up to 3 pages', '*Pro from USD 4 a month', 'Up to 500 pages with Pro', 'PDF tables to Excel'],
@@ -132,7 +132,7 @@ const HUBS = {
     tale: 'An AI chat that finally got somewhere. Close the tab and it becomes a scroll you will never find again. Threadkeep keeps it in a library you can search, or saves it to a file on your own computer.',
     who: 'For people who do real work in AI chats and want to find it again.',
     say: 'Save, search and export your AI chats as Markdown, text, JSON, PDF or Word. On Firefox and Chrome for ChatGPT, Claude, Gemini and DeepSeek. Everything stays in your browser.',
-    facts: ['Free on Chrome and Firefox', '*Pro from USD 4.99 a month', 'Stays in your browser'], cta: [['Add to Chrome, free', 'https://chromewebstore.google.com/detail/threadkeep-ai-chat-export/ljgbggaigllccpkekifimabljmneaiec', 'up'], ['Add to Firefox, free', AMO('threadkeep-deepseek'), 'up'], ['Ask a question', 'mailto:kyle@skillmerc.com', '']],
+    facts: ['Free on Chrome and Firefox', '*Pro from USD 4.99 a month', 'Stays in your browser'], cta: [['Add to Chrome, free', 'https://chromewebstore.google.com/detail/threadkeep-ai-chat-export/ljgbggaigllccpkekifimabljmneaiec', 'up'], ['Add to Firefox, free', AMO('threadkeep-deepseek'), 'up'], ['Ask a question', 'mailto:hello@skillmerc.com', '']],
     alt: ['Add to Chrome, free', 'https://chromewebstore.google.com/detail/threadkeep-ai-chat-export/ljgbggaigllccpkekifimabljmneaiec'],
     hubAlt: ['Add to Firefox, free', AMO('threadkeep-deepseek')] },
   riskwell: { cat: 'more', name: 'Riskwell for Jira', doc: 'risk', stamp: 'Reviewed', hero: true,
@@ -249,7 +249,7 @@ const NAV0 = HOME12 ? [['Tools', '/#kit', 'kit'], ['Guides', '/guides/', 'guides
 const NAV = STORE_ON ? [NAV0[0], ['Store', '/store/', 'store'], ...NAV0.slice(1)] : NAV0;
 const navHtml = (here = '') => `<a class="skip" href="#main">Skip to content</a><header class="nav"><div class="wrap nav-in">${brand}<nav class="nav-links" aria-label="Main">${NAV.map(([t, h, k]) => `<a href="${h}"${k === here ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<a class="boxed" href="/support/">Contact</a></nav><button class="kbtn" type="button" data-k aria-label="Search tools and guides"><svg class="ki" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 3.5 3.5"/></svg><span>Search</span><kbd>&#8984;K</kbd></button><button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div></header>`;
 const footHtml = () => `<footer class="foot"><div class="wrap"><div class="foot-grid">
-<div class="foot-about">${brand}<p>${CATLINE}.</p><p>SKILLMERC (Pty) Ltd, South Africa.<br>Reg. ${REG}<br><a href="mailto:kyle@skillmerc.com">kyle@skillmerc.com</a></p></div>
+<div class="foot-about">${brand}<p>${CATLINE}.</p><p>SKILLMERC (Pty) Ltd, South Africa.<br>Reg. ${REG}<br><a href="mailto:hello@skillmerc.com">hello@skillmerc.com</a></p></div>
 <div><h2 class="fh">Tools</h2>${STORE_ON ? '<ul><li><a href="/store/">The store: every tool</a></li></ul>' : ''}<p class="fl">For WooCommerce stores.</p><ul><li><a href="/sa-shipping-woocommerce/">Shipping</a></li><li><a href="/payfast-woocommerce/">PayFast</a></li><li><a href="/sage-accounting-woocommerce/">Sage Accounting</a></li><li><a href="/freeagent-woocommerce/">FreeAgent</a></li></ul><p class="fl">For Shopify stores.</p><ul><li><a href="/shopify-freeagent/">Ledgerline</a></li></ul><p class="fl">For Jira and Confluence.</p><ul><li><a href="/decision-keeper/">Decision Keeper</a></li><li><a href="/ship-rules/">Ship Rules</a></li><li><a href="/riskwell/">Riskwell</a></li></ul><p class="fl">In your browser.</p><ul><li><a href="/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/threadkeep/">Threadkeep</a></li><li><a href="/changekeep/">Changekeep</a></li><li><a href="/rowrecipe/">Rowrecipe</a></li><li><a href="/folderstamp/">Folderstamp</a></li><li><a href="/tagsheet/">Tagsheet</a></li><li><a href="/#data">Data tools on Apify</a></li></ul></div>
 <div><h2 class="fh">The company</h2><ul><li><a href="/operations/">Operations</a></li><li><a href="/about/">About</a></li><li><a href="/support/">Support</a></li></ul></div>
 <div><h2 class="fh">Help and data</h2><ul><li><a href="/guides/">All guides</a></li><li><a href="/payfast-woocommerce/help/">PayFast fixes</a></li><li><a href="/form-d/">Form D filings this week</a></li><li><a href="/shopify-sage-accounting/">Shopify to Sage</a></li><li><a href="https://profiles.wordpress.org/skillmerc/">WordPress.org</a></li><li><a href="https://apify.com/skillmerc">Apify</a></li><li><a href="https://www.youtube.com/@skillmerc">YouTube</a></li></ul></div>
@@ -434,7 +434,7 @@ function docPage(rel, title, desc, body) {
   const meta = isGuide ? [`${Math.max(2, Math.round(words / 220))} min read`, hub.name] : segs[0] === 'apify' ? ['Runs on Apify', 'Pay per result'] : [];
   let band;
   if (isHub) {
-    band = `<header class="band hub"><canvas id="ribbon" aria-hidden="true"></canvas><div class="wrap">${crumbHtml}<div class="hub-grid${hub.cta.length > 2 ? ' cta3' : ''}"><div class="ex-tx">${pmFile ? `<div class="pid">${pm(40)}<h1>${h1}</h1></div>` : `<h1>${h1}</h1>`}<p class="display${hub.dcls ? ' ' + hub.dcls : ''}">${hub.tag}</p>${hub.tale ? `<p class="tale">${esc(hub.tale)}</p>` : ''}<p class="say">${hub.who ? `<span id="who">${esc(hub.who)}</span> ` : ''}${esc(hub.say)}</p>${facts(hub.facts)}${hub.cta.length ? `<div class="row-ctas">${hub.cta.map((c, i) => i > 1 ? tcta(c) : btn(c, i ? 'btn-line' : '')).join('')}</div>` : ''}${hub.wait ? `<p class="say" style="margin-top:16px">${esc(hub.wait)}</p>` : ''}</div>${hub.img ? `<figure class="ex-shot" style="margin:0;align-self:center;min-width:0"><img src="${hub.img.src}" alt="${esc(hub.img.alt)}" width="${hub.img.w}" height="${hub.img.h}" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.16)"><figcaption style="font-size:.85em;opacity:.75;margin-top:8px">${esc(hub.img.cap)}</figcaption></figure>` : orbFig(hub.doc, hub.docNo ? { no: hub.docNo } : undefined)}</div></div></header>`;
+    band = `<header class="band hub"><canvas id="ribbon" aria-hidden="true"></canvas><div class="wrap">${crumbHtml}<div class="hub-grid${hub.cta.length > 2 ? ' cta3' : ''}${hub.gcls ? ' ' + hub.gcls : ''}"><div class="ex-tx">${pmFile ? `<div class="pid">${pm(40)}<h1>${h1}</h1></div>` : `<h1>${h1}</h1>`}<p class="display${hub.dcls ? ' ' + hub.dcls : ''}">${hub.tag}</p>${hub.tale ? `<p class="tale">${esc(hub.tale)}</p>` : ''}<p class="say">${hub.who ? `<span id="who">${esc(hub.who)}</span> ` : ''}${esc(hub.say)}</p>${facts(hub.facts)}${hub.cta.length ? `<div class="row-ctas">${hub.cta.map((c, i) => i > 1 ? tcta(c) : btn(c, i ? 'btn-line' : '')).join('')}</div>` : ''}${hub.wait ? `<p class="say" style="margin-top:16px">${esc(hub.wait)}</p>` : ''}</div>${hub.img ? `<figure class="ex-shot" style="margin:0;align-self:center;min-width:0"><img src="${hub.img.src}" alt="${esc(hub.img.alt)}" width="${hub.img.w}" height="${hub.img.h}" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.16)"><figcaption style="font-size:.85em;opacity:.75;margin-top:8px">${esc(hub.img.cap)}</figcaption></figure>` : orbFig(hub.doc, hub.docNo ? { no: hub.docNo } : undefined)}</div></div></header>`;
   } else {
     band = `<header class="band"><div class="wrap">${crumbHtml}${pm(48)}<h1>${h1}</h1>${meta.length ? `<div class="meta">${meta.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}</div></header>`;
   }
@@ -674,7 +674,7 @@ ${JOBS.map((j, i) => job({ ...j, on: i === 0 })).join('\n')}
 
 <section class="contact" id="contact"><div class="wrap">
 <div class="ct-grid"><div><h2 class="hx" aria-label="Got a boring job? Hand it over.">Got a boring job? <del>Keep it.</del> Hand it over.</h2>
-<p><a class="mail" href="mailto:kyle@skillmerc.com">kyle@skillmerc.com</a></p>
+<p><a class="mail" href="mailto:hello@skillmerc.com">hello@skillmerc.com</a></p>
 <p class="say">Questions, bugs, or a tool you wish existed. Every email gets read.</p></div>
 <div class="sig"><div><span class="lbl">Company</span><p>SKILLMERC (Pty) Ltd. <a href="/about/">About us</a></p></div><div><span class="lbl">Registration</span><p>${REG}, South Africa</p></div><div><span class="lbl">Sells through</span><p>Chrome Web Store, Firefox Add-ons, WordPress.org, Atlassian Marketplace, Apify, AppSumo</p></div></div></div>
 </div></section>`;
@@ -732,7 +732,7 @@ ${J.map((j, i) => job({ ...j, on: i === 0 })).join('\n')}
 
 <section class="contact" id="contact"><div class="wrap">
 <div class="ct-grid"><div><h2 class="hx" aria-label="Got a boring job? Hand it over.">Got a boring job? <del>Keep it.</del> Hand it over.</h2>
-<p><a class="mail" href="mailto:kyle@skillmerc.com">kyle@skillmerc.com</a></p>
+<p><a class="mail" href="mailto:hello@skillmerc.com">hello@skillmerc.com</a></p>
 <p class="say">Questions, bugs, or a tool you wish existed. Every email gets read.</p></div>
 <div class="sig"><div><span class="lbl">Company</span><p>SKILLMERC (Pty) Ltd. <a href="/about/">About us</a></p></div><div><span class="lbl">Registration</span><p>${REG}</p></div><div><span class="lbl">Sells through</span><p>Chrome Web Store, Firefox Add-ons, WordPress.org, Atlassian Marketplace, Apify, AppSumo</p></div></div></div>
 </div></section>`;
@@ -752,7 +752,7 @@ export const signupBlock = (product, page) => { const n = SU_NAMES[product], id 
 
 function homePage(rel, title, desc, body) {
   const org = ld({ '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Organization', '@id': BASE + '/#org', name: 'SKILLMERC', legalName: 'SKILLMERC (Pty) Ltd', url: BASE + '/', email: 'kyle@skillmerc.com', logo: BASE + '/assets/touch.png', address: { '@type': 'PostalAddress', addressCountry: 'ZA' }, sameAs: ['https://profiles.wordpress.org/skillmerc/', 'https://apify.com/skillmerc', 'https://www.youtube.com/@skillmerc', 'https://github.com/skillmerc'] },
+    { '@type': 'Organization', '@id': BASE + '/#org', name: 'SKILLMERC', legalName: 'SKILLMERC (Pty) Ltd', url: BASE + '/', email: 'hello@skillmerc.com', logo: BASE + '/assets/touch.png', address: { '@type': 'PostalAddress', addressCountry: 'ZA' }, sameAs: ['https://profiles.wordpress.org/skillmerc/', 'https://apify.com/skillmerc', 'https://www.youtube.com/@skillmerc', 'https://github.com/skillmerc'] },
     { '@type': 'WebSite', '@id': BASE + '/#site', url: BASE + '/', name: 'SKILLMERC', publisher: { '@id': BASE + '/#org' } }] });
   return `${head({ title, desc, url: BASE + '/', extra: org })}<body class="home">${bfcmBar('index.html')}${navHtml()}<main id="main">${nod(body)}<section class="su-band" aria-label="Email updates"><div class="wrap">${signupBlock('all', '/')}</div></section></main>${footHtml()}${scripts()}</body></html>`;
 }
