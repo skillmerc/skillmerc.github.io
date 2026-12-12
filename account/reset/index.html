@@ -1,7 +1,9 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="connect-src https://api.skillmerc.com; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your SKILLMERC password</title><meta name="description" content="Reset the password of your SKILLMERC account, or set one the first time you sign in to Pro."><link rel="canonical" href="https://skillmerc.com/account/reset/"><meta property="og:type" content="website"><meta property="og:site_name" content="SKILLMERC"><meta property="og:title" content="Your SKILLMERC password"><meta property="og:description" content="Reset the password of your SKILLMERC account, or set one the first time you sign in to Pro."><meta property="og:url" content="https://skillmerc.com/account/reset/"><meta property="og:image" content="https://skillmerc.com/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0c0e"><meta name="color-scheme" content="dark"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/touch.png"><link rel="preload" href="/assets/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css?v=6b2f8954"></head><body class="doc-page"><a class="skip" href="#main">Skip to content</a><header class="nav"><div class="wrap nav-in"><a class="brand" href="/" aria-label="SKILLMERC home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f26a1b"/><stop offset="1" stop-color="#ffb02e"/></linearGradient><mask id="lg-m"><rect width="32" height="32" fill="#fff"/><circle cx="24.6" cy="7.9" r="7" fill="#000"/></mask></defs><circle cx="13.6" cy="18.2" r="11.8" fill="currentColor" mask="url(#lg-m)"/><circle cx="24.6" cy="7.9" r="5.1" fill="url(#lg-g)"/></svg><span>SKILLMERC</span></a><nav class="nav-links" aria-label="Main"><a href="/#kit">Tools</a><a href="/store/">Store</a><a href="/guides/">Guides</a><a href="/about/">About</a><a class="boxed" href="/support/">Contact</a></nav><button class="kbtn" type="button" data-k aria-label="Search tools and guides"><svg class="ki" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 3.5 3.5"/></svg><span>Search</span><kbd>&#8984;K</kbd></button><button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div></header><main id="main"><header class="band"><div class="wrap"><ol class="crumbs"><li><a href="/">Home</a></li><li><span aria-current="page">Your SKILLMERC password</span></li></ol><h1>Your SKILLMERC password</h1></div></header><div class="wrap doc-grid"><article class="prose" data-toc>
 <!-- Task 2941 (ACCOUNTS-SPEC section 5.3, 5.4 and F11): reset and first-time password page. gen.mjs strips every other script from this page
      (no site.js stats beacon) and adds a meta CSP. The token is read from the fragment and cleared with history.replaceState before any request.
-     Answer words: spec 5.3 (reset sentence), 5.2 and 9 (limits), 3 (password rules). Messages are written with textContent only. -->
+     Answer words: spec 5.3 (reset sentence), 5.2 and 9 (limits), 3 (password rules). Messages are written with textContent only.
+     Task 3262: ?product=<key> (one of the apps gen.mjs lists in APPS) names the app the buyer came from. It goes with the link request, and after a
+     password is saved the page links the apps the account holds (the products list the server answers), that one first. Nothing known: a neutral line. -->
 <style>
 /* Task 2941: account forms, copied from the redeem form (task 1833) on product kit v1 (brand/kit/kit.css: card, field, label, hint, input, primary button, error notice, focus ring).
    Values are the kit's dark roles from brand/kit/tokens.css. skillmerc.com is dark only (meta color-scheme dark), so the form keeps the dark
@@ -67,15 +69,27 @@
 </ul>
 <script id="acct-js">
 (function(){
-  var API='https://api.skillmerc.com/api/account/', APP="https://rowrecipe.skillmerc.com/app/";
+  var API='https://api.skillmerc.com/api/account/', APPS={"rowrecipe":{"name":"Rowrecipe","url":"https://rowrecipe.skillmerc.com/app/"},"folderstamp":{"name":"Folderstamp","url":"https://folderstamp.skillmerc.com/app/"},"tagsheet":{"name":"Tagsheet","url":"https://tagsheet.skillmerc.com/app/"},"pagewend":{"name":"Pagewend","url":"https://pagewend.skillmerc.com/app/"}};
+  function known(k){ return typeof k==='string'&&Object.prototype.hasOwnProperty.call(APPS,k); }
+  var q=/^\?(?:[^#]*&)?product=([a-z]{1,40})(?:&|$)/.exec(location.search), want=q&&known(q[1])?q[1]:null;
   var token=null, h=location.hash, m=/^#t=([A-Za-z0-9_-]{16,200})$/.exec(h);
-  if(h){ history.replaceState(null,'',location.pathname); }
+  if(h||location.search){ history.replaceState(null,'',location.pathname); }
   if(m){ token=m[1]; }
   var ask=document.getElementById('acct-ask'), set=document.getElementById('acct-set'), lead=document.getElementById('acct-lead');
   function say(el,t,kind){ el.textContent=t; el.removeAttribute('data-error'); el.removeAttribute('data-ok'); if(kind) el.setAttribute('data-'+kind,'1'); }
   function post(path,body){ return fetch(API+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'}).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j.status=r.status; return j; }); }); }
   var DOWN='Could not reach our server just now. Try again in a minute, or email hello@skillmerc.com.';
   var RATE='Too many tries. Wait 15 minutes.';
+  function link(k){ var a=document.createElement('a'); a.href=APPS[k].url; a.textContent='Open '+APPS[k].name; return a; }
+  function done(got){
+    var held=[], i, k; if(Object.prototype.toString.call(got)==='[object Array]'){ for(i=0;i<got.length;i++){ k=got[i]; if(known(k)&&held.indexOf(k)<0) held.push(k); } }
+    var list=want&&(!held.length||held.indexOf(want)>=0)?[want]:[]; for(i=0;i<held.length;i++){ if(held[i]!==want) list.push(held[i]); }
+    if(!list.length){ var home=document.createElement('a'); home.href='/'; home.textContent='See all SKILLMERC tools'; lead.appendChild(document.createTextNode('Password saved. Open the app you bought and sign in there. ')); lead.appendChild(home); lead.appendChild(document.createTextNode('.')); return; }
+    if(list.length===1){ lead.appendChild(document.createTextNode('Password saved. ')); lead.appendChild(link(list[0])); lead.appendChild(document.createTextNode(' and sign in.')); return; }
+    lead.appendChild(document.createTextNode('Password saved. Sign in to any app your account holds: '));
+    for(i=0;i<list.length;i++){ if(i) lead.appendChild(document.createTextNode(', ')); lead.appendChild(link(list[i])); }
+    lead.appendChild(document.createTextNode('.'));
+  }
   if(token){
     ask.hidden=true; set.hidden=false; lead.textContent='Choose a new password for your SKILLMERC account.';
     var pw=document.getElementById('ac-new'), sm=document.getElementById('ac-set-msg'), show=document.getElementById('ac-show'), hint=sm.textContent, busy=false;
@@ -87,7 +101,7 @@
       busy=true; say(sm,'Saving...');
       post('reset/confirm',{token:token,password:p}).then(function(j){
         busy=false;
-        if(j.ok){ token=null; pw.value=''; set.hidden=true; lead.textContent=''; var a=document.createElement('a'); a.href=APP; a.textContent='Open Rowrecipe'; lead.appendChild(document.createTextNode('Password saved. ')); lead.appendChild(a); lead.appendChild(document.createTextNode(' and sign in.')); return; }
+        if(j.ok){ token=null; pw.value=''; set.hidden=true; lead.textContent=''; done(j.products); return; }
         if(j.status===400&&j.error==='password'){ say(sm,'Choose another password: 10 to 128 characters, not your email and not a common password.','error'); pw.setAttribute('aria-invalid','true'); pw.focus(); return; }
         if(j.status===400){ token=null; set.hidden=true; ask.hidden=false; lead.textContent='This link has ended or was already used. Ask for a new one below.'; return; }
         if(j.status===429){ say(sm,RATE,'error'); return; }
@@ -101,7 +115,8 @@
       e.preventDefault(); if(abusy) return;
       var v=em.value.trim(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ say(am,'Type the email you used for Pro.','error'); em.setAttribute('aria-invalid','true'); em.focus(); return; }
       abusy=true; say(am,'Sending...');
-      post('reset',{email:v,product:'rowrecipe',website:ask.website.value}).then(function(j){
+      var body={email:v,website:ask.website.value}; if(want) body.product=want;
+      post('reset',body).then(function(j){
         abusy=false;
         if(j.status===200){ say(am,'If that email has a SKILLMERC account, a link is on its way. It works for 30 minutes. No mail in 10 minutes? Email hello@skillmerc.com.','ok'); return; }
         if(j.status===429){ say(am,RATE,'error'); return; }
