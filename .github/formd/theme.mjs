@@ -351,13 +351,14 @@ const PDF_ON_CHROME = TK311_SW.pdfOnChrome === true || process.env.SITE_SWITCH_P
 // blurstayNextUp: one row under "Next up, in store review" on the homepage (agents/site.md: tools in a store's review are listed once, there).
 // Task 3220: blurstayFiled (SITE_SWITCH_BLURSTAY_FILED=1 for a scratch build): set true by HQ the day Blurstay is filed in both stores. Off: the waiting line says
 // Blurstay is not in the stores yet, and "Pro is not on sale yet."; on: it says "in review" and "Pro goes on sale with the store listing.".
+// Task 3250 (REVIEW-3250 fix 1): once either store lists the paid build, the Pro line says "Pro is sold inside Blurstay: press Get Pro on its options page."
 // Only the /blurstay/ page reads it. No date and no promise while it is off (company/store-gate.md, the words rule).
 // BLURSTAY_STORE holds the listing addresses: set each one the day that listing is live. gen.mjs refuses a build whose committed switch is on with an empty address.
 const bsOn = (k, env) => TK311_SW[k] === true || process.env[env] === '1';
-const BLURSTAY_STORE = { chrome: '', firefox: '' };
+const BLURSTAY_STORE = { chrome: 'https://chromewebstore.google.com/detail/blurstay-blur-private-inf/akgkkocknpjncikepolmaabelhggfoji', firefox: '' };
 const bsUrl = (k) => BLURSTAY_STORE[k] || (TK311_SW[k === 'chrome' ? 'blurstayOnChrome' : 'blurstayOnFirefox'] === true ? '' : `https://skillmerc.invalid/scratch-build-only/${k}`);
 // Task 3220: the Pro line while Pro is not on sale (the header and the Free and Pro section, gen.mjs), by blurstayFiled.
-export const BLURSTAY_PRO_WAIT = () => BLURSTAY.filed ? 'Pro goes on sale with the store listing.' : 'Pro is not on sale yet.';
+export const BLURSTAY_PRO_WAIT = () => (BLURSTAY.chrome || BLURSTAY.firefox) ? 'Pro is sold inside Blurstay: press Get Pro on its options page.' : BLURSTAY.filed ? 'Pro goes on sale with the store listing.' : 'Pro is not on sale yet.';
 export const BLURSTAY = { chrome: bsOn('blurstayOnChrome', 'SITE_SWITCH_BLURSTAY_ON_CHROME'), firefox: bsOn('blurstayOnFirefox', 'SITE_SWITCH_BLURSTAY_ON_FIREFOX'), pro: bsOn('blurstayProOnSale', 'SITE_SWITCH_BLURSTAY_PRO_ON_SALE'), nextUp: bsOn('blurstayNextUp', 'SITE_SWITCH_BLURSTAY_NEXT_UP'), filed: bsOn('blurstayFiled', 'SITE_SWITCH_BLURSTAY_FILED'), url: bsUrl };
 const TK311_GALLERY = TK311_ON && TK311_SW.tk311gallery !== false && process.env.SITE_SWITCH_TK311GALLERY !== '0';
 const TK311_DIR = path.join(HERE, 'static/assets/shots/threadkeep-311');

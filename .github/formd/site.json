@@ -22,7 +22,7 @@
   "changekeepRedeem": true,
   "accounts": true,
   "pdfOnChrome": true,
-  "blurstayOnChrome": false,
+  "blurstayOnChrome": true,
   "blurstayOnFirefox": false,
   "blurstayProOnSale": false,
   "blurstayNextUp": false,
