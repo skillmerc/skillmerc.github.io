@@ -468,8 +468,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .kbtn{border:0;padding:10px}
   .kbtn kbd,.kbtn span{display:none}
   .kbtn::before{content:"";width:16px;height:16px;border:1.5px solid currentColor;border-radius:50%;box-shadow:5px 5px 0 -4px currentColor}
-  .nav-links{position:fixed;inset:calc(var(--nav) + 8px) 10px auto;background:#101013;border:1px solid var(--line2);border-radius:16px;flex-direction:column;align-items:stretch;gap:0;padding:8px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .25s var(--ease);margin:0}
-  .nav.open .nav-links{opacity:1;transform:none;pointer-events:auto}
+  .nav-links{position:fixed;inset:calc(var(--nav) + 8px) 10px auto;background:#101013;border:1px solid var(--line2);border-radius:16px;flex-direction:column;align-items:stretch;gap:0;padding:8px;transform:translateY(-8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,transform .25s var(--ease),visibility 0s .25s;margin:0}
+  .nav.open .nav-links{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:0s}
   .nav-links a{font-size:19px;padding:17px 14px}
   .nav-links .boxed{margin:8px 0 0;text-align:center}
   .hero{min-height:0;display:block;padding-bottom:0}
