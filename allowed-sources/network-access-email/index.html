@@ -6,10 +6,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src https://api.skillmerc.com; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>I got Shopify's network access email: what do I do?</title>
-<meta name="description" content="Declare your app's outside servers in allowed_sources, or an empty list, and deploy before 8 Dec 2026. Public apps without it are delisted on 1 Jan 2027.">
+<meta name="description" content="Put servers in allowed_sources, or an empty list, and deploy. Since 8 Dec 2026 deploys without it fail. Public apps without it are delisted 1 Jan 2027.">
 <link rel="canonical" href="https://skillmerc.com/allowed-sources/network-access-email/">
 <meta property="og:title" content="I got Shopify's network access email: what do I do?">
-<meta property="og:description" content="Declare your app's outside servers in allowed_sources, or an empty list, and deploy before 8 Dec 2026. Public apps without it are delisted on 1 Jan 2027.">
+<meta property="og:description" content="Put servers in allowed_sources, or an empty list, and deploy. Since 8 Dec 2026 deploys without it fail. Public apps without it are delisted 1 Jan 2027.">
 <meta property="og:url" content="https://skillmerc.com/allowed-sources/network-access-email/">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="../vendor/kit/tokens.css">
@@ -23,7 +23,7 @@
   <main class="sk-app__main ws-main">
 <article class="an-page" aria-labelledby="an-h1">
 <h1 class="ws-title an-h1" id="an-h1">I got Shopify's network access email: what do I do?</h1>
-<p>Declare the outside servers that your app's online store code uses in <code>allowed_sources</code>, or an empty list if it uses none, and deploy a new version before 8 December 2026. Developers on Shopify's forum say the email arrived on the evening of 30 November.</p>
+<p>Declare the outside servers that your app's online store code uses in <code>allowed_sources</code>, or an empty list if it uses none, and deploy. Since 8 December 2026 deploys without it fail. Developers on Shopify's forum say the email arrived on the evening of 30 November.</p>
 <h2>Shopify's words</h2>
 <blockquote><p>"December 8, 2026: Shopify rejects deploys and Shopify App Store submissions. Merchants see a warning in the Shopify admin. Existing app versions keep working."</p><p>"January 1, 2027: Shopify delists apps from the Shopify App Store and blocks new installs. Existing installs keep working."</p></blockquote>
 <p class="an-src">Source: <a class="as-link" href="https://shopify.dev/changelog/posts/network-access-declarations-are-now-required-for-apps-that-run-on-the-online-store" rel="noopener">Shopify changelog, 19 Nov 2026</a>, read 2 Dec 2026. These dates are for public apps. Custom apps installed outside your organization have deploys rejected on 8 December and installs outside it blocked on 1 January.</p>
