@@ -23,13 +23,14 @@
   "accounts": true,
   "pdfOnChrome": true,
   "blurstayOnChrome": true,
-  "blurstayOnFirefox": false,
+  "blurstayOnFirefox": true,
   "blurstayProOnSale": false,
   "blurstayNextUp": false,
   "blurstayFiled": true
  },
  "ownRepoHome": {
   "folderstamp": "https://folderstamp.skillmerc.com",
-  "tagsheet": "https://tagsheet.skillmerc.com"
+  "tagsheet": "https://tagsheet.skillmerc.com",
+  "pagewend": "https://pagewend.skillmerc.com"
  }
 }
