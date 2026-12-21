@@ -235,14 +235,14 @@ const shotSrc = (s) => s.p || `/assets/shots/${s.f}`;
 
 // ---------- shared chrome ----------
 // Product marks for page heads (task 2537): Rowrecipe and Form D main pages. Apify actor pages are picked in page().
-const PMARK = { rowrecipe: 'rowrecipe-mark.svg', 'form-d': 'form-d.svg', blurstay: 'blurstay.png' };
+const PMARK = { rowrecipe: 'rowrecipe-mark.svg', 'form-d': 'form-d.svg', blurstay: 'blurstay.png', 'copy-css': 'copy-css.png' }; // copy-css: task 3428, the add-on's icon128.png beside the hub h1
 // Task 3220 (Design Director, DESIGN-1.0.0-2.md brand fix 1): the Blurstay icon also heads its privacy page (only Blurstay's; the other privacy pages are unchanged).
 // blurstay.png is the add-on's src/icons/icon128.png (128 px: 40 px in the hero and 48 px on the privacy page, so sharp at 2x).
 const PMARK_PRIV = { blurstay: 'blurstay.png' };
 // Task 2714: each product page shows the product's own mark as its tab icon (the same files the store cards use). Only the product page itself, not its help pages. Threadkeep follows the store card: threadkeep-311.png while switches.json tk311 is on (review 2738).
-const PICON = { blurstay: '/assets/store/blurstay.png', rowrecipe: '/assets/store/rowrecipe-mark.svg', 'list-table-scraper': '/assets/store/list-table.png', threadkeep: '/assets/store/threadkeep.png', changekeep: '/assets/store/changekeep.svg', 'sa-shipping-woocommerce': '/assets/store/shipping.png' };
+const PICON = { blurstay: '/assets/store/blurstay.png', rowrecipe: '/assets/store/rowrecipe-mark.svg', 'list-table-scraper': '/assets/store/list-table.png', threadkeep: '/assets/store/threadkeep.png', changekeep: '/assets/store/changekeep.svg', 'sa-shipping-woocommerce': '/assets/store/shipping.png', 'copy-css': '/assets/store/copy-css.png' }; // copy-css: the add-on's src/icons/icon128.png (task 3403)
 // Product pages with their own share image (launch-check share-image-own). Path under /assets/og/, 1200x630.
-const POG = { blurstay: '/assets/og/blurstay.png', 'list-table-scraper': '/assets/og/list-table-scraper.png', 'rowrecipe': '/assets/og/rowrecipe.png', threadkeep: '/assets/og/threadkeep.png' };
+const POG = { blurstay: '/assets/og/blurstay.png', 'list-table-scraper': '/assets/og/list-table-scraper.png', 'rowrecipe': '/assets/og/rowrecipe.png', threadkeep: '/assets/og/threadkeep.png', 'copy-css': '/assets/og/copy-css.png' }; // copy-css: task 3428, kit share card from store picture 1 (REVIEW-ASK-3192.md script, copy as ventures/browser-extensions/copy-css/store/shots-src/make-og.py)
 // Task 3233: threadkeep.png is the kit share card drawn from the real 3.1.1 store picture 2 (the library), script and inputs in site/REVIEW-ASK-3233.md.
 const head = ({ title, desc, url, extra = '', icon = '', og = '' }) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><meta property="og:type" content="website"><meta property="og:site_name" content="SKILLMERC"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}${og || '/assets/og.jpg'}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0c0e"><meta name="color-scheme" content="dark"><link rel="icon" href="${icon || '/favicon.svg'}" type="${/\.png$/.test(icon) ? 'image/png' : 'image/svg+xml'}"><link rel="apple-touch-icon" href="/assets/touch.png"><link rel="preload" href="/assets/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css?v=${ver()}"><script>document.documentElement.classList.add('js')</script>${extra}</head>`;
 // SKILLMERC Store (task 2410): the Store link in the header and the footer, only with switches.json "store2410" on (or SITE_SWITCH_STORE2410=1 for a scratch test build).
@@ -402,6 +402,34 @@ HUBS['decision-log-confluence'] = { cat: 'more', name: 'Decision Keeper for Conf
   // crumb: the breadcrumb keeps the name; the h1 (blurstay.md) is the promise and too long for it.
   if (!c && !f) HUBS.blurstay.noOffer = true;
   if (c && f) HUBS.blurstay.hubAlt = ['Add to Firefox, free', BLURSTAY.url('firefox')]; }
+// Task 3428: Pastestyle (ventures/browser-extensions/copy-css) as a hub page like /blurstay/. Four switches in switches.json (or SITE_SWITCH_<NAME>=1 for a scratch build), all false until their day:
+// copyCssOnChrome / copyCssOnFirefox: that store's button in the header (set PASTESTYLE_STORE first; gen.mjs refuses a switch on with an empty address).
+// copyCssProOnSale: the Get Pro button in Free and Pro (shift ruling 16 Dec: no money taken before anything can be installed). copyCssFiled: the waiting line says "in review".
+// Task 3493: AMO approved Pastestyle 1.0.0 on 21 Dec 2026 (api v5 status public, current_version 1.0.0, slug pastestyle). Chrome is not filed.
+const PASTESTYLE_STORE = { chrome: '', firefox: 'https://addons.mozilla.org/en-US/firefox/addon/pastestyle/' };
+const psUrl = (k) => PASTESTYLE_STORE[k] || (TK311_SW[k === 'chrome' ? 'copyCssOnChrome' : 'copyCssOnFirefox'] === true ? '' : `https://skillmerc.invalid/scratch-build-only/${k}`);
+export const PASTESTYLE = { chrome: bsOn('copyCssOnChrome', 'SITE_SWITCH_COPY_CSS_ON_CHROME'), firefox: bsOn('copyCssOnFirefox', 'SITE_SWITCH_COPY_CSS_ON_FIREFOX'), pro: bsOn('copyCssProOnSale', 'SITE_SWITCH_COPY_CSS_PRO_ON_SALE'), filed: bsOn('copyCssFiled', 'SITE_SWITCH_COPY_CSS_FILED'), url: psUrl };
+export const PASTESTYLE_PRO_WAIT = () => (PASTESTYLE.chrome || PASTESTYLE.firefox) ? 'Pro is sold inside Pastestyle: open its options page and press Get Pro.' : PASTESTYLE.filed ? 'Pro goes on sale with the store listing.' : 'Pro is not on sale yet.';
+{ const c = PASTESTYLE.chrome, f = PASTESTYLE.firefox, filed = PASTESTYLE.filed;
+  const waitStore = !c && !f ? (filed ? 'Pastestyle is in review for Firefox Add-ons and not in the Chrome Web Store yet. This page gets its install buttons the day each store lists it.'
+      : 'Pastestyle is not in the Chrome Web Store or Firefox Add-ons yet. This page gets its install buttons the day each store lists it.')
+    // Task 3493 (REVIEW-3428 SHOULD 7): copyCssFiled is the AMO filing only (Chrome is full and not filed), so with Firefox listed the Chrome line never says "in review".
+    : !c ? 'Pastestyle is not in the Chrome Web Store yet. This page gets its Chrome button the day that store lists it.'
+    : !f ? (filed ? 'Pastestyle is in review for Firefox Add-ons.' : 'Pastestyle is not in Firefox Add-ons yet.') + ' This page gets its Firefox button the day that store lists it.' : '';
+  HUBS['copy-css'] = { cat: 'more', name: 'Pastestyle', hero: true, crumb: 'Pastestyle', whole: true,
+    tag: 'Point at it. <em>Paste its CSS.</em>', dcls: 'd2',
+    tale: 'Point at a button, a card or a heading on any website and click. Get the CSS that makes it look that way, with the browser\'s defaults taken out.',
+    who: 'For front-end developers and designers.',
+    say: 'Everything happens in your browser. Made by SKILLMERC.',
+    facts: ['Free CSS copy, unlimited', '*Pro USD 29 once'],
+    cta: [c ? ['Add to Chrome, free', PASTESTYLE.url('chrome'), 'up'] : null, f ? ['Add to Firefox, free', PASTESTYLE.url('firefox'), 'up'] : null, ['How it works', '#how', 'dn']].filter(Boolean),
+    wait: [waitStore, PASTESTYLE.pro ? '' : PASTESTYLE_PRO_WAIT()].filter(Boolean).join(' '),
+    hubPromo: 'Copy the CSS of any part of a web page, with the browser defaults taken out. Pro adds Tailwind classes and HTML plus CSS for a whole section.',
+    dockSub: 'Copy CSS from any website',
+    img: { src: '/copy-css/2-css-tab.jpg', w: 1280, h: 800, alt: 'Pastestyle on a pricing page: the Book a demo button is outlined and picked, and the panel\'s CSS tab shows its CSS with the browser\'s defaults taken out, then the text styles it inherits, and a Copy CSS button.', cap: 'A button picked, its clean CSS ready to copy (free).' },
+    shotsLine: 'The real Pastestyle panel, on a pricing page we made for these pictures. Click one to enlarge.' };
+  if (!c && !f) HUBS['copy-css'].noOffer = true;
+  if (c && f) HUBS['copy-css'].hubAlt = ['Add to Firefox, free', PASTESTYLE.url('firefox')]; }
 function docPage(rel, title, desc, body) {
   const url = BASE + '/' + rel.replace(/index\.html$/, '');
   const segs = rel.replace(/\/?index\.html$/, '').split('/').filter(Boolean);
@@ -451,7 +479,7 @@ function docPage(rel, title, desc, body) {
   // Task 3046: no dock on deal-code redeem pages. At 320 px it cut the name and covered the steps under the key (REVIEW-3029 Shots).
   const dock = !offer || rel.endsWith('/redeem/index.html') ? '' : alt ? `<div class="dock dock2" data-dock><b>${esc(hub.name)}${hub.dockSub ? `<small style="display:block;font-size:12px;font-weight:450;opacity:.7;margin-top:3px">${esc(hub.dockSub)}</small>` : ''}</b><a href="${offer[2]}" rel="noopener" aria-label="${esc(offer[1])}"><span>${esc(short(offer[1]))} ${ARROW_UP}</span></a><a href="${alt[1]}" rel="noopener" aria-label="${esc(alt[0])}"><span>${esc(short(alt[0]))} ${ARROW_UP}</span></a></div>` : `<a class="dock" href="${offer[2]}"${ext ? ' rel="noopener"' : ''} data-dock><b>${esc(hub.name)}</b><span>${esc(offer[1])} ${ext ? ARROW_UP : ARROW}</span></a>`;
   const shots = isHub ? (segs[0] === 'threadkeep' && TK311_ON ? tk311Gallery() : (SHOTS[segs[0]] || []).map(s => s.capWait && !PDF_ON_CHROME ? { ...s, cap: s.capWait } : s)) : [];
-  const gallery = shots.length ? `<section class="shots"><div class="wrap"><div class="shots-head"><h2 class="hx">See it working.</h2><span class="typed">${shots.length} real screenshots. Click one to enlarge.</span></div><div class="${hub.whole ? 'shot-grid' : 'strip'}">${shots.map((s, i) => `<figure class="shot"${hub.whole && i === 0 ? ' style="grid-column:1/-1;justify-self:center;width:min(100%,760px)"' : ''}><a href="${shotSrc(s)}" data-zoom aria-label="Enlarge screenshot ${i + 1}${s.cap ? ': ' + esc(s.cap) : ''}"${hub.whole ? ' style="display:block;cursor:zoom-in;border-radius:10px;overflow:hidden"' : ''}><img src="${shotSrc(s)}" alt="${esc(s.alt || s.cap || hub.name)}"${s.w ? ` width="${s.w}" height="${s.h}"` : ''}${hub.whole ? ' style="display:block"' : s.pos ? ` style="object-position:${esc(s.pos)}"` : ''} loading="lazy" decoding="async"></a>${s.cap ? `<figcaption><b>${String(i + 1).padStart(2, '0')}</b>${esc(s.cap)}</figcaption>` : ''}</figure>`).join('')}</div></div></section>` : '';
+  const gallery = shots.length ? `<section class="shots"><div class="wrap"><div class="shots-head"><h2 class="hx">See it working.</h2><span class="typed">${hub.shotsLine || `${shots.length} real screenshots. Click one to enlarge.`}</span></div><div class="${hub.whole ? 'shot-grid' : 'strip'}">${shots.map((s, i) => `<figure class="shot"${hub.whole && i === 0 ? ' style="grid-column:1/-1;justify-self:center;width:min(100%,760px)"' : ''}><a href="${shotSrc(s)}" data-zoom aria-label="Enlarge screenshot ${i + 1}${s.cap ? ': ' + esc(s.cap) : ''}"${hub.whole ? ' style="display:block;cursor:zoom-in;border-radius:10px;overflow:hidden"' : ''}><img src="${shotSrc(s)}" alt="${esc(s.alt || s.cap || hub.name)}"${s.w ? ` width="${s.w}" height="${s.h}"` : ''}${hub.whole ? ' style="display:block"' : s.pos ? ` style="object-position:${esc(s.pos)}"` : ''} loading="lazy" decoding="async"></a>${s.cap ? `<figcaption><b>${String(i + 1).padStart(2, '0')}</b>${esc(s.cap)}</figcaption>` : ''}</figure>`).join('')}</div></div></section>` : '';
   const pick = CARDS.filter(c => c.k !== segs[0]).slice(0, 3);
   const crewLine = '';
   const more = `<section class="more"><div class="wrap">${crewLine}<div class="more-head"><h2 class="hx">More from SKILLMERC.</h2><a class="tlink" href="/#kit">All tools ${ARROW}</a></div><div class="tcards">${pick.map(tcard).join('')}</div></div></section>`;

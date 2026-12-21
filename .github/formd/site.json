@@ -26,7 +26,12 @@
   "blurstayOnFirefox": true,
   "blurstayProOnSale": false,
   "blurstayNextUp": false,
-  "blurstayFiled": true
+  "blurstayFiled": true,
+  "copyCssLanding": true,
+  "copyCssOnChrome": false,
+  "copyCssOnFirefox": true,
+  "copyCssProOnSale": true,
+  "copyCssFiled": true
  },
  "ownRepoHome": {
   "folderstamp": "https://folderstamp.skillmerc.com",
