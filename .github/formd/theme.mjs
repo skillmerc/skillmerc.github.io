@@ -188,11 +188,12 @@ const PLIST = ({ nData, minPrice }) => [
     ['301', 'Keep a risk register and heat map in each Jira project', 'Riskwell for Jira', '<b>Free</b> for up to 10 users, then up to USD 0.97 a user a month', 'live', 'Live', '/riskwell/'],
     ['302', 'Write decisions down where the team already works', 'Decision Keeper for Confluence', '30-day free trial, then from USD 6.70 a month', 'live', 'Live', '/decision-keeper/'],
     ['303', 'Ask for proof before a Jira work item ships', 'Ship Rules for Jira', '<b>Free</b> for up to 10 users, then up to USD 0.97 a user a month', 'live', 'Live', '/ship-rules/']]],
-  ['Browser', '4 add-ons', [
+  ['Browser', '5 add-ons', [
     ['401', 'Turn any web table or list into Excel', 'List & Table Scraper for Firefox and Chrome', '<b>Free.</b> Pro from USD 4 a month', 'live', 'Live', '/list-table-scraper/'],
     ['402', 'Save, search and export your AI chats', 'Threadkeep for Firefox and Chrome', '<b>Free.</b> Pro from USD 4.99 a month', 'live', 'Live', '/threadkeep/'],
     ['403', 'Get an alert when part of a web page changes', 'Changekeep for Firefox', '<b>Free.</b> Pro from USD 3.99 a month', 'live', 'Live', '/changekeep/'],
-    ['404', 'Blur private details before you share your screen', 'Blurstay for Chrome and Firefox', '<b>Free</b> on 1 site. Pro USD 19 once', 'live', 'Live', '/blurstay/']]],
+    ['404', 'Blur private details before you share your screen', 'Blurstay for Chrome and Firefox', '<b>Free</b> on 1 site. Pro USD 19 once', 'live', 'Live', '/blurstay/'],
+    ['405', 'Copy the CSS of any part of a web page', 'Pastestyle for Firefox', '<b>Free.</b> Pro USD 29 once', 'live', 'Live', '/copy-css/']]],
   ['Public data', 'Apify, plus 1 free list', [
     ['501', 'Pull company filings, funding rounds and listings into a sheet', 'Data tools on Apify', minPrice != null ? `From USD ${minPrice} per 1,000 rows` : 'Pay per result', 'live', 'Live', '#data'],
     ['502', 'See which companies raised money this week', 'SEC Form D filings, updated daily', '<b>Free</b>', 'live', 'Live', '/form-d/']]],
