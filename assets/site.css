@@ -1588,3 +1588,11 @@ body{background:linear-gradient(180deg,#101114 0,var(--bg) 420px) var(--bg)}
 .hub-grid.lt-hero .row-ctas{order:1;margin-top:18px}
 .hub-grid.lt-hero .facts{order:2;margin-top:18px}
 }
+/* task 3537 (22 Dec 2026): desktop homepage was 5.02 screens in Chromium at 1440x900 (limit 5, site-browsers run 51070528509).
+   Desktop and laptop only (681px and wider; phones keep their own spacing): a little less air above each homepage section,
+   the contact block and the footer. No content is hidden or removed. */
+@media (min-width:681px){
+  .home .sec{padding-top:clamp(36px,3.4vw,50px)}
+  .home .contact{padding-top:clamp(34px,3.2vw,46px)}
+  .home .foot{padding-top:clamp(30px,2.8vw,40px)}
+}
