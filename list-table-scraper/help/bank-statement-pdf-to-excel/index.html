@@ -40,7 +40,7 @@
 </code></pre>
 <p>It&#39;s for amounts written with a decimal point, like <code>1 250.00</code>.</p>
 <h2>Step 4: Make the dates real dates</h2>
-<p><strong>Full dates</strong> like <code>03 Dec 2026</code> or <code>2026-12-03</code> become dates in List &amp; Table&#39;s Excel file. A date like <code>03/12/2026</code> becomes a date only when the column itself shows which is the day and which the month (a day above 12 somewhere in it). Otherwise it stays text rather than risk swapping 3 December into 12 March. When it keeps a date column as text for that reason, the page says so after the download: &quot;day and month order unclear&quot;.</p>
+<p><strong>Full dates</strong> like <code>03 Dec 2026</code> or <code>2026-12-03</code> become dates in List &amp; Table&#39;s Excel file. In a PDF, a date like <code>03/12/2026</code> becomes a date when its column shows which is the day and which the month (a day above 12 somewhere in it), or when another date column of the same table shows it. Otherwise it stays text rather than risk swapping 3 December into 12 March. When it keeps a date column as text for that reason, the page says so after the download: &quot;day and month order unclear&quot;.</p>
 <p><strong>Dates with no year</strong> (<code>03 Dec</code>) stay text, because there&#39;s no year to give them. Add one in a new column:</p>
 <pre><code>=DATEVALUE(A2&amp;&quot; 2026&quot;)
 </code></pre>
