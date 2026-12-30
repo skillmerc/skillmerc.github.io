@@ -1,0 +1,945 @@
+{
+  "format": "pagewend-book",
+  "version": 2,
+  "title": "Larkholt Home catalog",
+  "rtl": false,
+  "pages": [
+    {
+      "file": "pages/0001.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.0739,
+          "y": 0.8694,
+          "w": 0.4303,
+          "h": 0.0261,
+          "href": "https://example.com/larkholt/"
+        }
+      ],
+      "text": "Larkholt Home Homeware for every room. Autumn catalog. 32 pages. Prices in US dollars, delivery included. larkholt shop: example.com/larkholt"
+    },
+    {
+      "file": "pages/0002.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.0739,
+          "y": 0.1496,
+          "w": 0.8522,
+          "h": 0.0452,
+          "page": 4
+        },
+        {
+          "x": 0.0739,
+          "y": 0.2114,
+          "w": 0.8522,
+          "h": 0.0451,
+          "page": 8
+        },
+        {
+          "x": 0.0739,
+          "y": 0.2732,
+          "w": 0.8522,
+          "h": 0.0451,
+          "page": 12
+        },
+        {
+          "x": 0.0739,
+          "y": 0.3349,
+          "w": 0.8522,
+          "h": 0.0451,
+          "page": 16
+        },
+        {
+          "x": 0.0739,
+          "y": 0.3967,
+          "w": 0.8522,
+          "h": 0.0451,
+          "page": 20
+        },
+        {
+          "x": 0.0739,
+          "y": 0.4584,
+          "w": 0.8522,
+          "h": 0.0452,
+          "page": 24
+        },
+        {
+          "x": 0.0739,
+          "y": 0.5202,
+          "w": 0.8522,
+          "h": 0.0451,
+          "page": 28
+        },
+        {
+          "x": 0.0739,
+          "y": 0.5819,
+          "w": 0.8522,
+          "h": 0.0452,
+          "page": 29
+        },
+        {
+          "x": 0.0739,
+          "y": 0.6437,
+          "w": 0.8522,
+          "h": 0.0451,
+          "page": 30
+        },
+        {
+          "x": 0.0739,
+          "y": 0.7055,
+          "w": 0.8522,
+          "h": 0.0451,
+          "page": 31
+        }
+      ],
+      "text": "Inside Kitchen see page 4 Table see page 8 Living see page 12 Bedroom see page 16 Bath see page 20 Garden see page 24 Care guide see page 28 Gift cards see page 29 How to order see page 30 Index see page 31 Larkholt Home 2"
+    },
+    {
+      "file": "pages/0003.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.0739,
+          "y": 0.6888,
+          "w": 0.195,
+          "h": 0.0238,
+          "href": "mailto:orders@example.com"
+        },
+        {
+          "x": 0.0739,
+          "y": 0.7245,
+          "w": 0.4303,
+          "h": 0.0237,
+          "page": 4
+        }
+      ],
+      "text": "Made to be used We are a shop of everyday things: mugs you reach for first, towels that get softer, lamps that make a room warm. Everything here is on our website with more photos and sizes. Questions about an order? Write to orders@example.com. Write to us Start with the kitchen: see page 4 Larkholt Home 3"
+    },
+    {
+      "file": "pages/0004.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [],
+      "text": "Kitchen Things that earn their place by the stove. 6 things, pages 5 to 7 Larkholt Home 4"
+    },
+    {
+      "file": "pages/0005.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.5714,
+          "y": 0.2803,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/stoneware-mug"
+        },
+        {
+          "x": 0.5714,
+          "y": 0.7435,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/mixing-bowl"
+        }
+      ],
+      "text": "Stoneware mug $14 Kitchen / made to last Order on our website Mixing bowl $32 Kitchen / made to last Order on our website Larkholt Home 5"
+    },
+    {
+      "file": "pages/0006.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.5714,
+          "y": 0.2803,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/spice-jars-set-of-3"
+        },
+        {
+          "x": 0.5714,
+          "y": 0.7435,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/oak-spoon-set"
+        }
+      ],
+      "text": "Spice jars, set of 3 $24 Kitchen / made to last Order on our website Oak spoon set $18 Kitchen / made to last Order on our website Larkholt Home 6"
+    },
+    {
+      "file": "pages/0007.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.5714,
+          "y": 0.2803,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/linen-tea-towel"
+        },
+        {
+          "x": 0.5714,
+          "y": 0.7435,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/enamel-pot"
+        },
+        {
+          "x": 0.0739,
+          "y": 0.4869,
+          "w": 0.4807,
+          "h": 0.0238,
+          "page": 8
+        }
+      ],
+      "text": "Linen tea towel $12 Kitchen / cotton and linen Order on our website Enamel pot $46 Kitchen / made to last Order on our website Next: Table, see page 8 Larkholt Home 7"
+    },
+    {
+      "file": "pages/0008.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [],
+      "text": "Table Set it once, keep it for years. 6 things, pages 9 to 11 Larkholt Home 8"
+    },
+    {
+      "file": "pages/0009.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.5714,
+          "y": 0.2803,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/dinner-plate"
+        },
+        {
+          "x": 0.5714,
+          "y": 0.7435,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/water-carafe"
+        }
+      ],
+      "text": "Dinner plate $16 Table / made to last Order on our website Water carafe $28 Table / made to last Order on our website Larkholt Home 9"
+    },
+    {
+      "file": "pages/0010.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.5714,
+          "y": 0.2803,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/beeswax-candles-pair"
+        },
+        {
+          "x": 0.5714,
+          "y": 0.7435,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/napkins-set-of-4"
+        }
+      ],
+      "text": "Beeswax candles, pair $15 Table / made to last Order on our website Napkins, set of 4 $22 Table / cotton and linen Order on our website Larkholt Home 10"
+    },
+    {
+      "file": "pages/0011.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.5714,
+          "y": 0.2803,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/serving-board"
+        },
+        {
+          "x": 0.5714,
+          "y": 0.7435,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/glass-tumbler"
+        },
+        {
+          "x": 0.0739,
+          "y": 0.4869,
+          "w": 0.4807,
+          "h": 0.0238,
+          "page": 12
+        }
+      ],
+      "text": "Serving board $34 Table / made to last Order on our website Glass tumbler $9 Table / made to last Order on our website Next: Living, see page 12 Larkholt Home 11"
+    },
+    {
+      "file": "pages/0012.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [],
+      "text": "Living Soft light, good cushions, room to read. 6 things, pages 13 to 15 Larkholt Home 12"
+    },
+    {
+      "file": "pages/0013.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.5714,
+          "y": 0.2803,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/wool-cushion"
+        },
+        {
+          "x": 0.5714,
+          "y": 0.7435,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/floor-lamp"
+        }
+      ],
+      "text": "Wool cushion $38 Living / made to last Order on our website Floor lamp $129 Living / made to last Order on our website Larkholt Home 13"
+    },
+    {
+      "file": "pages/0014.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.5714,
+          "y": 0.2803,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/throw-blanket"
+        },
+        {
+          "x": 0.5714,
+          "y": 0.7435,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/fern-in-clay-pot"
+        }
+      ],
+      "text": "Throw blanket $74 Living / cotton and linen Order on our website Fern in clay pot $26 Living / made to last Order on our website Larkholt Home 14"
+    },
+    {
+      "file": "pages/0015.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.5714,
+          "y": 0.2803,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/side-table"
+        },
+        {
+          "x": 0.5714,
+          "y": 0.7435,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/bud-vase"
+        },
+        {
+          "x": 0.0739,
+          "y": 0.4869,
+          "w": 0.4807,
+          "h": 0.0238,
+          "page": 16
+        }
+      ],
+      "text": "Side table $89 Living / made to last Order on our website Bud vase $19 Living / made to last Order on our website Next: Bedroom, see page 16 Larkholt Home 15"
+    },
+    {
+      "file": "pages/0016.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [],
+      "text": "Bedroom Calm colours and cool cotton. 6 things, pages 17 to 19 Larkholt Home 16"
+    },
+    {
+      "file": "pages/0017.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.5714,
+          "y": 0.2803,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/cotton-duvet-cover"
+        },
+        {
+          "x": 0.5714,
+          "y": 0.7435,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/bedside-lamp"
+        }
+      ],
+      "text": "Cotton duvet cover $96 Bedroom / made to last Order on our website Bedside lamp $58 Bedroom / made to last Order on our website Larkholt Home 17"
+    },
+    {
+      "file": "pages/0018.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.5714,
+          "y": 0.2803,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/linen-pillowcases"
+        },
+        {
+          "x": 0.5714,
+          "y": 0.7435,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/wall-shelf"
+        }
+      ],
+      "text": "Linen pillowcases $34 Bedroom / made to last Order on our website Wall shelf $42 Bedroom / made to last Order on our website Larkholt Home 18"
+    },
+    {
+      "file": "pages/0019.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.5714,
+          "y": 0.2803,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/alarm-clock"
+        },
+        {
+          "x": 0.5714,
+          "y": 0.7435,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/storage-basket"
+        },
+        {
+          "x": 0.0739,
+          "y": 0.4869,
+          "w": 0.4807,
+          "h": 0.0238,
+          "page": 20
+        }
+      ],
+      "text": "Alarm clock $27 Bedroom / made to last Order on our website Storage basket $31 Bedroom / made to last Order on our website Next: Bath, see page 20 Larkholt Home 19"
+    },
+    {
+      "file": "pages/0020.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [],
+      "text": "Bath Thick towels and quiet mornings. 6 things, pages 21 to 23 Larkholt Home 20"
+    },
+    {
+      "file": "pages/0021.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.5714,
+          "y": 0.2803,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/bath-towel"
+        },
+        {
+          "x": 0.5714,
+          "y": 0.7435,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/soap-dish"
+        }
+      ],
+      "text": "Bath towel $29 Bath / cotton and linen Order on our website Soap dish $11 Bath / made to last Order on our website Larkholt Home 21"
+    },
+    {
+      "file": "pages/0022.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.5714,
+          "y": 0.2803,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/bath-mat"
+        },
+        {
+          "x": 0.5714,
+          "y": 0.7435,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/glass-bottle"
+        }
+      ],
+      "text": "Bath mat $36 Bath / made to last Order on our website Glass bottle $13 Bath / made to last Order on our website Larkholt Home 22"
+    },
+    {
+      "file": "pages/0023.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.5714,
+          "y": 0.2803,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/laundry-basket"
+        },
+        {
+          "x": 0.5714,
+          "y": 0.7435,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/hand-towels-pair"
+        },
+        {
+          "x": 0.0739,
+          "y": 0.4869,
+          "w": 0.4807,
+          "h": 0.0238,
+          "page": 24
+        }
+      ],
+      "text": "Laundry basket $44 Bath / made to last Order on our website Hand towels, pair $21 Bath / cotton and linen Order on our website Next: Garden, see page 24 Larkholt Home 23"
+    },
+    {
+      "file": "pages/0024.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [],
+      "text": "Garden For the step, the balcony and the bed. 6 things, pages 25 to 27 Larkholt Home 24"
+    },
+    {
+      "file": "pages/0025.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.5714,
+          "y": 0.2803,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/terracotta-pot"
+        },
+        {
+          "x": 0.5714,
+          "y": 0.7435,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/watering-can"
+        }
+      ],
+      "text": "Terracotta pot $17 Garden / made to last Order on our website Watering can $33 Garden / made to last Order on our website Larkholt Home 25"
+    },
+    {
+      "file": "pages/0026.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.5714,
+          "y": 0.2803,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/garden-stool"
+        },
+        {
+          "x": 0.5714,
+          "y": 0.7435,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/herb-trio"
+        }
+      ],
+      "text": "Garden stool $49 Garden / made to last Order on our website Herb trio $22 Garden / made to last Order on our website Larkholt Home 26"
+    },
+    {
+      "file": "pages/0027.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.5714,
+          "y": 0.2803,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/lantern"
+        },
+        {
+          "x": 0.5714,
+          "y": 0.7435,
+          "w": 0.2857,
+          "h": 0.0427,
+          "href": "https://example.com/larkholt/seed-tin"
+        },
+        {
+          "x": 0.0739,
+          "y": 0.4869,
+          "w": 0.4807,
+          "h": 0.0238,
+          "page": 28
+        }
+      ],
+      "text": "Lantern $39 Garden / made to last Order on our website Seed tin $8 Garden / made to last Order on our website Looking after it: see page 28 Larkholt Home 27"
+    },
+    {
+      "file": "pages/0028.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [],
+      "text": "Care guide Stoneware Dishwasher safe. Let it cool before cold water. Linen and cotton Wash at 40. Dry flat, it softens with every wash. Oak Hand wash. Oil it once a month. Enamel Warm water, no scouring pads. Terracotta Soak a new pot for an hour before planting. Larkholt Home 28"
+    },
+    {
+      "file": "pages/0029.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.2017,
+          "y": 0.4893,
+          "w": 0.3025,
+          "h": 0.0356,
+          "href": "https://example.com/larkholt/gift-cards"
+        }
+      ],
+      "text": "Gift card $25, $50 or $100. Sent by email. Buy a gift card Larkholt Home 29"
+    },
+    {
+      "file": "pages/0030.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.0807,
+          "y": 0.5012,
+          "w": 0.3697,
+          "h": 0.0475,
+          "href": "mailto:orders@example.com"
+        },
+        {
+          "x": 0.5042,
+          "y": 0.5012,
+          "w": 0.3361,
+          "h": 0.0475,
+          "href": "https://example.com/larkholt/"
+        }
+      ],
+      "text": "How to order 1 Find the thing you like in this book. 2 Press its \"Order on our website\" button. 3 Or write to orders@example.com with the names. Email orders@example.com Visit our shop Larkholt Home 30"
+    },
+    {
+      "file": "pages/0031.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.0739,
+          "y": 0.1354,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 19
+        },
+        {
+          "x": 0.0739,
+          "y": 0.1758,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 22
+        },
+        {
+          "x": 0.0739,
+          "y": 0.2162,
+          "w": 0.4101,
+          "h": 0.0308,
+          "page": 21
+        },
+        {
+          "x": 0.0739,
+          "y": 0.2565,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 17
+        },
+        {
+          "x": 0.0739,
+          "y": 0.2969,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 10
+        },
+        {
+          "x": 0.0739,
+          "y": 0.3373,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 15
+        },
+        {
+          "x": 0.0739,
+          "y": 0.3777,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 17
+        },
+        {
+          "x": 0.0739,
+          "y": 0.4181,
+          "w": 0.4101,
+          "h": 0.0308,
+          "page": 9
+        },
+        {
+          "x": 0.0739,
+          "y": 0.4584,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 7
+        },
+        {
+          "x": 0.0739,
+          "y": 0.4988,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 14
+        },
+        {
+          "x": 0.0739,
+          "y": 0.5392,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 13
+        },
+        {
+          "x": 0.0739,
+          "y": 0.5796,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 26
+        },
+        {
+          "x": 0.0739,
+          "y": 0.62,
+          "w": 0.4101,
+          "h": 0.0308,
+          "page": 22
+        },
+        {
+          "x": 0.0739,
+          "y": 0.6603,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 11
+        },
+        {
+          "x": 0.0739,
+          "y": 0.7007,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 23
+        },
+        {
+          "x": 0.0739,
+          "y": 0.7411,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 26
+        },
+        {
+          "x": 0.0739,
+          "y": 0.7815,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 27
+        },
+        {
+          "x": 0.0739,
+          "y": 0.8219,
+          "w": 0.4101,
+          "h": 0.0308,
+          "page": 23
+        },
+        {
+          "x": 0.5109,
+          "y": 0.1354,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 18
+        },
+        {
+          "x": 0.5109,
+          "y": 0.1758,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 7
+        },
+        {
+          "x": 0.5109,
+          "y": 0.2162,
+          "w": 0.4101,
+          "h": 0.0308,
+          "page": 5
+        },
+        {
+          "x": 0.5109,
+          "y": 0.2565,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 10
+        },
+        {
+          "x": 0.5109,
+          "y": 0.2969,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 6
+        },
+        {
+          "x": 0.5109,
+          "y": 0.3373,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 27
+        },
+        {
+          "x": 0.5109,
+          "y": 0.3777,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 11
+        },
+        {
+          "x": 0.5109,
+          "y": 0.4181,
+          "w": 0.4101,
+          "h": 0.0308,
+          "page": 15
+        },
+        {
+          "x": 0.5109,
+          "y": 0.4584,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 21
+        },
+        {
+          "x": 0.5109,
+          "y": 0.4988,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 6
+        },
+        {
+          "x": 0.5109,
+          "y": 0.5392,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 5
+        },
+        {
+          "x": 0.5109,
+          "y": 0.5796,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 19
+        },
+        {
+          "x": 0.5109,
+          "y": 0.62,
+          "w": 0.4101,
+          "h": 0.0308,
+          "page": 25
+        },
+        {
+          "x": 0.5109,
+          "y": 0.6603,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 14
+        },
+        {
+          "x": 0.5109,
+          "y": 0.7007,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 18
+        },
+        {
+          "x": 0.5109,
+          "y": 0.7411,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 9
+        },
+        {
+          "x": 0.5109,
+          "y": 0.7815,
+          "w": 0.4101,
+          "h": 0.0309,
+          "page": 25
+        },
+        {
+          "x": 0.5109,
+          "y": 0.8219,
+          "w": 0.4101,
+          "h": 0.0308,
+          "page": 13
+        }
+      ],
+      "text": "Index Alarm clock p. 19 Bath mat p. 22 Bath towel p. 21 Bedside lamp p. 17 Beeswax candles, pair p. 10 Bud vase p. 15 Cotton duvet cover p. 17 Dinner plate p. 9 Enamel pot p. 7 Fern in clay pot p. 14 Floor lamp p. 13 Garden stool p. 26 Glass bottle p. 22 Glass tumbler p. 11 Hand towels, pair p. 23 Herb trio p. 26 Lantern p. 27 Laundry basket p. 23 Linen pillowcases p. 18 Linen tea towel p. 7 Mixing bowl p. 5 Napkins, set of 4 p. 10 Oak spoon set p. 6 Seed tin p. 27 Serving board p. 11 Side table p. 15 Soap dish p. 21 Spice jars, set of 3 p. 6 Stoneware mug p. 5 Storage basket p. 19 Terracotta pot p. 25 Throw blanket p. 14 Wall shelf p. 18 Water carafe p. 9 Watering can p. 25 Wool cushion p. 13 Larkholt Home 31"
+    },
+    {
+      "file": "pages/0032.webp",
+      "width": 1131,
+      "height": 1600,
+      "links": [
+        {
+          "x": 0.0739,
+          "y": 0.6888,
+          "w": 0.3631,
+          "h": 0.0262,
+          "href": "https://example.com/larkholt/"
+        },
+        {
+          "x": 0.0739,
+          "y": 0.7197,
+          "w": 0.3631,
+          "h": 0.0261,
+          "href": "mailto:orders@example.com"
+        },
+        {
+          "x": 0.0739,
+          "y": 0.7696,
+          "w": 0.3967,
+          "h": 0.0261,
+          "page": 1
+        }
+      ],
+      "text": "Larkholt Home example.com/larkholt orders@example.com An invented shop, made by SKILLMERC to show a Pagewend book. Back to the start: see page 1"
+    }
+  ],
+  "dropped": [],
+  "look": {
+    "background": "#26262b",
+    "ink": "#f2f2f4",
+    "accent": "#c995f5",
+    "accentInk": "#1d1d22",
+    "backgroundImage": "",
+    "logo": ""
+  }
+}
