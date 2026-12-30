@@ -201,7 +201,7 @@ const PLIST = ({ nData, minPrice }) => [
     ['601', 'Combine your monthly files into one clean sheet', 'Rowrecipe, in your browser', '<b>Free.</b> Pro from USD 4 a month', 'live', 'Live', '/rowrecipe/'],
     ['602', 'Watermark every photo in a folder with your logo', 'Folderstamp, in your browser', '<b>Free.</b> Pro USD 39 once', 'live', 'Live', '/folderstamp/'],
     ['603', 'Turn a spreadsheet into QR label sheets that line up with your printer', 'Tagsheet, in your browser', '<b>Free.</b> Pro USD 39 once', 'live', 'Live', '/tagsheet/'],
-    ['604', 'Turn a PDF into a page-turn book you host yourself', 'Pagewend, in your browser', '<b>Free</b> for books up to 24 pages. Pro USD 29 once', 'live', 'Live', '/pagewend/']]],
+    ['604', 'Turn a PDF into a flipbook you own', 'Pagewend, in your browser', '<b>Free</b> for books up to 24 pages. Pro USD 49 once', 'live', 'Live', '/pagewend/']]],
 ];
 
 // ---------- orbs ----------
