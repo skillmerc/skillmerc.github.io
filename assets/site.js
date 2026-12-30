@@ -255,7 +255,7 @@ void main(){
     d.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a,button'); if (!a) return; const href = a.getAttribute('href') || a.getAttribute('data-yt') || ''; const ext = /^(https?:|mailto:)/.test(href) && !a.hasAttribute('data-yt') && !href.includes('//' + location.hostname);
       if (!ext && !a.matches('.feat a,.s3-hit,.btn,.cta,.promo,.dock,.prow,.tcard,.orb,.tlink,.tray a,.toc-list a,.opts2 button,.cc,.nx,.lead,.struck a,.yt button,[data-run],[data-out],[data-show],[data-chat-out],.v-save a,.v-go,.v-more,.v-name,.v-card a,.v-others a')) return;
       const zone = a.closest('.store,.xsell,.feat,.dock,.promo,.hero,.tscreen,.crew-grid,.next-grid,.struck,.plist,.pform,.exhibit,.band,.tray,.toc-list,.side,.prose,.more,.foot,.nav,.pal,.v-guide,.v-jobs,.v-below');
-      send({ e: ext ? 'out' : 'click', h: href.slice(0, 200), t: (a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60), z: zone ? zone.className.split(' ')[0] : '' }); }, true);
+      send({ e: ext ? 'out' : 'click', h: (ext ? href.replace(/#.*$/, '').replace(/([?&])(?:coupon|user_[a-z]+)=[^&]*/g, '$1').replace(/&{2,}/g, '&').replace(/\?&/, '?').replace(/[?&]$/, '') : href).slice(0, 200), t: (a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60), z: zone ? zone.className.split(' ')[0] : '' }); }, true);
     let left = false; const leave = () => { if (left) return; left = true; send({ e: 'leave', d: maxD, ms: Date.now() - t0 }); };
     addEventListener('pagehide', leave); d.addEventListener('visibilitychange', () => { if (d.visibilityState === 'hidden') leave(); });
     window.__smTrack = send;
