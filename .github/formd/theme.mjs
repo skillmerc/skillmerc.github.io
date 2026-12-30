@@ -126,7 +126,7 @@ const HUBS = {
     tag: 'Combine monthly files. <em>Repeat it next month.</em>',
     tale: 'Rowrecipe cleans messy tables and combines many files into one sheet, in your browser. Next month, run the recipe on the new files: the same sheet, and a list of what changed.',
     say: 'For people who copy data into spreadsheets every month: branch reports, supplier price lists, bank and order exports.',
-    facts: ['Runs in your browser', '*Free. Pro from USD 4 a month', 'Or USD 49 once, for life'], cta: [['Open Rowrecipe', '#open', 'dn'], ['How it works', '#jobs', 'dn']],
+    facts: ['Runs in your browser', '*Free. Pro from USD 4 a month', 'Or USD 49 once, for life'], cta: [['Open Rowrecipe', 'https://rowrecipe.skillmerc.com/app/', 'up'], ['How it works', '#jobs', 'dn']],
     img: { src: '/rowrecipe/img/month-two.png', w: 1232, h: 568, alt: 'Rowrecipe, month two of the saved recipe Monthly branch report: 13 rows from 3 files, 7 columns. Buttons Add files, Undo and Start again. A card, What is different from last month: branch-pretoria-2026-11.csv has a new column "Discount". It is left out, so the sheet keeps last month\'s columns. Button Add column. Changes you make here (matches, columns, choices) go into the recipe when you press Update recipe. Buttons Update recipe and Save as a new recipe.', cap: 'Month two of a saved recipe: one new column, named before you save.' },
     promo: ['Combine your monthly files into one clean sheet. Next month, run the recipe again.', 'How it works', '/rowrecipe/'] },
   privacy: { cat: 'more', name: 'Privacy' },
