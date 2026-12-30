@@ -24,7 +24,7 @@
   "pdfOnChrome": true,
   "blurstayOnChrome": true,
   "blurstayOnFirefox": true,
-  "blurstayProOnSale": false,
+  "blurstayProOnSale": true,
   "blurstayNextUp": false,
   "blurstayFiled": true,
   "copyCssLanding": true,

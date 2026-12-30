@@ -311,7 +311,7 @@ const fold = (html) => { const nodes = topNodes(html); if (!nodes) return html; 
   return out.map(x => { if (x.raw) return x.raw; const title = strip(x.title); let body = x.body; if (/frequently asked|^faq/i.test(title)) body = qa(body);
     // open at the start: how it works (or the first real section), anything with a form or a video, and everything a buyer or a store reviewer must see without a click: limits, prices, anything about a paid tier ("Pro version", "Pro: ..."), licence, privacy, data, permissions, outside services
     const lead = x === leadSec;
-    const open = lead || /<form[\s>]|<iframe[\s>]|class="yt"|id="(demo|notify)"/.test(body) || /<img [^>]*src="\/assets\/guides\//.test(body) || /does not do|does not stop|^no tests|limits|not affiliated|pricing|free and pro|free tier|^pro version$|^pro:|licen[cs]e|privacy|stays on your device|^data$|permissions|external services?|^the fine print$/i.test(title.trim()); // the fine print heading starts open; its parts are closed <details> (task 2487)
+    const open = lead || /<form[\s>]|<iframe[\s>]|class="yt"|id="(demo|notify)"/.test(body) || /<img [^>]*src="\/assets\/guides\//.test(body) || /does not do|does not stop|^no tests|limits|not affiliated|pricing|free and pro|free tier|^pro version$|^pro:|licen[cs]e|privacy|stays on your device|^find a chat again$|^data$|permissions|external services?|^the fine print$/i.test(title.trim()); // the fine print heading starts open; its parts are closed <details> (task 2487)
     return `<details class="fold"${x.id ? ` id="${x.id}"` : ''}${open ? ' open' : ''}><summary><h2${x.attrs}>${x.title}</h2></summary><div class="fold-b">${body}</div></details>`; }).join(''); };
 
 // ---------- content page shell ----------
@@ -331,12 +331,15 @@ const TK30_ONE = (() => { try { const v = JSON.parse(fs.readFileSync('threadkeep
   const on = ['firefox', 'chrome'].filter(k => t ? t.split(',').includes(k) : /^3\./.test(v[k].version)); return on.length === 1 ? on[0] : ''; } catch { return ''; } })();
 const TK30_WHERE = TK30_ONE === 'firefox' ? 'Projects are on Firefox now, and come to Chrome after its review. ' : TK30_ONE === 'chrome' ? 'Projects are on Chrome now, and come to Firefox after its review. ' : '';
 const TK30_HUB = {
-  tag: 'Every AI, <em>one project.</em>',
-  tale: 'Your chats from different AI sites go into one project with a short brief: the goal, what you decided, what is still open. Start a new chat, and one click brings the project in.',
-  say: TK30_WHERE + 'Threadkeep still saves, searches and exports your chats as Markdown, text, JSON, PDF or Word. On Firefox and Chrome. Everything stays in your browser.',
-  hubPromo: 'Your AI chats in projects, each with a short brief you bring into a new chat in one click. Saves and exports too.' + (TK30_WHERE ? ' ' + TK30_WHERE.trim() : ''),
-  dockSub: 'Projects for AI chats',
-  img: { src: '/threadkeep/tk3-bring-landed.png', w: 1280, h: 800, alt: 'Threadkeep 3 after Bring, in a new chat: the chat box holds the brief of the project "Pricing page redesign" (Goal, Decided, Open), and a note under it reads "Caught up: 80 words in the box. Add your question and send."', cap: 'A new chat, already caught up: one click put the project brief in the box. You add your question and press send.' },
+  // Task 3791 (30 Dec 2026): the job people search for comes first (PDF or Word), the library and projects second. The picture is page 1 of a real
+  // export (ventures/browser-extensions/threadkeep/store/sample-export/); the two sample files next to it are linked in threadkeep.md.
+  tag: 'Save ChatGPT, Claude and Gemini chats <em>as PDF or Word.</em>', dcls: 'd2',
+  tale: 'Open the chat, click Threadkeep, pick PDF or Word. Headings, lists, tables and code stay in place, as real text.',
+  say: TK30_WHERE + 'Press Save to library to keep a copy you can search. Bring a project brief into a new chat on another AI in one click.',
+  facts: ['Free: 3 PDF or Word files a day', '*Pro from USD 4.99 a month', 'Stays in your browser'],
+  hubPromo: 'Save a ChatGPT, Claude or Gemini chat as PDF or Word, or keep it in a library you can search.' + (TK30_WHERE ? ' ' + TK30_WHERE.trim() : ''),
+  dockSub: 'AI chats to PDF or Word',
+  img: { src: '/threadkeep/chat-to-pdf.jpg', w: 1180, h: 1264, alt: 'A PDF that Threadkeep made from a made-up ChatGPT chat: the title "Q3 sales summary for the team", the question, and the reply with a heading, one line of text and a table of sales by region.', cap: 'A real export on the free plan, made from a made-up chat. The table is still a table.' },
 };
 // Threadkeep 3.1.1 launch day (task 2385): only with the tk311 switch on (switches.json "tk311", or SITE_SWITCH_TK311=1 for a scratch test build).
 // Off: every page and every asset as before, byte for byte; the files below are not even copied into the build.
@@ -632,7 +635,7 @@ export function homeBody({ actors = [], priceLine = () => '', fdDays = [] } = {}
   tale: 'You need that table, or that page of product cards, in Excel. You select it, copy it, paste it, and get one long column of soup. This add-on finds the rows and puts each field in its own column.',
   say: 'List &amp; Table Scraper follows the Next button and exports CSV, Excel or JSON. Scraped data stays in your browser.',
   fx: ['Free, no account', '*Pro up to 500 pages', 'From USD 4 a month'], ctas: [['Add to Chrome, free', 'https://chromewebstore.google.com/detail/list-table-scraper-table/jikilncomjfjaphhffkghehnackohggf', 'up'], ['Add to Firefox, free', AMO('list-table-scraper'), ''], ['Watch the demo', '/list-table-scraper/#demo', '']],
-  also: 'Long lists in one go: Pro reads up to 500 pages per run and remembers each site you set up. USD 4 a month, USD 29 a year or USD 49 once, with a refund within 14 days, no questions asked. <a href="https://checkout.freemius.com/app/43817/plan/77163/licenses/1/?billing_cycle=monthly">Get Pro</a>', doc: orbFig('print') },
+  also: 'Long lists in one go: Pro reads up to 500 pages per run and remembers each site you set up. USD 4 a month, USD 29 a year or USD 49 once, for up to 3 browsers, with a refund within 60 days, no questions asked. <a href="https://checkout.freemius.com/app/43817/plan/77163/licenses/3/?billing_cycle=monthly&amp;multisite_discount=0&amp;disable_licenses_selector=true">Get Pro</a>', doc: orbFig('print') },
     { id: 'chats', n: '05', label: 'AI chats', plat: 'Chrome &middot; Firefox', h2: 'AI chats, saved properly.',
   tale: HUBS.threadkeep.tale,
   say: HUBS.threadkeep.say,
