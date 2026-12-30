@@ -33,7 +33,7 @@
 <li>Activating sends your license key and a random install ID to Freemius, plus the browser and operating system name and the add-on version (Firefox lets you turn those two off as "technical and interaction data"). Nothing about the pages you visit or scrape is sent.</li>
 <li>Refunds are handled by the marketplace where you bought the code. When a code is refunded, its license is cancelled.</li>
 </ul>
-<p>No code? Pro is also sold by SKILLMERC through Freemius: USD 4 a month, USD 29 a year or USD 49 once, with a refund within 14 days, no questions asked. <a href="https://checkout.freemius.com/app/43817/plan/77163/licenses/1/?billing_cycle=monthly">Get Pro</a></p>
+<p>No code? Pro is also sold by SKILLMERC through Freemius: USD 4 a month, USD 29 a year or USD 49 once, for up to 3 browsers, with a refund within 60 days, no questions asked. <a href="https://checkout.freemius.com/app/43817/plan/77163/licenses/3/?billing_cycle=monthly&amp;multisite_discount=0&amp;disable_licenses_selector=true">Get Pro</a></p>
 <p><a href="/list-table-scraper/">About List &amp; Table Scraper</a> · <a href="/privacy/list-table-scraper/">Privacy policy</a></p>
 <script>
 (function(){
@@ -54,7 +54,7 @@
   function error(text, field){ m.textContent=text; m.style.color='#ff6b6b'; m.setAttribute('data-error','1'); if(field){ field.setAttribute('aria-invalid','true'); field.focus(); } m.scrollIntoView({block:'center'}); }
   function checkoutUrl(code, email, name){
     var parts=String(name||'').trim().split(/\s+/).filter(Boolean);
-    var p=new URLSearchParams({billing_cycle:'lifetime',coupon:code,hide_coupon:'true',user_email:email});
+    var p=new URLSearchParams({billing_cycle:'lifetime',coupon:code,hide_coupon:'true',hide_licenses:'true',user_email:email});
     if(parts.length){ p.set('user_firstname',parts[0]); if(parts.length>1) p.set('user_lastname',parts.slice(1).join(' ')); }
     return CHECKOUT+p.toString();
   }
