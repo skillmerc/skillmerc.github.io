@@ -167,7 +167,7 @@ void main(){
       pal.addEventListener('click', (e) => { if (e.target === pal) close(); });
       input.addEventListener('input', () => { sel = 0; draw(); });
       input.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(items.length - 1, sel + 1); mark(); }
+        if (e.key === 'ArrowDown') { e.preventDefault(); if (items.length) { sel = Math.min(items.length - 1, sel + 1); mark(); } }
         else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); mark(); }
         else if (e.key === 'Enter' && items[sel]) { e.preventDefault(); location.href = items[sel][1]; }
       });
@@ -176,18 +176,35 @@ void main(){
     const hl = (t, q) => { let h = escH(t); for (const w of q) if (w.length > 1) h = h.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>'); return h; };
     let qt = 0;
     const draw = () => {
+      if (!idx) return; // Keep the query while the first request is in flight.
       const q = input.value.toLowerCase().split(/\s+/).filter(Boolean);
       clearTimeout(qt); if (q.length) qt = setTimeout(() => { window.__smTrack && window.__smTrack({ e: 'search', q: q.join(' ').slice(0, 80), n: items.length }); }, 1400);
-      items = !q.length ? idx.filter(x => x[2] === 'Tool' || x[2] === 'Guides' || x[2] === 'Data') : idx.map(x => [x, score(q, x[0] + ' ' + x[2] + ' ' + (x[3] || ''))]).filter(x => x[1] >= 0).sort((a, b) => b[1] - a[1]).slice(0, 12).map(x => x[0]);
+      items = !q.length ? idx.filter(x => x[2] === 'Tool' || x[2] === 'Guides' || x[2] === 'Data') : idx.map(x => {
+        const rank = score(q, x[0] + ' ' + x[2] + ' ' + (x[3] || ''));
+        // Exact names open the tool before its first-steps page. Keep guide results for task searches.
+        const title = x[0].toLowerCase(), query = q.join(' ');
+        const direct = (x[2] === 'Tool' || x[2] === 'Data') && (title === query || title.startsWith(query + ' ') || title.startsWith(query + ':'));
+        return [x, rank, Number(direct)];
+      }).filter(x => x[1] >= 0).sort((a, b) => b[2] - a[2] || b[1] - a[1]).slice(0, 12).map(x => x[0]);
       list.innerHTML = items.length ? items.map((x, i) => `<li role="option"${i === sel ? ' class="on"' : ''}><a href="${x[1]}"><b>${hl(x[0], q)}</b><span>${escH(x[2])}</span></a></li>`).join('') : '<li class="pal-empty">Nothing found. Try "PayFast", "Pudo" or "Excel".</li>';
       list.querySelectorAll('li a').forEach((a, i) => a.addEventListener('mousemove', () => { if (sel !== i) { sel = i; mark(); } }));
     };
     const mark = () => list.querySelectorAll('li').forEach((li, i) => { li.classList.toggle('on', i === sel); if (i === sel) li.scrollIntoView({ block: 'nearest' }); });
+    let loading;
     const open = async () => {
       if (!pal) build();
-      pal.classList.add('open'); d.body.style.overflow = 'hidden'; input.value = ''; sel = 0;
-      if (!idx) { list.innerHTML = '<li class="pal-empty">Loading</li>'; try { idx = await (await fetch('/assets/search.json')).json(); } catch { idx = []; } }
-      draw(); setTimeout(() => input.focus(), 30);
+      pal.classList.add('open'); d.body.style.overflow = 'hidden'; input.value = ''; sel = 0; items = []; input.focus();
+      if (!idx) {
+        list.innerHTML = '<li class="pal-empty" role="status">Loading</li>';
+        try {
+          loading ||= fetch('/assets/search.json').then(r => r.ok ? r.json() : null);
+          const data = await loading;
+          if (Array.isArray(data)) idx = data;
+        } catch {} finally { loading = null; }
+        if (!pal.classList.contains('open')) return;
+        if (!idx) { list.innerHTML = '<li class="pal-empty" role="status">Search is unavailable. Close and reopen to retry, or <a href="/guides/">browse the guides</a>.</li>'; return; }
+      }
+      draw();
     };
     const close = () => { if (!pal) return; pal.classList.remove('open'); d.body.style.overflow = ''; btn.focus(); };
     btn.addEventListener('click', open);
@@ -236,8 +253,8 @@ void main(){
     send({ e: 'view', r: ref, us: qs.get('utm_source') || '', um: qs.get('utm_medium') || '', uc: qs.get('utm_campaign') || '', nf: /^Page not found/.test(d.title) ? 1 : 0 });
     addEventListener('scroll', () => { const h = d.documentElement.scrollHeight - innerHeight; if (h > 0) maxD = Math.max(maxD, Math.round(scrollY / h * 100)); }, { passive: true });
     d.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a,button'); if (!a) return; const href = a.getAttribute('href') || a.getAttribute('data-yt') || ''; const ext = /^(https?:|mailto:)/.test(href) && !a.hasAttribute('data-yt') && !href.includes('//' + location.hostname);
-      if (!ext && !a.matches('.feat a,.s3-hit,.btn,.cta,.promo,.dock,.prow,.tcard,.orb,.tlink,.tray a,.toc-list a,.opts2 button,.cc,.nx,.lead,.struck a,.yt button')) return;
-      const zone = a.closest('.store,.xsell,.feat,.dock,.promo,.hero,.tscreen,.crew-grid,.next-grid,.struck,.plist,.pform,.exhibit,.band,.tray,.toc-list,.side,.prose,.more,.foot,.nav,.pal');
+      if (!ext && !a.matches('.feat a,.s3-hit,.btn,.cta,.promo,.dock,.prow,.tcard,.orb,.tlink,.tray a,.toc-list a,.opts2 button,.cc,.nx,.lead,.struck a,.yt button,[data-run],[data-out],[data-show],[data-chat-out],.v-save a,.v-go,.v-more,.v-name,.v-card a,.v-others a')) return;
+      const zone = a.closest('.store,.xsell,.feat,.dock,.promo,.hero,.tscreen,.crew-grid,.next-grid,.struck,.plist,.pform,.exhibit,.band,.tray,.toc-list,.side,.prose,.more,.foot,.nav,.pal,.v-guide,.v-jobs,.v-below');
       send({ e: ext ? 'out' : 'click', h: href.slice(0, 200), t: (a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60), z: zone ? zone.className.split(' ')[0] : '' }); }, true);
     let left = false; const leave = () => { if (left) return; left = true; send({ e: 'leave', d: maxD, ms: Date.now() - t0 }); };
     addEventListener('pagehide', leave); d.addEventListener('visibilitychange', () => { if (d.visibilityState === 'hidden') leave(); });
