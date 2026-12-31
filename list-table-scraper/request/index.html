@@ -7,7 +7,7 @@
 <ul style="margin-top:18px">
 <li>A preview of the first 20 rows within 24 hours.</li>
 <li>Pay only if the preview is right. The PayPal link comes in the same email.</li>
-<li>The full file within 24 hours of payment: up to 10,000 rows, as CSV, Excel or JSON.</li>
+<li>The full file within 24 hours of payment: up to 10,000 rows, as CSV, Excel or JSON. Two separate programs read the page, and both readings must agree in every cell.</li>
 <li>Only public pages whose rules allow extraction: no logins, paywalls, passwords or cookies, and no other people's personal details.</li>
 </ul>
 <p style="margin-top:18px">Have Pro, from us or from AppSumo? Where the add-on should have read the page, <a href="?plan=pro">our help is free</a>.</p>
@@ -23,14 +23,17 @@
 </div>
 <div data-plan="free">
 <h2 id="example">Open a finished file first</h2>
-<p>Every book in a public practice shop: 1,000 books from 1,050 pages, with title, price, stock, rating, category, UPC and link. Open the file as <a href="/list-table-scraper/books-to-scrape.xlsx" download>Excel (124 KB)</a> or <a href="/list-table-scraper/books-to-scrape.csv" download>CSV (167 KB)</a>, and compare it with <a href="https://books.toscrape.com/" rel="noopener">the shop</a>. The categories "Default" and "Add a comment" are the shop's own words. The first four rows:</p>
+<!-- agencies:start (written by plans/done-for-you-1749/usa-agencies/page.mjs) -->
+<p><b>A directory.</b> USA.gov lists 431 US government agencies page by page and has no download. This file has them all, one row each, read from 453 pages on 31 December 2026: website, phone, email, address and what each one does. USA.gov gives an email address for 151 of them; where it gives none, the cell is empty. We made it as an example, not for the government. A job like this, one whole site, is USD 249. Open it as <a href="/list-table-scraper/us-federal-agencies.xlsx" download>Excel (110 KB)</a> or <a href="/list-table-scraper/us-federal-agencies.csv" download>CSV (202 KB)</a>, or <a href="/guides/list-of-us-federal-agencies/">look through it on a page</a>. Four of its rows:</p>
 <div style="overflow-x:auto;margin-top:18px"><table>
-<tr><th>Title</th><th>Price</th><th>In stock</th><th>Rating (of 5)</th><th>Category</th></tr>
-<tr><td>A Light in the Attic</td><td>£51.77</td><td>22</td><td>3</td><td>Poetry</td></tr>
-<tr><td>Tipping the Velvet</td><td>£53.74</td><td>20</td><td>1</td><td>Historical Fiction</td></tr>
-<tr><td>Soumission</td><td>£50.10</td><td>20</td><td>1</td><td>Fiction</td></tr>
-<tr><td>Sharp Objects</td><td>£47.82</td><td>20</td><td>4</td><td>Mystery</td></tr>
+<tr><th>Agency</th><th>Phone</th><th>Email</th><th>City</th><th>State</th></tr>
+<tr><td>Bonneville Power Administration</td><td style="white-space:nowrap">1-503-230-3000</td><td></td><td>Portland</td><td>OR</td></tr>
+<tr><td>Food and Nutrition Administration</td><td style="white-space:nowrap">1-703-305-2062</td><td>AskUSDA@usda.gov</td><td>Alexandria</td><td>VA</td></tr>
+<tr><td>Denali Commission</td><td style="white-space:nowrap">1-907-271-1414</td><td></td><td>Anchorage</td><td>AK</td></tr>
+<tr><td>James Madison Memorial Fellowship Foundation</td><td style="white-space:nowrap">1-571-858-4200</td><td>info@jamesmadison.gov</td><td>Alexandria</td><td>VA</td></tr>
 </table></div>
+<!-- agencies:end -->
+<p style="margin-top:22px"><b>A shop.</b> 1,000 books from a public practice shop, 1,050 pages: title, price, stock, rating, category, UPC and link. Open it as <a href="/list-table-scraper/books-to-scrape.xlsx" download>Excel (124 KB)</a> or <a href="/list-table-scraper/books-to-scrape.csv" download>CSV (167 KB)</a>, and compare it with <a href="https://books.toscrape.com/" rel="noopener">the shop</a>. The categories "Default" and "Add a comment" are the shop's own words.</p>
 </div>
 <form id="req" class="su" action="mailto:hello@skillmerc.com?subject=Web%20data%20request" method="post" enctype="text/plain" novalidate>
 <p><label for="req-url">Page address</label><br><input id="req-url" name="url" type="url" required maxlength="2000" placeholder="https://" autocomplete="url" spellcheck="false" style="width:100%;box-sizing:border-box;margin-top:6px;padding:11px 12px;border-radius:9px;border:1px solid var(--line2);background:var(--bg2);color:var(--fg);font:inherit;font-size:16px"></p>
@@ -46,6 +49,16 @@
 </div>
 <p class="su-c">Or write to <a href="mailto:hello@skillmerc.com">hello@skillmerc.com</a> with the page address and the columns.</p>
 </form>
+<h2 id="yourself">Could you do it yourself?</h2>
+<p>Often, and then it costs nothing.</p>
+<ul>
+<li><b>A real table on one page:</b> in Excel, choose Data, then From Web. In Google Sheets, use the IMPORTHTML formula. Both read one address at a time and can miss what a page loads by script.</li>
+<li><b>A list that is open in your browser:</b> our free add-on, <a href="/list-table-scraper/">List &amp; Table Scraper</a>, saves it and follows the Next button for up to 10 pages.</li>
+<li><b>A few dozen rows:</b> an AI assistant such as ChatGPT can do it. Count the rows it gives you, because it can leave some out.</li>
+</ul>
+<p>Send it to us when the list runs over many pages, when each item has a page of its own, or when somebody has to answer for the file being complete.</p>
+<p>Is it a PDF annual report that should be on the web? We can rebuild it as <a href="/annual-report-to-web-page/">one web page that people read on a phone</a>. USD 690 once for up to 40 pages, and you see the first part before you pay.</p>
+
 <h2 id="terms">Terms</h2>
 <ul>
 <li>Seller: SKILLMERC (Pty) Ltd. Google, Mozilla and AppSumo do not sell or run this service.</li>
