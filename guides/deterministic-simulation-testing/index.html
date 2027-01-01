@@ -1,0 +1,192 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deterministic simulation testing: 15 tools side by side</title><meta name="description" content="What deterministic simulation testing is, a demo to try here, and 15 tools, Antithesis among them: what each one needs, what it costs and what it can't do."><link rel="canonical" href="https://skillmerc.com/guides/deterministic-simulation-testing/"><meta property="og:type" content="website"><meta property="og:site_name" content="SKILLMERC"><meta property="og:title" content="Deterministic simulation testing: 15 tools side by side"><meta property="og:description" content="What deterministic simulation testing is, a demo to try here, and 15 tools, Antithesis among them: what each one needs, what it costs and what it can't do."><meta property="og:url" content="https://skillmerc.com/guides/deterministic-simulation-testing/"><meta property="og:image" content="https://skillmerc.com/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0c0e"><meta name="color-scheme" content="dark"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/touch.png"><link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css?v=00864cb9"><link rel="stylesheet" href="/assets/v13.css?v=00864cb9"><script>document.documentElement.classList.add('js')</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://skillmerc.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://skillmerc.com/guides/"},{"@type":"ListItem","position":3,"name":"Deterministic simulation testing: what it is, and...","item":"https://skillmerc.com/guides/deterministic-simulation-testing/"}]}</script></head><body class="doc-page"><a class="skip" href="#main">Skip to content</a><header class="nav"><div class="wrap nav-in"><a class="brand" href="/" aria-label="SKILLMERC home"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="11.5" cy="15" r="9.5" fill="#fff"/><circle cx="20.5" cy="5.5" r="4.2" fill="#ff6038"/></svg><span>SKILLMERC</span></a><nav class="nav-links" aria-label="Main"><a href="/#kit">Tools</a><a href="/store/">Store</a><a href="/guides/" aria-current="page">Guides</a><a href="/about/">About</a><a class="boxed" href="/support/">Contact</a></nav><button class="kbtn" type="button" data-k aria-label="Search tools and guides"><svg class="ki" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 3.5 3.5"/></svg><span>Search</span><kbd>&#8984;K</kbd></button><button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div></header><main id="main"><header class="band"><div class="wrap"><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li><span aria-current="page">Deterministic simulation testing: what it is, and...</span></li></ol><h1>Deterministic simulation testing: what it is, and the tools that do it</h1></div></header><div class="wrap doc-grid wide"><article class="prose">
+<p>In deterministic simulation testing, your program runs in a world where nothing happens by chance. One number, the seed, decides which thread goes next, what time it is, which random numbers come and when a message gets lost. The test tries thousands of seeds. When one of them makes your program fail, the same seed makes it fail again, every time. So a failure that came once in 100,000 runs turns into one that you can look at for as long as you like.</p>
+<p>On this page: <a href="#try">try it</a>, <a href="#which">which tool for which problem</a>, <a href="#tools">15 tools side by side</a>, <a href="#worth">when it is worth it and when not</a>, <a href="#code">the idea in 30 lines of Python</a>.</p>
+<p>We make one of the tools, <a href="/badluck/">badluck</a>. It stands in the table with its limits, like the others. We have not measured the tools against each other, so this page names no winner.</p>
+
+<h2 id="try">Try it</h2>
+<p>An account holds 100. Two programs, A and B, each want to take out 80. Both look at the balance first, so only one of them should get the money.</p>
+<style>
+#dst{border:1px solid var(--line2);border-radius:var(--r);padding:20px 22px;margin:18px 0}
+#dst button{font:inherit;font-size:16px;font-weight:600;cursor:pointer;border-radius:9px;padding:11px 16px;margin:0 8px 10px 0;border:1px solid var(--line2);background:var(--bg3);color:var(--fg)}
+#dst button.on{background:var(--fg);color:var(--ink);border-color:var(--fg)}
+#dst button:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
+#dst-pic{display:grid;grid-template-columns:22px repeat(40,1fr);grid-template-rows:26px 26px;align-items:center;gap:0 1px;margin:14px 0 4px;color:var(--fg)}
+#dst-pic b{grid-column:1;font-weight:600}
+#dst-pic i{justify-self:center;display:block;width:5px;height:5px;border-radius:50%;background:var(--mute)}
+#dst-pic i.look{width:9px;height:9px;background:none;border:2px solid var(--fg);box-sizing:content-box;margin:0 -3px}
+#dst-pic i.take{width:13px;height:13px;background:var(--a1);margin:0 -3px}
+#dst-say{min-height:3.2em;margin:8px 0 0}
+#dst-key{font-size:14px;color:var(--fg2);margin:0}
+#dst-key i{display:inline-block;vertical-align:-1px;margin:0 5px 0 0}
+#dst-key i.look{width:8px;height:8px;border:2px solid var(--fg);border-radius:50%}
+#dst-key i.take{width:12px;height:12px;border-radius:50%;background:var(--a1);margin-left:14px}
+.tw>.dst-t,.dst-t code{white-space:nowrap}
+.dst-t{width:100%;min-width:0;max-width:100%;table-layout:fixed;border-collapse:collapse}
+.dst-t td,.dst-t th{vertical-align:top;text-align:left!important;white-space:normal!important;padding:14px 18px!important}
+@media(max-width:760px){.dst-t thead{position:absolute;left:-9999px}.dst-t,.dst-t tbody,.dst-t tr,.dst-t td{display:block;width:auto!important}.dst-t tr{border-bottom:1px solid var(--line2);padding:12px 16px}.dst-t tr:last-child{border-bottom:0}.dst-t td:first-child{position:static!important;box-shadow:none!important;background:none!important}.dst-t td:before,.dst-t td:after{box-shadow:none!important}.dst-t td:first-child:before,.dst-t td:first-child:after{display:none!important}.dst-t td{border:0!important;padding:4px 0!important}.dst-t td[data-l]:before{content:attr(data-l) ": ";color:var(--mute)}}
+</style>
+<div id="dst">
+<button type="button" id="dst-one" class="on">Run it once</button><button type="button" id="dst-all">Run 1,000 seeds</button><button type="button" id="dst-again" hidden></button>
+<div id="dst-pic" aria-hidden="true"></div>
+<p id="dst-key"><i class="look"></i>looks at the balance <i class="take"></i>takes 80</p>
+<p id="dst-say" role="status">Press "Run it once". Each press takes the next seed.</p>
+</div>
+<p>That is the whole method. The failure is rare, and still you get it back whenever you want, because the seed holds everything that was chance before. Most tools below do this for real programs. rr replays a recording, jcstress only repeats, testing/synctest controls only the clock.</p>
+
+<h2 id="which">Which tool for which problem</h2>
+<table class="dst-t">
+<thead><tr><th style="width:42%!important">What you have</th><th style="width:58%!important">Look at first</th></tr></thead>
+<tbody>
+<tr><td><strong>A test that fails now and then on Linux, in any language</strong></td><td>rr with <code>--chaos</code>, Falsim, badluck, Hermit, TestFlows Machine. Your program stays as it is.</td></tr>
+<tr><td><strong>Several services that talk over a network</strong></td><td>Antithesis, TestFlows Machine, Falsim, Shadow</td></tr>
+<tr><td><strong>A lock or a lock-free structure in Rust</strong></td><td>loom, and Shuttle when loom takes too long</td></tr>
+<tr><td><strong>A Rust service on tokio</strong></td><td>Turmoil, MadSim</td></tr>
+<tr><td><strong>Threads on the JVM</strong></td><td>Fray. jcstress counts which results your JVM and processor really give</td></tr>
+<tr><td><strong>Tasks in C#</strong></td><td>Coyote</td></tr>
+<tr><td><strong>Goroutines and timers in Go</strong></td><td>testing/synctest, in the standard library</td></tr>
+</tbody>
+</table>
+<p>Before any of them: run the test twenty times on one processor, and once with the race detector of your language. That takes minutes, and sometimes it is all you need.</p>
+
+<h2 id="tools">15 tools side by side</h2>
+<p>Read on each tool's own pages on 31 December 2026. Prices change, so look again before you buy.</p>
+<h3>Your program stays as it is</h3>
+<table class="dst-t">
+<thead><tr><th style="width:15%!important">Tool</th><th style="width:33%!important">What it runs, and where</th><th style="width:24%!important">Price</th><th style="width:28%!important">Know this first</th></tr></thead>
+<tbody>
+<tr><td><strong><a href="https://antithesis.com/" rel="noopener">Antithesis</a></strong></td><td>Whole systems in Linux containers, on Antithesis's machines, with faults put in.</td><td data-l="Price"><a href="https://antithesis.com/pricing/" rel="noopener">USD 2,999 a month</a> with 2,400 compute hours. The first 14 days are free.</td><td data-l="Know this first">Your containers <a href="https://antithesis.com/docs/getting_started/setup/" rel="noopener">run without the internet</a>, and services outside them <a href="https://antithesis.com/docs/resources/deterministic_simulation_testing/" rel="noopener">have to be mocked</a>. A machine runs on <a href="https://antithesis.com/blog/deterministic_hypervisor/" rel="noopener">one processor core</a>.</td></tr>
+<tr><td><strong><a href="https://testflows.com/machine/" rel="noopener">TestFlows Machine</a></strong></td><td>Linux x86-64 software in their cloud, or on your servers by arrangement, from one program to a Docker Compose project. You or your coding agent hold a thread at a chosen place, or draw schedules and faults from a seed.</td><td data-l="Price">Free for 60 days with about 8 processor hours a month, then hours at about EUR 0.38 each, or a plan from <a href="https://testflows.com/machine/pricing/" rel="noopener">EUR 20 a user a month</a>.</td><td data-l="Know this first">A public beta: "Backward compatibility isn't guaranteed yet". Its machines stand in Europe. They can have several processors, which <a href="https://testflows.com/blog/a-deterministic-hypervisor-how-many-vcpus-can-you-run/" rel="noopener">take turns, one at a time</a>.</td></tr>
+<tr><td><strong><a href="https://github.com/semistrict/falsim" rel="noopener">Falsim</a></strong></td><td>Linux programs, containers and Nix builds, on one machine or on several with a network between them. On your own Linux with KVM (x86-64, arm64) or on a Mac with Apple silicon. <code>falsim check</code> tries other schedules and names the step that decides the failure.</td><td data-l="Price">Free, MIT. Its Linux kernel: GPL-2.0.</td><td data-l="Know this first"><a href="https://github.com/semistrict/falsim/blob/main/docs/design.md" rel="noopener">One processor</a> in each machine. On AMD one command as root after every boot, for an exact clock. Runs replay without it too. Version 0.4.0 came out on 31 December 2026.</td></tr>
+<tr><td><strong><a href="/badluck/">badluck</a></strong> (ours)</td><td>One test on Linux x86-64. It copies a warm machine hundreds or thousands of times, holds tasks at other places in each copy, and prints one line that brings the failure back. As a step in a GitHub workflow, or on your own server, which we have not tried yet.</td><td data-l="Price">Free, AGPL-3.0. Its Linux kernel: GPL-2.0. For teams that cannot use AGPL tools, USD 149 a month. It needs <a href="https://github.com/boxd-sh/virtax/blob/main/LICENSE" rel="noopener">virtax</a>, which is not ours: free for noncommercial use and for companies with fewer than 25 people and less than USD 10 million a year, 30 days for others, then a licence from its maker.</td><td data-l="Know this first">One processor, no network but localhost, and a test that is over in seconds. A trial on other projects' tests stands below.</td></tr>
+<tr><td><strong><a href="https://rr-project.org/" rel="noopener">rr</a></strong></td><td>Records a Linux program and replays the recording in gdb, backwards too. <code>rr record --chaos</code> is there "to make intermittent bugs more reproducible".</td><td data-l="Price">Free, open source.</td><td data-l="Know this first">It "emulates a single-core machine", and it repeats a recording, not a seed. In a virtual machine it works only where that <a href="https://github.com/rr-debugger/rr#system-requirements" rel="noopener">passes on the hardware counters</a>.</td></tr>
+<tr><td><strong><a href="https://github.com/facebookexperimental/hermit" rel="noopener">Hermit</a></strong></td><td>x86-64 Linux programs under a layer that fixes thread order, time and random data. <code>--chaos --sched-seed=N</code> tries other orders.</td><td data-l="Price">Free, BSD.</td><td data-l="Know this first">You build it yourself, with Rust. Recording and replay are marked "experimental".</td></tr>
+<tr><td><strong><a href="https://shadow.github.io/" rel="noopener">Shadow</a></strong></td><td>Real Linux programs, up to hundreds of thousands of processes, on a simulated network inside one computer.</td><td data-l="Price">Free, open source.</td><td data-l="Know this first">It answers the system calls itself. <a href="https://github.com/shadow/shadow/blob/main/docs/limitations.md" rel="noopener">What it has not built</a> mostly returns an error.</td></tr>
+</tbody>
+</table>
+<h3>Libraries: you write the test for them</h3>
+<table class="dst-t">
+<thead><tr><th style="width:15%!important">Tool</th><th style="width:35%!important">What it does</th><th style="width:20%!important">Language and price</th><th style="width:30%!important">Know this first</th></tr></thead>
+<tbody>
+<tr><td><strong><a href="https://github.com/tokio-rs/loom" rel="noopener">loom</a></strong></td><td>Runs a test many times and goes through the orders and the memory effects that C11 allows.</td><td data-l="Language and price">Rust. Free, MIT.</td><td data-l="Know this first">It treats SeqCst accesses as AcqRel, so there can be false alarms, and it does not explore every order that C11 allows.</td></tr>
+<tr><td><strong><a href="https://github.com/awslabs/shuttle" rel="noopener">Shuttle</a></strong></td><td>Takes random orders instead of all, so it "scales to much larger test cases than Loom". A schedule brings the failure back.</td><td data-l="Language and price">Rust. Free, Apache-2.0.</td><td data-l="Know this first">"A passing Shuttle test does not prove the code is correct". <a href="https://docs.rs/shuttle/latest/shuttle/sync/atomic/index.html" rel="noopener">All atomics count as SeqCst</a>, so a bug that needs a weaker order stays hidden.</td></tr>
+<tr><td><strong><a href="https://github.com/madsim-rs/madsim" rel="noopener">MadSim</a></strong></td><td>A runtime like tokio with simulated network, time and faults, and stand-ins for tonic, etcd, Kafka and S3 clients.</td><td data-l="Language and price">Rust. Free, Apache-2.0.</td><td data-l="Know this first">You swap your crates for its own. The last change in its repository was on 16 February 2026.</td></tr>
+<tr><td><strong><a href="https://github.com/tokio-rs/turmoil" rel="noopener">Turmoil</a></strong></td><td>Many hosts in one thread, with latency, lost messages, partitions, crashes and torn writes, by hand or from a seed.</td><td data-l="Language and price">Rust with tokio. Free, MIT.</td><td data-l="Know this first">It works on what goes through its own versions of <code>tokio::net</code> and the file system.</td></tr>
+<tr><td><strong><a href="https://github.com/cmu-pasta/fray" rel="noopener">Fray</a></strong></td><td>Marks a JUnit 5 test with <code>@FrayTest</code>, decides which thread goes next, and writes a file that replays the failure.</td><td data-l="Language and price">Java and the JVM. Free, Apache-2.0.</td><td data-l="Know this first">It looks for failed assertions, exceptions and deadlocks, in programs without data races.</td></tr>
+<tr><td><strong><a href="https://github.com/openjdk/jcstress" rel="noopener">jcstress</a></strong></td><td>Not a simulation: very short tests on the real processor, over and over, and a report of what came out.</td><td data-l="Language and price">Java. Free, GPL-2.0.</td><td data-l="Know this first">"Most of the tests are probabilistic, and require substantial time". It counts outcomes, it does not replay them.</td></tr>
+<tr><td><strong><a href="https://github.com/microsoft/coyote" rel="noopener">Coyote</a></strong></td><td>Rewrites your compiled code so that it decides which task goes next, and gives you a trace to replay.</td><td data-l="Language and price">C#. Free, MIT.</td><td data-l="Know this first">It comes "as-is", without formal support.</td></tr>
+<tr><td><strong><a href="https://pkg.go.dev/testing/synctest" rel="noopener">testing/synctest</a></strong></td><td>Runs a test in a bubble with a clock of its own. When every goroutine waits for the clock or for another one in the bubble, the clock jumps ahead, so a wait of a minute is over at once.</td><td data-l="Language and price">Go, since 1.25. Part of the standard library.</td><td data-l="Know this first">It holds the clock still, not the order of goroutines. Its docs tell you to avoid the network. Use <code>go test -race</code> beside it.</td></tr>
+</tbody>
+</table>
+<h3>How badluck did on tests it had never seen</h3>
+<p>We gave badluck five open flaky tests of other projects, one hour each. <a href="https://github.com/skillmerc/badluck/blob/blind/blind/README.md" rel="noopener">The list and the rules were public before the first hunt.</a> For three of them the message of the issue came back, and then in 100 of 100 copies on a new machine: Apache Pulsar, gbrain and Ardia. For two it found nothing: vLLM-Omni and Pydantic AI.</p>
+<p>What that does not show: that the message comes back does not prove the same cause as in the project's own CI. The test of gbrain compares a measured time with a limit, and any pause that is long enough breaks it. Without it, it is two of four. And five tests cannot tell how often it works on yours. An earlier trial, on five known failures of other projects, found 0 of 5 with nothing changed.</p>
+
+<h2 id="worth">When it is worth it, and when not</h2>
+<p><strong>It is worth it when a mistake is expensive</strong> and several threads, programs or machines share the same data: databases, payments, queues, locks.</p>
+<p><strong>It is worth it when you have seen a failure and can't get it back.</strong> One example: a bug lay in SQLite's write-ahead log from 2010 to March 2026. Its developers were <a href="https://sqlite.org/wal.html#walresetbug" rel="noopener">"unable to reproduce the bug organically in the lab"</a>. Others have since: Phil Eaton, says the same page, and Antithesis, <a href="https://antithesis.com/blog/2026/wal-reset-bug/" rel="noopener">in 15 minutes</a>. We ran a test for it in a plain loop, and it failed 3 times in 4,086,494 runs. In badluck, <a href="/badluck/">6 of 24,863 copies failed</a>, and each of those six then came back in 100 of 100 copies of a newly started machine.</p>
+<p><strong>It is not worth it</strong> in these cases:</p>
+<ul>
+<li>The test depends on its neighbours, on files left behind, on the date or on the time zone. Run it alone, shuffle the order, fix the clock.</li>
+<li>The failure comes from something that the simulation does not have: a real browser, a graphics card, somebody else's service.</li>
+<li>You want to know how fast your program is. The authors of FoundationDB, where this method was put to work early, <a href="https://www.foundationdb.org/files/fdb-paper.pdf" rel="noopener">write</a>: "Simulation is not able to reliably detect performance issues".</li>
+<li>You want proof. A million good seeds do not prove the next one good.</li>
+</ul>
+
+<h2 id="how">What has to be held still</h2>
+<p>A run repeats itself only if nothing gets in from outside. So a tool has to hold still the order of threads, the clock, random numbers, the network and the disk. A tool that runs a whole machine also has to answer for interrupts and for what the processor says about itself.</p>
+<p>There are two ways to get there. You build your program so that all of these can be swapped for simulated ones. That is what FoundationDB did, and <a href="https://martinfowler.com/articles/deterministic-simulation-testing.html" rel="noopener">an article on Martin Fowler's site</a> shows it step by step in Java. Or you leave the program alone and put a deterministic machine around it.</p>
+<p>You can test a tool's promise in five minutes: run one seed twice, on two computers with the same make of processor, and compare the traces. If they part, something gets in.</p>
+
+<h2 id="code">The idea in 30 lines of Python</h2>
+<p>This is the account from above, with nothing but the standard library. Copy it and use it as you like. Every <code>yield</code> is a place where the other program may go on.</p>
+<pre><code>import sys
+<span></span>
+def withdraw(account, amount):
+    for _ in range(9):                  # other work: read the request, write a log
+        yield                           # at every yield the other worker may go on
+    if account["balance"] &gt;= amount:    # look
+        yield                           # the gap
+        account["balance"] -= amount    # take
+    for _ in range(9):
+        yield
+<span></span>
+def run(seed):
+    account = {"balance": 100}
+    workers = {"A": withdraw(account, 80), "B": withdraw(account, 80)}
+    chance, turn, order = seed, "A", ""
+    while workers:
+        chance = chance * 48271 % 2147483647    # the only chance in this world
+        if chance % 12 == 0 or turn not in workers:
+            turn = "B" if turn == "A" else "A"
+        if turn in workers:
+            order += turn
+            if next(workers[turn], "done") == "done":
+                del workers[turn]
+    return account["balance"], order
+<span></span>
+if len(sys.argv) &gt; 1:
+    print(run(int(sys.argv[1])))
+else:
+    bad = [seed for seed in range(1, 1001) if run(seed)[0] &lt; 0]
+    print(len(bad), "of 1000 seeds fail:", bad[:5])
+</code></pre>
+<p>Save it as <code>dst.py</code>. The numbers are the same on your computer:</p>
+<pre><code>$ python3 dst.py
+46 of 1000 seeds fail: [32, 39, 49, 64, 78]
+$ python3 dst.py 32
+(-60, 'AAAAAABBBBBBBBBBAAAAAABBBBBBBBBBAAAAAAAA')
+</code></pre>
+<p>In seed 32, B looks at the balance and is stopped. A looks and takes 80. Then B goes on and takes 80 too. Now take out the <code>yield</code> between "look" and "take", so that nobody can come between them, and run it again: 0 of 1000 seeds fail.</p>
+
+<h2 id="questions">Questions</h2>
+<p><strong>Is it the same as fuzzing?</strong> No. A fuzzer changes what goes into your program. A simulation changes what happens around it. They go well together.</p>
+<p><strong>And chaos engineering?</strong> That breaks things in a real system, so you also learn about your alarms and your people. But you can't get the same failure back on demand.</p>
+<p><strong>Does it find every race?</strong> No. It finds what its seeds run into. loom goes through the possible orders one by one, for short tests and within the limits in the table.</p>
+<p style="margin-top:28px"><strong>Is your flaky test public?</strong> <a href="mailto:hello@skillmerc.com?subject=A%20flaky%20test">Send us the link</a>, and we hunt for one hour, free. You get the line that makes it fail, or you hear that we found nothing. <a href="/badluck/">How it works</a></p>
+<script>
+(function(){
+  function sim(seed){
+    var bal=100,n={A:0,B:0},done={},x=seed,t='A',ev=[];
+    while(!done.A||!done.B){
+      x=x*48271%2147483647;
+      if(x%12===0||done[t])t=t==='A'?'B':'A';
+      if(done[t])continue;
+      var s=n[t]++,k='';
+      if(s===9){k='look';if(bal<80)n[t]=11;}
+      if(s===10){k='take';bal-=80;}
+      if(s===19)done[t]=1;
+      ev.push([t,k]);
+    }
+    return {bal:bal,ev:ev};
+  }
+  var $=function(i){return document.getElementById('dst-'+i);},seed=0,last=0,times=1;
+  function draw(s){
+    var r=sim(s),h='<b style="grid-row:1">A</b><b style="grid-row:2">B</b>';
+    r.ev.forEach(function(e,i){h+='<i'+(e[1]?' class="'+e[1]+'"':'')+' style="grid-column:'+(i+2)+';grid-row:'+(e[0]==='A'?1:2)+'"></i>';});
+    $('pic').innerHTML=h;return r;
+  }
+  function again(s){last=s;times=1;$('again').hidden=false;$('again').textContent='Run seed '+s+' again';}
+  $('one').addEventListener('click',function(){
+    var r=draw(++seed);
+    if(r.bal<0){$('say').textContent='Seed '+seed+': the account holds '+r.bal+'. One program looked, was stopped, and took the money that the other one had already taken.';again(seed);}
+    else $('say').textContent='Seed '+seed+': the account holds '+r.bal+'. Right. Press again, or let 1,000 seeds run.';
+  });
+  $('all').addEventListener('click',function(){
+    var bad=[];for(var s=1;s<=1000;s++)if(sim(s).bal<0)bad.push(s);
+    seed=1000;var r=draw(bad[0]);again(bad[0]);
+    $('say').textContent=bad.length+' of 1,000 seeds fail: '+bad.slice(0,5).join(', ')+' and so on. This is seed '+bad[0]+'. The account holds '+r.bal+'.';
+  });
+  $('again').addEventListener('click',function(){
+    var r=draw(last);times++;
+    $('say').textContent='Seed '+last+', run '+times+': '+r.bal+' again, in the same order. That is what you need to look for the cause.';
+  });
+  draw(1);
+})();
+</script>
+</article></div><section class="more"><div class="wrap"><div class="more-head"><h2 class="hx">More from SKILLMERC.</h2><a class="tlink" href="/#kit">All tools <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5"/></svg></a></div><div class="tcards"><a class="tcard" href="/sa-shipping-woocommerce/"><span class="lbl">Shipping</span><b>Shipping for WooCommerce</b><p>Live courier rates and locker pickers. Pro adds booking and labels.</p><span class="ft"><span>Free / Pro</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5"/></svg></span></a><a class="tcard" href="/shopify-freeagent/"><span class="lbl">Bookkeeping</span><b>Ledgerline for Shopify</b><p>Paid Shopify orders into FreeAgent, with VAT.</p><span class="ft"><span>Not out yet</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5"/></svg></span></a><a class="tcard" href="/list-table-scraper/"><span class="lbl">Web tables</span><b>List &amp; Table Scraper</b><p>Web tables and lists into Excel, CSV or JSON.</p><span class="ft"><span>Free / Pro</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5"/></svg></span></a></div></div></section></main><footer class="foot"><div class="wrap"><div class="foot-grid">
+<div class="foot-about"><a class="brand" href="/" aria-label="SKILLMERC home"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="11.5" cy="15" r="9.5" fill="#fff"/><circle cx="20.5" cy="5.5" r="4.2" fill="#ff6038"/></svg><span>SKILLMERC</span></a><p>Focused tools for AI chats, web data, online stores and bookkeeping.</p><p>SKILLMERC (Pty) Ltd, South Africa.<br>Reg. 2025/673155/07<br><a href="mailto:hello@skillmerc.com">hello@skillmerc.com</a></p></div>
+<div><h2 class="fh">Tools</h2><ul><li><a href="/store/">The store: every tool</a></li></ul><p class="fl">For WooCommerce stores.</p><ul><li><a href="/sa-shipping-woocommerce/">Shipping</a></li><li><a href="/payfast-woocommerce/">PayFast</a></li><li><a href="/sage-accounting-woocommerce/">Sage Accounting</a></li><li><a href="/freeagent-woocommerce/">FreeAgent</a></li></ul><p class="fl">For Shopify stores.</p><ul><li><a href="/shopify-freeagent/">Ledgerline</a></li></ul><p class="fl">For Jira and Confluence.</p><ul><li><a href="/decision-keeper/">Decision Keeper</a></li><li><a href="/ship-rules/">Ship Rules</a></li><li><a href="/riskwell/">Riskwell</a></li></ul><p class="fl">In your browser.</p><ul><li><a href="/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/threadkeep/">Threadkeep</a></li><li><a href="/changekeep/">Changekeep</a></li><li><a href="/rowrecipe/">Rowrecipe</a></li><li><a href="https://folderstamp.skillmerc.com/">Folderstamp</a></li><li><a href="https://tagsheet.skillmerc.com/">Tagsheet</a></li><li><a href="https://pagewend.skillmerc.com/">Pagewend</a></li><li><a href="/#data">Data tools on Apify</a></li></ul></div>
+<div><h2 class="fh">The company</h2><ul><li><a href="/operations/">Operations</a></li><li><a href="/about/">About</a></li><li><a href="/support/">Support</a></li></ul></div>
+<div><h2 class="fh">Help and data</h2><ul><li><a href="/guides/">All guides</a></li><li><a href="/payfast-woocommerce/help/">PayFast fixes</a></li><li><a href="/form-d/">Form D filings</a></li><li><a href="/shopify-sage-accounting/">Shopify to Sage</a></li><li><a href="https://profiles.wordpress.org/skillmerc/">WordPress.org</a></li><li><a href="https://apify.com/skillmerc">Apify</a></li><li><a href="https://www.youtube.com/@skillmerc">YouTube</a></li></ul></div>
+<div><h2 class="fh">Legal</h2><ul><li><a href="/terms/">Terms of use</a></li><li><a href="/privacy/website/">This website</a></li><li><a href="/privacy/email-updates/">Email updates</a></li><li><a href="/privacy/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/privacy/threadkeep/">Threadkeep</a></li><li><a href="/privacy/changekeep/">Changekeep</a></li><li><a href="/privacy/folderstamp/">Folderstamp</a></li><li><a href="/privacy/tagsheet/">Tagsheet</a></li><li><a href="/privacy/pagewend/">Pagewend</a></li><li><a href="/privacy/transcript-pull/">Transcript Pull</a></li><li><a href="/shopify-freeagent/privacy/">Ledgerline</a></li></ul></div>
+</div><div class="wordmark" aria-hidden="true">SKILLMERC</div><div class="foot-base"><span>&copy; <span data-year>2026</span> SKILLMERC (Pty) Ltd. Reg. 2025/673155/07</span><span>Made by SKILLMERC.</span></div><p class="foot-ind">SKILLMERC is independent. It is not affiliated with PayFast, Sage, FreeAgent, The Courier Guy, WooCommerce, Shopify, Atlassian, Mozilla, Google, Microsoft, OpenAI, Anthropic or DeepSeek. Those names belong to their owners.</p></div></footer><script src="/assets/site.js?v=00864cb9" defer></script><script src="/assets/v13.js?v=00864cb9" defer></script></body></html>

@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flaky test: what it is, why it happens and how to catch it</title><meta name="description" content="A flaky test passes and fails on the same code. Six steps to catch one, cheapest first, what each step finds, and how many green runs prove a fix."><link rel="canonical" href="https://skillmerc.com/guides/flaky-test/"><meta property="og:type" content="website"><meta property="og:site_name" content="SKILLMERC"><meta property="og:title" content="Flaky test: what it is, why it happens and how to catch it"><meta property="og:description" content="A flaky test passes and fails on the same code. Six steps to catch one, cheapest first, what each step finds, and how many green runs prove a fix."><meta property="og:url" content="https://skillmerc.com/guides/flaky-test/"><meta property="og:image" content="https://skillmerc.com/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0c0e"><meta name="color-scheme" content="dark"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/touch.png"><link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css?v=00864cb9"><link rel="stylesheet" href="/assets/v13.css?v=00864cb9"><script>document.documentElement.classList.add('js')</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://skillmerc.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://skillmerc.com/guides/"},{"@type":"ListItem","position":3,"name":"Flaky test: what it is, why it fails now and then,...","item":"https://skillmerc.com/guides/flaky-test/"}]}</script></head><body class="doc-page"><a class="skip" href="#main">Skip to content</a><header class="nav"><div class="wrap nav-in"><a class="brand" href="/" aria-label="SKILLMERC home"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="11.5" cy="15" r="9.5" fill="#fff"/><circle cx="20.5" cy="5.5" r="4.2" fill="#ff6038"/></svg><span>SKILLMERC</span></a><nav class="nav-links" aria-label="Main"><a href="/#kit">Tools</a><a href="/store/">Store</a><a href="/guides/" aria-current="page">Guides</a><a href="/about/">About</a><a class="boxed" href="/support/">Contact</a></nav><button class="kbtn" type="button" data-k aria-label="Search tools and guides"><svg class="ki" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 3.5 3.5"/></svg><span>Search</span><kbd>&#8984;K</kbd></button><button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div></header><main id="main"><header class="band"><div class="wrap"><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li><span aria-current="page">Flaky test: what it is, why it fails now and then,...</span></li></ol><h1>Flaky test: what it is, why it fails now and then, and how to catch it</h1></div></header><div class="wrap doc-grid wide"><article class="prose">
+<p><strong>A flaky test passes and fails on the same code.</strong> Nothing changed between two runs, and still one is red and the next is green. Something that the test does not control decides: which thread goes first, how busy the machine is, what another test left behind, what time it is.</p>
+<p>Start it again and it is green. But that does not tell you whether the test is wrong or your program is. To find out, you have to make it fail while you are looking. This page is about that.</p>
+<p>On this page: <a href="#why">why it happens</a>, <a href="#catch">six steps to catch it</a>, <a href="#runs">how many runs you need</a>, <a href="#fix">what to do once you have it</a>, <a href="#rerun">whether it is all right to run it again</a>.</p>
+
+<h2 id="why">Why a test fails now and then</h2>
+<style>
+.ft-t{width:100%;min-width:0;max-width:100%;table-layout:fixed;border-collapse:collapse}
+.ft-t td,.ft-t th{vertical-align:top;text-align:left!important;white-space:normal!important;padding:14px 18px!important}
+.ft-t td:first-child{position:static!important;box-shadow:none!important;background:none!important}
+.ft-t td:first-child:before,.ft-t td:first-child:after{display:none!important}
+@media(max-width:760px){.ft-t thead{position:absolute;left:-9999px}.ft-t,.ft-t tbody,.ft-t tr,.ft-t td{display:block;width:auto!important}.ft-t tr{border-bottom:1px solid var(--line2);padding:12px 16px}.ft-t tr:last-child{border-bottom:0}.ft-t td{border:0!important;padding:4px 0!important}.ft-t td[data-l]:before{content:attr(data-l) ": "!important;display:inline!important;color:var(--mute)}}
+#ft{border:1px solid var(--line2);border-radius:var(--r);padding:20px 22px;margin:18px 0}
+#ft label{display:inline-block;margin:0 14px 10px 0}
+#ft input{width:6.5em;margin:0 6px;padding:10px 12px;border-radius:9px;border:1px solid var(--line2);background:var(--bg2);color:var(--fg);font:inherit;font-size:16px}
+#ft output{display:block;margin-top:6px}
+.ft-t code{white-space:nowrap}
+</style>
+<table class="ft-t">
+<thead><tr><th style="width:26%!important">Cause</th><th style="width:44%!important">How it shows</th><th style="width:30%!important">Try first</th></tr></thead>
+<tbody>
+<tr><td><strong>It waits for a fixed time</strong></td><td>A sleep, then a check. Fails when the machine is busy.</td><td data-l="Try first">Load beside it, step 3</td></tr>
+<tr><td><strong>Two threads or programs race</strong></td><td>A count is one short, an element is missing, a crash that nobody can explain.</td><td data-l="Try first">Threads: the race detector, step 4. Programs: step 5 or 6</td></tr>
+<tr><td><strong>It takes for granted that something has started</strong></td><td>"By now the worker is surely running." Fine on a laptop, red on a machine with fewer processors.</td><td data-l="Try first">One processor, step 2</td></tr>
+<tr><td><strong>It leans on another test</strong></td><td>Green alone and red in the suite, or the other way round.</td><td data-l="Try first">Alone, then in another order, step 1</td></tr>
+<tr><td><strong>It talks to something outside</strong></td><td>Timeouts, or other data than yesterday.</td><td data-l="Try first">Without a network: <code>docker run --network none</code></td></tr>
+<tr><td><strong>Date, time zone, random numbers</strong></td><td>Red at midnight, on the 31st, or on a colleague's computer abroad.</td><td data-l="Try first">Fix the clock, print the seed</td></tr>
+</tbody>
+</table>
+<p>What is most common depends on where you look. In <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2020/07/LamETAL20FaTB.pdf" rel="noopener">six projects at Microsoft</a>, asynchronous calls were the leading cause: the test goes on before the answer is there. In <a href="https://arxiv.org/abs/2101.09077" rel="noopener">22,352 open Python projects</a>, 59 percent of the flaky tests leaned on the order of the tests.</p>
+
+<h2 id="catch">Catch it: six steps, the cheapest first</h2>
+<p>Stop at the first step that makes it fail often. From there on it is an ordinary bug.</p>
+<h3>1. Run it alone, a thousand times</h3>
+<pre><code># any language: stop at the first failure
+for i in $(seq 1 1000); do ./run-one-test || { echo "run $i failed"; break; }; done
+<span></span>
+# Go
+go test -run '^TestName$' -count=1000 -failfast ./pkg
+<span></span>
+# Python
+pip install pytest-repeat
+pytest -x --count=1000 tests/test_file.py::test_name
+<span></span>
+# Playwright
+npx playwright test file.spec.ts --repeat-each=100 --retries=0 -x
+</code></pre>
+<p>In JUnit 5, put <code>@RepeatedTest(1000)</code> in the place of <code>@Test</code>. If the test never fails alone, but does in the suite, another test is probably in its way: by what it leaves behind, or because it runs at the same time. Then shuffle the tests: <code>go test -shuffle=on</code>, or for Python the plugin pytest-randomly. Both print the seed that brings the order back.</p>
+<h3>2. Give it one processor</h3>
+<pre><code># Linux
+taskset -c 0 go test -run '^TestName$' -count=1000 ./pkg
+<span></span>
+# anywhere with Docker
+docker run --rm --cpuset-cpus 0 your-image your-test-command
+</code></pre>
+<p>On one processor a second thread has to wait until the first one stops, so other orders come up. We looked at six open flaky tests of projects with 3,000 stars or more on GitHub. One of them passed 40 of 40 times on four processors, <a href="https://github.com/skillmerc/badluck/actions/runs/52935450299" rel="noopener">20 in one run</a> and <a href="https://github.com/skillmerc/badluck/actions/runs/52962807365" rel="noopener">20 in another</a>. On one processor, in that second run, it failed 6 of 20 times, with the message from its issue. Nobody needed a tool for that.</p>
+<h3>3. Put load beside it</h3>
+<pre><code>for i in 1 2 3 4 5 6 7 8; do yes > /dev/null &amp; done
+go test -run '^TestName$' -count=1000 ./pkg
+pkill -x yes
+</code></pre>
+<p>Eight is for a machine with four processors. Take twice as many as yours has. Now everything takes longer than the author thought: the work, and the start of another thread too.</p>
+<h3>4. Switch on the race detector</h3>
+<p>It reports two accesses that nothing puts in order, also in a run that ends well. Go: <code>go test -race</code>. C and C++: build with <a href="https://clang.llvm.org/docs/ThreadSanitizer.html" rel="noopener"><code>-fsanitize=thread</code></a>. For the JVM there is <a href="https://github.com/cmu-pasta/fray" rel="noopener">Fray</a>, for C# <a href="https://github.com/microsoft/coyote" rel="noopener">Coyote</a>: both decide themselves which thread goes next.</p>
+<h3>5. Let rr stir the order</h3>
+<pre><code>while rr record --chaos ./run-one-test; do :; done
+rr replay
+</code></pre>
+<p><a href="https://rr-project.org/" rel="noopener">rr</a> records the run on Linux. With <code>--chaos</code> it changes who goes when. Once the test has failed, you replay that very run in the debugger, as often as you like, backwards too. Every run stays on your disk, in <code>~/.local/share/rr</code>, until you delete it. rr needs the hardware counters of the processor, and many virtual machines do not pass them on.</p>
+<h3>6. Copy the whole machine</h3>
+<p>When all of that brings nothing, take a machine in which nothing happens by chance. Ours is <a href="/badluck/">badluck</a>, open source. It starts a Linux machine with your test once, copies it hundreds or thousands of times, and lets the programs take turns in another way in each copy. When a copy fails, you get a line of text that brings this failure back. <a href="/guides/deterministic-simulation-testing/">There are others, with their prices and limits.</a></p>
+<p>We gave badluck five of those open tests, one hour each, <a href="https://github.com/skillmerc/badluck/blob/blind/blind/README.md" rel="noopener">with the rules public before the first hunt</a>. For three the message of the issue came back, and then in 100 of 100 copies on a new machine. For two it found nothing. This is the message, not a proven same cause. One of the three only compares a time with a limit. Five tests do not tell how often it works. An earlier trial, on five known failures of other projects, found 0 of 5 with nothing changed.</p>
+
+<h3>What each step finds</h3>
+<p>We wrote three tests that are wrong in three ways, and ran each 1,000 times in each of four settings, on one of GitHub's machines with four processors. The first three columns count the runs that failed. The last one counts the runs in which the race detector reported a race. <a href="https://github.com/skillmerc/badluck/actions/runs/53058300124" rel="noopener">The run</a> and <a href="https://github.com/skillmerc/badluck/tree/flaky-try/docs/flaky" rel="noopener">the tests</a> are public.</p>
+<table class="ft-t">
+<thead><tr><th style="width:32%!important">The test</th><th style="width:17%!important">As it is</th><th style="width:17%!important">One processor</th><th style="width:17%!important">Load beside it</th><th style="width:17%!important">go test -race</th></tr></thead>
+<tbody>
+<tr><td><strong>Waits 10 ms for work that takes 8</strong></td><td data-l="As it is">0 of 1,000</td><td data-l="One processor">1 of 1,000</td><td data-l="Load beside it">15 of 1,000</td><td data-l="go test -race">0 of 1,000</td></tr>
+<tr><td><strong>"The worker has surely started"</strong></td><td data-l="As it is">1 of 1,000</td><td data-l="One processor">991 of 1,000</td><td data-l="Load beside it">432 of 1,000</td><td data-l="go test -race">0 of 1,000</td></tr>
+<tr><td><strong>Two workers add to one number</strong></td><td data-l="As it is">3 of 1,000</td><td data-l="One processor">0 of 1,000</td><td data-l="Load beside it">0 of 1,000</td><td data-l="go test -race">1,000 of 1,000</td></tr>
+</tbody>
+</table>
+<p>A different step caught each of the three. Load caught the fixed wait, but only in 15 of 1,000 runs. One processor made the second test fail nearly always, and load did so in more than four runs of ten. The sum of the two workers was wrong in 3 runs as they are, and in none on one processor or under load. The race detector still reported that race every time. This is one run on one machine. Your test will give other numbers.</p>
+
+<h2 id="runs">How many runs do you need?</h2>
+<p>A test failed once in 200 runs. You change something, run it 20 times, and it is green each time. That says next to nothing: without your change, 20 runs would have been green nine times out of ten.</p>
+<div id="ft">
+<label>It failed <input id="ft-k" type="number" min="1" value="1" inputmode="numeric"> times</label><label>in <input id="ft-n" type="number" min="2" value="200" inputmode="numeric"> runs</label>
+<output id="ft-out" for="ft-k ft-n">You need 598 green runs in a row before you can say, with 95 percent certainty, that it now fails less often.</output>
+</div>
+<p>As a rule of thumb: three times the number of runs in which it failed once. If you have seen it fail only once, that number is a rough guess, so take more. The same number tells you how long to try before you give up on seeing it fail. And it is no theory: the study at Microsoft found "several cases where developers claim they 'fixed' a flaky test", and the tests failed as often as before.</p>
+
+<h2 id="fix">You have it. What now?</h2>
+<ul>
+<li><strong>Fixed wait:</strong> wait for the thing itself, a signal, a channel, an element on the page, with a generous limit.</li>
+<li><strong>Race:</strong> a lock, an atomic, or one owner for the data. Look at your program too. A race in a test is often a race in the program.</li>
+<li><strong>Another test:</strong> let every test make its own data, and clean up also when it fails.</li>
+<li><strong>Something outside:</strong> put a recorded answer in its place, and test the real thing in a job of its own.</li>
+<li><strong>Measured time:</strong> check what came first, not how many milliseconds it took.</li>
+<li><strong>Date and chance:</strong> hand the clock and the seed in from outside.</li>
+</ul>
+<p>Then run it as often as the box above says.</p>
+
+<h2 id="rerun">Is it all right to just run it again?</h2>
+<p>To get today's work out, yes, if somebody sees it: keep the log of the red run, count the reruns, and write down who looks at it by when. As a silent setting, no. A retry that nobody looks at hides the wrong test and the real bug in the same way.</p>
+<p style="margin-top:28px"><strong>Is your flaky test public?</strong> <a href="mailto:hello@skillmerc.com?subject=A%20flaky%20test">Send us the link</a>, and we hunt for one hour, free. You get the line that brings the failure back, or you hear that we found nothing. <a href="/badluck/">How it works</a></p>
+<script>
+(function(){
+  var k=document.getElementById('ft-k'),n=document.getElementById('ft-n'),o=document.getElementById('ft-out');
+  function go(){
+    var a=Math.floor(+k.value),b=Math.floor(+n.value);
+    if(!(a>=1)||!(b>a)){o.textContent='Put in how often it failed, and in how many runs. The second number has to be the larger one.';return;}
+    var r=Math.ceil(Math.log(0.05)/Math.log(1-a/b));
+    o.textContent='You need '+r.toLocaleString('en-US')+' green runs in a row before you can say, with 95 percent certainty, that it now fails less often.';
+  }
+  k.addEventListener('input',go);n.addEventListener('input',go);go();
+})();
+</script>
+</article></div><section class="more"><div class="wrap"><div class="more-head"><h2 class="hx">More from SKILLMERC.</h2><a class="tlink" href="/#kit">All tools <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5"/></svg></a></div><div class="tcards"><a class="tcard" href="/sa-shipping-woocommerce/"><span class="lbl">Shipping</span><b>Shipping for WooCommerce</b><p>Live courier rates and locker pickers. Pro adds booking and labels.</p><span class="ft"><span>Free / Pro</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5"/></svg></span></a><a class="tcard" href="/shopify-freeagent/"><span class="lbl">Bookkeeping</span><b>Ledgerline for Shopify</b><p>Paid Shopify orders into FreeAgent, with VAT.</p><span class="ft"><span>Not out yet</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5"/></svg></span></a><a class="tcard" href="/list-table-scraper/"><span class="lbl">Web tables</span><b>List &amp; Table Scraper</b><p>Web tables and lists into Excel, CSV or JSON.</p><span class="ft"><span>Free / Pro</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5"/></svg></span></a></div></div></section></main><footer class="foot"><div class="wrap"><div class="foot-grid">
+<div class="foot-about"><a class="brand" href="/" aria-label="SKILLMERC home"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="11.5" cy="15" r="9.5" fill="#fff"/><circle cx="20.5" cy="5.5" r="4.2" fill="#ff6038"/></svg><span>SKILLMERC</span></a><p>Focused tools for AI chats, web data, online stores and bookkeeping.</p><p>SKILLMERC (Pty) Ltd, South Africa.<br>Reg. 2025/673155/07<br><a href="mailto:hello@skillmerc.com">hello@skillmerc.com</a></p></div>
+<div><h2 class="fh">Tools</h2><ul><li><a href="/store/">The store: every tool</a></li></ul><p class="fl">For WooCommerce stores.</p><ul><li><a href="/sa-shipping-woocommerce/">Shipping</a></li><li><a href="/payfast-woocommerce/">PayFast</a></li><li><a href="/sage-accounting-woocommerce/">Sage Accounting</a></li><li><a href="/freeagent-woocommerce/">FreeAgent</a></li></ul><p class="fl">For Shopify stores.</p><ul><li><a href="/shopify-freeagent/">Ledgerline</a></li></ul><p class="fl">For Jira and Confluence.</p><ul><li><a href="/decision-keeper/">Decision Keeper</a></li><li><a href="/ship-rules/">Ship Rules</a></li><li><a href="/riskwell/">Riskwell</a></li></ul><p class="fl">In your browser.</p><ul><li><a href="/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/threadkeep/">Threadkeep</a></li><li><a href="/changekeep/">Changekeep</a></li><li><a href="/rowrecipe/">Rowrecipe</a></li><li><a href="https://folderstamp.skillmerc.com/">Folderstamp</a></li><li><a href="https://tagsheet.skillmerc.com/">Tagsheet</a></li><li><a href="https://pagewend.skillmerc.com/">Pagewend</a></li><li><a href="/#data">Data tools on Apify</a></li></ul></div>
+<div><h2 class="fh">The company</h2><ul><li><a href="/operations/">Operations</a></li><li><a href="/about/">About</a></li><li><a href="/support/">Support</a></li></ul></div>
+<div><h2 class="fh">Help and data</h2><ul><li><a href="/guides/">All guides</a></li><li><a href="/payfast-woocommerce/help/">PayFast fixes</a></li><li><a href="/form-d/">Form D filings</a></li><li><a href="/shopify-sage-accounting/">Shopify to Sage</a></li><li><a href="https://profiles.wordpress.org/skillmerc/">WordPress.org</a></li><li><a href="https://apify.com/skillmerc">Apify</a></li><li><a href="https://www.youtube.com/@skillmerc">YouTube</a></li></ul></div>
+<div><h2 class="fh">Legal</h2><ul><li><a href="/terms/">Terms of use</a></li><li><a href="/privacy/website/">This website</a></li><li><a href="/privacy/email-updates/">Email updates</a></li><li><a href="/privacy/list-table-scraper/">List &amp; Table Scraper</a></li><li><a href="/privacy/threadkeep/">Threadkeep</a></li><li><a href="/privacy/changekeep/">Changekeep</a></li><li><a href="/privacy/folderstamp/">Folderstamp</a></li><li><a href="/privacy/tagsheet/">Tagsheet</a></li><li><a href="/privacy/pagewend/">Pagewend</a></li><li><a href="/privacy/transcript-pull/">Transcript Pull</a></li><li><a href="/shopify-freeagent/privacy/">Ledgerline</a></li></ul></div>
+</div><div class="wordmark" aria-hidden="true">SKILLMERC</div><div class="foot-base"><span>&copy; <span data-year>2026</span> SKILLMERC (Pty) Ltd. Reg. 2025/673155/07</span><span>Made by SKILLMERC.</span></div><p class="foot-ind">SKILLMERC is independent. It is not affiliated with PayFast, Sage, FreeAgent, The Courier Guy, WooCommerce, Shopify, Atlassian, Mozilla, Google, Microsoft, OpenAI, Anthropic or DeepSeek. Those names belong to their owners.</p></div></footer><script src="/assets/site.js?v=00864cb9" defer></script><script src="/assets/v13.js?v=00864cb9" defer></script></body></html>
